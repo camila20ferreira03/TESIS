@@ -693,6 +693,18 @@ Cada línea permanece en HIGH por defecto y, como se observa en la Figura~\ref{f
 
 \newpage
 
+\section{Componentes electrónicos}\label{componentes-electronicos}
+
+\subsection{Transistores}\label{transistores}
+
+\hl{PENDIENTE (TRANSISTORES)}
+
+\subsection{NE555N}\label{ne555n}
+
+\hl{PENDIENTE (NE555N)}
+
+\newpage
+
 \section{Video digital}\label{video-digital}
 
 \subsection{Codificación de video}\label{codificaciuxf3n-de-video}
@@ -838,22 +850,47 @@ Un amplificador de potencia (PA) convierte señales de baja potencia en una de m
 \item
   Eficiencia: Refiere a la eficacia con la que la potencia de CC de entrada se convierte en potencia de salida de RF, expresada típicamente como un porcentaje. La alta eficiencia minimiza el desperdicio de energía, reduce la generación de calor y extiende la vida útil de la batería \cite{ref89}.
 \item
-  Linealidad (IPn): Si un amplificador se comporta linealmente, entonces la señal de salida cambiará proporcionalmente a la señal de entrada \cite{ref90}. La no linealidad tiene como producto armónicos e interferencia intermodulación. Los productos de orden par tienden a ser fáciles de filtrar. Los de orden impar son más difíciles de filtrar porque los términos caen mas cerca de la banda útil. Debido a esto, el parámetro IP3 es una medida fundamental al tomar en cuenta el producto de tercer orden. Es el impar más significativo a excepción del primer orden \cite{ref91}. 
-  \includegraphics[width=3.0489in,keepaspectratio]{./imagenes/image18.png}
+  Linealidad (IPn): Si un amplificador se comporta linealmente, entonces la señal de salida cambiará proporcionalmente a la señal de entrada \cite{ref90}. La no linealidad tiene como producto armónicos e interferencia intermodulación. Los productos de orden par tienden a ser fáciles de filtrar. Los de orden impar son más difíciles de filtrar porque los términos caen mas cerca de la banda útil. Debido a esto, el parámetro IP3 es una medida fundamental al tomar en cuenta el producto de tercer orden. Es el impar más significativo a excepción del primer orden (Figura~\ref{fig:intermodulacion}) \cite{ref91}.
 \item
-  P1dB: Es el punto de compresión de un amplificador en el que su potencia de salida es 1 dB menor que la que tendría si mantuviera un comportamiento lineal ideal. Esta especificación permite determinar el límite superior de la región de operación lineal del amplificador. A partir de este punto, la ganancia comienza a disminuir y la potencia de salida deja de aumentar proporcionalmente con la potencia de entrada \cite{ref92}.
-\end{itemize}
-
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image62.png}
-
-\cite{ref94}\begin{itemize}
+  P1dB: Es el punto de compresión de un amplificador en el que su potencia de salida es 1 dB menor que la que tendría si mantuviera un comportamiento lineal ideal. Esta especificación permite determinar el límite superior de la región de operación lineal del amplificador. A partir de este punto, la ganancia comienza a disminuir y la potencia de salida deja de aumentar proporcionalmente con la potencia de entrada (Figura~\ref{fig:p1db}) \cite{ref92}.
 \item
   Psat: Es la potencia máxima de salida de un amplificador. Corresponde al punto en el que el amplificador alcanza la saturación y ya no puede aumentar su potencia de salida, incluso si se continúa incrementando la potencia de entrada \cite{ref92}.
 \item
   Frecuencia de operación: Define el espectro de frecuencias dentro del cual un amplificador de potencia de RF mantiene el rendimiento especificado \cite{ref93}.
 \end{itemize}
 
-\subsubsection{Construcción y materiales de antenas}\label{construcciuxf3n-y-materiales-antenas}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\linewidth,keepaspectratio]{./imagenes/image18.png}
+\caption{Productos de intermodulación y armónicos generados por un amplificador no lineal ante dos tonos de entrada $\omega_a$ y $\omega_b$ \cite{ref91}.}
+\label{fig:intermodulacion}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image62.png}
+\caption{Punto de compresión de 1~dB: potencia de salida en función de la potencia de entrada (izquierda) y caída de la ganancia al aumentar la potencia de entrada (derecha) \cite{ref94}.}
+\label{fig:p1db}
+\end{figure}
+
+\subsubsection{Antenas}\label{antenas-marco}
+
+Una antena está formada por elementos conductores que transmiten o reciben ondas electromagnéticas. Su tamaño y forma dependen de la frecuencia de operación y de la direccionalidad buscada. Como regla general, para que una antena sea efectiva su longitud debe ser de al menos una décima parte de la longitud de onda.
+
+\paragraph{Tipos de antenas}\label{tipos-de-antenas}
+
+\begin{itemize}
+\item
+  \textbf{Dipolo:} consta de dos elementos conductores que se extienden en direcciones opuestas desde el punto de alimentación \cite{ref116}.
+\item
+  \textbf{Monopolo:} consta de un único elemento conductor, generalmente montado sobre una superficie reflectante o plano de tierra que cumple el papel de la mitad faltante del dipolo \cite{ref116}.
+\item
+  \textbf{Yagi:} es una antena direccional compuesta por un elemento excitado, un reflector y uno o más directores. \cite{ref116}.
+\end{itemize}
+
+Los dipolos ofrecen mayor flexibilidad para usos direccionales, mientras que los monopolos son principalmente omnidireccionales. Los monopolos suelen ser más pequeños, lo que los hace adecuados para aplicaciones compactas, mientras que los dipolos generalmente proporcionan mayor alcance y eficiencia en instalaciones fijas \cite{ref116}.
+
+\paragraph{Construcción de antenas}\label{construcciuxf3n-y-materiales-antenas}
 
 La velocidad de propagación de la onda de radio a lo largo de un hilo conductor de cobre es ligeramente menor que la velocidad de la luz en el espacio libre. Debido al propio material y otros efectos capacitivos, la longitud del elemento radiador suele ser aproximadamente 5\% menor que la longitud teórica de un cuarto de onda \cite{ref70}.
 
@@ -873,6 +910,10 @@ Un Amplificador de Bajo Ruido (LNA) es un componente electrónico fundamental ub
 \subsubsection{Atenuadores}\label{atenuadores}
 
 Un atenuador es un componente pasivo que introduce una pérdida conocida y fija (en dB) entre el transmisor y el receptor. La idea es reemplazar el espacio libre por un atenuador calibrado que simule la atenuación que tendría la señal a esa distancia real. Primero se calcula la atenuación que se quiere simular con la fórmula de espacio libre (FSPL), que depende de la distancia y la frecuencia. Los atenuadores comerciales vienen en valores fijos (3, 6, 10, 20, 30 dB) y soportan una potencia determinada que el transmisor no puede superar. Se combinan varios en cascada para sumar el valor objetivo. Se prueba transmitiendo paquetes reales y revisando RSSI/SNR en el receptor, aumentando la atenuación gradualmente hasta encontrar el punto donde empieza a fallar. Esto da el margen de enlace real, útil para anticipar pérdidas adicionales en vuelo.
+
+\subsubsection{Filtros}\label{filtros}
+
+\hl{PENDIENTE (FILTROS)}
 
 \subsection{Enlaces de datos}\label{enlaces-de-datos}
 
@@ -1650,9 +1691,11 @@ También se verificó la antena de telemetría, sin tener la estructura de alumi
 
 Por último, se acercó la estructura de aluminio al costado de la antena de telemetría y se verificó que el acoplamiento no empeora significativamente. Además, como las dos antenas operan en bandas diferentes, la potencia que transmite una no afecta la señal de la otra.
 
-\section{Computadora de a bordo y software}\label{payload}
+\section{Hardware y software a bordo}\label{payload}
 
-\subsection{Arquitectura de comunicación}\label{arquitectura-de-comunicaciuxf3n}
+\subsection{Hardware}\label{hardware-a-bordo}
+
+\subsubsection{Arquitectura de comunicación}\label{arquitectura-de-comunicaciuxf3n}
 
 El payload está compuesto por dos placas: la placa principal y la placa de alimentación.
 
@@ -1662,7 +1705,7 @@ El payload está compuesto por dos placas: la placa principal y la placa de alim
 
 Para vincular los distintos periféricos con los pines GPIO de la placa se emplea una GPIO breakout board, lo que permite distribuir de forma ordenada las conexiones hacia los diferentes módulos. Las componentes conectados a la placa principal junto a su funcion y el detalle de conexiones se encuentran a continuacion.
 
-\subsubsection*{U-Blox NEO-6M}\phantomsection\label{u-blox-neo-6m}
+\paragraph*{U-Blox NEO-6M}\phantomsection\label{u-blox-neo-6m}
 
 El módulo GPS U-Blox NEO-6M se encarga de recibir las coordenadas de posición del payload durante el vuelo. Se comunica con la Raspberry Pi mediante el protocolo UART0, disponible en los pines GPIO 14 y 15 (RXD0/TXD0).
 
@@ -1810,7 +1853,60 @@ La placa cuenta con dos terminales borne que conectan la placa de alimentación 
 
 Además de los módulos anteriores, el payload incorpora un Pluto SDR, utilizado como radio para la transmisión de video. Este dispositivo se conecta a la Raspberry Pi mediante USB. La Raspberry Pi Camera se conecta por el puerto CSI, sin usar pines GPIO del header.
 
-\subsection{Configuración Raspberry Pi}\label{configuraciuxf3n-raspberry-pi}
+\subsubsection{Sistema de liberación del globo (quematanza)}\label{sistema-de-liberacion-del-globo}
+
+En caso de que la carga útil detecte que sale de la zona permitida o el vuelo cumplió su tiempo máximo, se implementó un sistema de corte, utilizados en proyectos anteriores como {[}Ur06{]} y {[}CFL09{]}, en donde se usa un filamento de nicrom, que calentándose corta la tanza a la cual está atada el globo estratosférico, liberándolo y comenzando el descenso.
+
+El circuito está compuesto por un filamento de nicrom NiCr en una cantidad de 80/20 con 0,15 mm de diámetro que está enrollado 3 cm alrededor de la tanza. Este está conectado a cables que lo llevan a la placa del circuito y que se conectan a una batería de polímero de litio de 3,3 V dedicada para este circuito, un MOSFET de canal N IRL44 y dos resistencias. El filamento se conecta entre el positivo de la batería y el drain del MOSFET, mientras que el source se conecta a GND. El circuito se muestra en la Figura~\ref{fig:quematanza-circuito}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/image55.png}
+\caption{Circuito del sistema de liberación del globo (quematanza).}
+\label{fig:quematanza-circuito}
+\end{figure}
+
+El MOSFET actúa como un interruptor controlado por voltaje. Cuando el voltaje entre gate y source es nulo, no existe camino de conducción entre drain y source y el filamento no recibe corriente. Cuando dicho voltaje supera el umbral del dispositivo que es de entre 1,0 V y 2,0 V, se forma un canal que une drain y source con muy baja resistencia, cerrando el circuito del filamento.
+
+El gate del MOSFET se conecta a un pin GPIO de la Raspberry Pi a través de una resistencia serie de 1 kΩ. Dado que el gate se comporta como un capacitor, cada conmutación del GPIO produciría un pico de corriente elevado para cargarlo o descargarlo. Esta resistencia limita dicho pico a aproximadamente 3,3 mA, valor inferior a la corriente que puede entregar un pin GPIO, protegiendo así a la Raspberry Pi y amortiguando posibles oscilaciones en la línea del gate. Entre el gate y GND se ubica una resistencia de pull-down de 10 kΩ, cuya función es definir el estado del gate cuando el GPIO no lo está controlando. Cuando el GPIO fuerza 3,3 V, el gate alcanza aproximadamente 3 V según el divisor formado por ambas resistencias, lo que asegura el encendido del MOSFET con un consumo en el pin de apenas 0,3 mA. En operación normal el GPIO permanece en nivel bajo y el filamento no conduce corriente. Cuando el software de vuelo determina que debe realizarse el corte, pone el GPIO en nivel alto. El MOSFET pasa a conducir y cierra el circuito batería--filamento--drain--source--GND. La corriente calienta el filamento hasta fundir la cuerda, liberando la carga útil.
+
+\subsubsection{Watchdog}\label{watchdog}
+
+El watchdog es un circuito independiente que vigila a la Raspberry Pi 5 durante el vuelo. La Raspberry Pi le envía una señal periódica, el latido. Si el latido se corta porque la Raspberry Pi quedó en standby, el watchdog la vuelve a encender.
+
+Está hecho con un NE555 \cite{ref117,ref118} en modo astable, con $R_1 = 1~\text{M}\Omega$, $R_2 = 3{,}9~\text{k}\Omega$ y $C_1 = 100~\mu\text{F}$. El circuito se muestra en la Figura~\ref{fig:watchdog-circuito}. Se alimenta con los 5~V de la fuente, que siguen presentes cuando la Raspberry Pi entra en estado de standby, y comparte la tierra con la Raspberry Pi y los sensores. El pin 4 va a $V_{CC}$ para evitar resets falsos.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/watchdog-circuito.png}
+\caption{Circuito del watchdog.}
+\label{fig:watchdog-circuito}
+\end{figure}
+
+El latido sale del GPIO26 de la Raspberry Pi, que está 0,3~s en HIGH cada 2,3~s. Entra por una resistencia de 4,7~k$\Omega$, con un pull-down de 10~k$\Omega$, a la base de un transistor 2N2222A cuyo colector vacía $C_1$ a través de $R_3 = 470~\Omega$. $C_1$ se carga a través de $R_1 + R_2$ con una constante de tiempo
+\begin{equation}
+  \tau = (R_1 + R_2) \cdot C_1 \approx 1~\text{M}\Omega \cdot 100~\mu\text{F} \approx 100~\text{s}.
+  \label{eq:watchdog-tau}
+\end{equation}
+
+El transistor además aísla a la Raspberry Pi, ya que su GPIO nunca toca el capacitor.
+
+La salida del 555 va a J2, el header del botón de encendido de la Raspberry Pi 5, a través de un diodo 1N4148 con el cátodo hacia el pin 3. Con la salida en ALTO el diodo no conduce y J2 queda en su tensión de reposo, a 3,3~V. Con la salida en BAJO el diodo lleva J2 a GND durante 0,3~s, lo mismo que apretar el botón.
+
+Si la Raspberry Pi está en standby, ese pulso la enciende. Si en cambio se colgó, el primer pulso la apaga y el siguiente la vuelve a encender.
+
+Si el latido se corta, el primer pulso llega a los 2 minutos aproximadamente, porque $C_1$ tiene que subir desde 0~V hasta 2/3 de $V_{CC}$. Después de cada pulso el 555 no vacía $C_1$ del todo, sino que lo deja en 1/3 de $V_{CC}$. Si la Raspberry Pi no vuelve a latir, $C_1$ solo tiene que subir de 1/3 a 2/3, así que los pulsos siguientes llegan cada
+
+\begin{equation}
+  t_2 = 0{,}693 \cdot \tau \approx 70~\text{s},
+  \label{eq:watchdog-pulsos-siguientes}
+\end{equation}
+
+Si en cambio la Raspberry Pi arranca y manda aunque sea un latido, $C_1$ vuelve a 0~V y, si el latido se corta de nuevo, el siguiente pulso vuelve a tardar unos 2 minutos. Para que el ruido no provoque pulsos falsos, el circuito lleva un capacitor cerámico de 100~nF entre el pin 8 y GND, pegado al chip, y uno de 10~nF en el pin 5.
+
+\subsection{Software}\label{software-a-bordo}
+
+\subsubsection{Configuración Raspberry Pi}\label{configuraciuxf3n-raspberry-pi}
 
 Para habilitar el uso de las interfaces UART, SPI e I2C se debe cambiar el archivo de configuración de la Raspi ``/boot/firmware/config.txt''.
 
@@ -1820,11 +1916,11 @@ dtparam=spi=on
 
 dtparam=uart0=on
 
-\subsection{Arquitectura de software}\label{arquitectura-de-software}
+\subsubsection{Arquitectura de software}\label{arquitectura-de-software}
 
 El firmware engloba los subsistemas de adquisición de telemetría, transmisión de telemetría a la estación terrena, transmisión de video a la estación terrena, control del mecanismo de liberación de globo (paracaídas/corte), lógica de modos de operación, almacenamiento local de telemetría, información de vuelo y video, y gestión de energía y batería. Todo esto siendo lo más tolerante a fallos posible.
 
-\subsubsection{Esquema General}\label{esquema-general}
+\paragraph{Esquema General}\label{esquema-general}
 
 El software de payload corre en Python 3 y se ejecuta como un único proceso en la Raspberry Pi. Al arrancar crea una sesión de almacenamiento, inicializa los sensores y los transmisores, y lanza distintos hilos de la clase Thread de la librería threading que corren en paralelo dentro del proceso.
 
@@ -1872,7 +1968,7 @@ Después hay dos subprocesos externos, que los lanza el Video Thread con la libr
   dvbs2-tx: alimenta el ADALM-Pluto SDR para el downlink DVB-S2.
 \end{itemize}
 
-\subsubsection{Sensor Thread - Adquisición de Telemetría}\label{sensor-thread---adquisiciuxf3n-de-telemetruxeda}
+\paragraph{Sensor Thread - Adquisición de Telemetría}\label{sensor-thread---adquisiciuxf3n-de-telemetruxeda}
 
 El Sensor Thread es el responsable de llamar a Sensor Reader, la clase que expone los servicios de inicializar los sensores, leer un ciclo completo de mediciones y liberar el hardware en caso de reinicio o finalización de la adquisición de telemetría. Cada 5 segundos, a la que llamamos frecuencia de adquisición, el hilo obtiene los valores de los sensores, arma con esos datos una línea de telemetría y la guarda en el almacenamiento local. Al armar el paquete, el Sensor Thread también le pide al Control Thread su estado actual (fase de vuelo y si se está transmitiendo video) y lo incluye como dos campos adicionales del paquete. Si algún valor no está disponible en el momento de armar el paquete, ese campo queda vacío y el paquete se arma igual, sin interrumpirse.
 
@@ -1918,7 +2014,7 @@ El Sensor Thread obtiene los datos del INA226 a través de dos métodos: get\_vo
 
 Con estos valores se construye el paquete de datos. En disco se guarda, cada 5 s, la carga de ese intervalo junto con el acumulado desde el arranque del payload. En el paquete para la transmisión LoRa solo se envia la carga acumulada desde que comenzo el vuelo
 
-\subsubsection{Telemetry Thread - Transmisión LoRa}\label{telemetry-thread---transmisiuxf3n-lora}
+\paragraph{Telemetry Thread - Transmisión LoRa}\label{telemetry-thread---transmisiuxf3n-lora}
 
 El Telemetry Thread es el responsable de llamar a LoRa Sender, la clase que expone los servicios de inicializar el módulo EBYTE LoRa E22-400T22S, transmitir un paquete y reiniciar el módulo LoRa en caso de que deje de responder. El hilo consume el paquete publicado en la cola por el Sensor Thread y lo transmite por LoRa cada 10 segundos, intervalo al que llamamos frecuencia de transmisión. Para cada envío se arma la trama de telemetría con las últimas lecturas de los sensores disponibles. El armado de la trama se puede ver en la tabla (PONER ARMADO DE LA TRAMA o REFRENCIA A LA TABLA)
 
@@ -1926,7 +2022,7 @@ Tanto en la inicialización como durante el vuelo se realiza un chequeo del esta
 
 (INTEGRIDAD DE DATOS)
 
-\subsubsection{Video Thread - Captura y Transmisión de Video}\label{video-thread---captura-y-transmisiuxf3n-de-video}
+\paragraph{Video Thread - Captura y Transmisión de Video}\label{video-thread---captura-y-transmisiuxf3n-de-video}
 
 Este hilo es responsable de controlar los módulos necesarios para la filmación y transmisión de video.
 
@@ -1944,7 +2040,7 @@ Se inicializa la cámara en un subproceso, que comienza la captura y compresión
 
 El subproceso de transmisión es dvbs2-tx, que recibe el flujo MPEG-TS por stdin (alimentado por el pipe de escritura del Video Thread) y lo envía al Pluto SDR vía USB, con los parámetros especificados para la transmisión. (VERIFICAR QUE ESTEN TODOS)
 
-\subsubsection{Control Thread}\label{control-thread}
+\paragraph{Control Thread}\label{control-thread}
 
 Este módulo es el componente responsable de gestionar los cambios de estado y las decisiones operativas en función del tiempo de vuelo y de las variables del payload (posición, altura, velocidad y consumo).
 
@@ -2037,11 +2133,11 @@ Mientras el payload se encuentre en fase de ascenso, se verifica en cada ciclo s
 
 Durante la fase de descenso, se verifica en cada ciclo si la altitud del payload se encuentra en 1000 metros o menos sobre la superficie. Al cumplirse esta condición, se activa el NarrowBand IoT con el objetivo de transmitir por la Red IoT la localización del payload tras el aterrizaje, ya que se pierde la línea de vista para la transmisión de telemetría por LoRa
 
-\subsubsection{Almacenamiento Local}\label{almacenamiento-local}
+\paragraph{Almacenamiento Local}\label{almacenamiento-local}
 
 El payload guarda en disco dos tipos de información, según si cambian o no entre reinicios: los datos de sesión (uno por arranque) y el estado de vuelo (persistente, único para todo el vuelo).
 
-\subsubsection*{Datos de sesión}\phantomsection\label{datos-de-sesiuxf3n}
+\paragraph*{Datos de sesión}\phantomsection\label{datos-de-sesiuxf3n}
 
 Cada arranque del sistema genera un conjunto nuevo de tres archivos, todos identificados con el mismo identificador de sesión.
 
@@ -2054,11 +2150,11 @@ Cada arranque del sistema genera un conjunto nuevo de tres archivos, todos ident
   \textbf{Video}: Guarda el stream de video continuo de la cámara a medida que la cámara va entregando cada bloque de datos en formato TS. La grabación continúa incluso si el enlace de trasmicion está apagado.
 \end{itemize}
 
-\subsubsection*{Estado de vuelo}\phantomsection\label{estado-de-vuelo}
+\paragraph*{Estado de vuelo}\phantomsection\label{estado-de-vuelo}
 
 A diferencia de los tres anteriores, este archivo es único y persiste entre reinicios: no se crea uno nuevo por sesión, sino que se actualiza sobre el mismo archivo durante todo el vuelo. La escritura es atómica, se escribe primero una copia temporal, se fuerza su escritura física a disco, y recién entonces se reemplaza el archivo definitivo. Esto garantiza que un corte de energía a mitad de la escritura nunca deja un archivo corrupto.
 
-\subsubsection{Gestión de Energía y Apagado de Componentes}\label{gestiuxf3n-de-energuxeda-y-apagado-de-componentes}
+\paragraph{Gestión de Energía y Apagado de Componentes}\label{gestiuxf3n-de-energuxeda-y-apagado-de-componentes}
 
 Gestion de Energia: Apagar SDR: Desactivar la conexion a ADALM-Pluto SDR cuando sea necesario reducir consumo (en el descenso)
 
@@ -2274,17 +2370,7 @@ También se consideró fabricar un paracaídas casero con tela, hilo y líneas d
 
 Se seleccionó el Rocketman High Altitude Balloon Parachute de 4 ft. Cumple con el objetivo de velocidad de aterrizaje. Tiene la mejor relación arrastre/peso de las opciones evaluadas minimizando el peso total del sistema. Su diseño de 4 líneas y material ripstop reduce el riesgo de enredo y garantiza una apertura estable. Además, es una empresa confiable que realizó sistemas de recuperación para empresas reconocidas como Nasa o SpaceX \cite{ref98}. Se descartó la opción de High Altitude Science por tener el doble de peso y también por costar el doble de precio.
 
-\subsection*{Sistema de Liberacion del globo}\phantomsection\label{sistema-de-liberacion-del-globo}
-
-En caso de que la carga útil detecte que sale de la zona permitida o el vuelo cumplió su tiempo máximo, se implementó un sistema de corte, utilizados en proyectos anteriores como {[}Ur06{]} y {[}CFL09{]}, en donde se usa un filamento de nicrom, que calentándose corta la tanza a la cual está atada el globo estratosférico, liberándolo y comenzando el descenso.
-
-El circuito está compuesto por un filamento de nicrom NiCr en una cantidad de 80/20 con 0,15 mm de diámetro que está enrollado 3 cm alrededor de la tanza. Este está conectado a cables que lo llevan a la placa del circuito y que se conectan a una batería de polímero de litio de 3,3 V dedicada para este circuito, un MOSFET de canal N IRL44 y dos resistencias. El filamento se conecta entre el positivo de la batería y el drain del MOSFET, mientras que el source se conecta a GND. Esto se ve en el siguiente circuito.
-
-\includegraphics[width=2.6719in,keepaspectratio]{./imagenes/image55.png}
-
-El MOSFET actúa como un interruptor controlado por voltaje. Cuando el voltaje entre gate y source es nulo, no existe camino de conducción entre drain y source y el filamento no recibe corriente. Cuando dicho voltaje supera el umbral del dispositivo que es de entre 1,0 V y 2,0 V, se forma un canal que une drain y source con muy baja resistencia, cerrando el circuito del filamento.
-
-El gate del MOSFET se conecta a un pin GPIO de la Raspberry Pi a través de una resistencia serie de 1 kΩ. Dado que el gate se comporta como un capacitor, cada conmutación del GPIO produciría un pico de corriente elevado para cargarlo o descargarlo. Esta resistencia limita dicho pico a aproximadamente 3,3 mA, valor inferior a la corriente que puede entregar un pin GPIO, protegiendo así a la Raspberry Pi y amortiguando posibles oscilaciones en la línea del gate. Entre el gate y GND se ubica una resistencia de pull-down de 10 kΩ, cuya función es definir el estado del gate cuando el GPIO no lo está controlando. Cuando el GPIO fuerza 3,3 V, el gate alcanza aproximadamente 3 V según el divisor formado por ambas resistencias, lo que asegura el encendido del MOSFET con un consumo en el pin de apenas 0,3 mA. En operación normal el GPIO permanece en nivel bajo y el filamento no conduce corriente. Cuando el software de vuelo determina que debe realizarse el corte, pone el GPIO en nivel alto. El MOSFET pasa a conducir y cierra el circuito batería--filamento--drain--source--GND. La corriente calienta el filamento hasta fundir la cuerda, liberando la carga útil.
+El descenso comienza cuando revienta el globo o cuando actúa el sistema de liberación descrito en la sección~\ref{sistema-de-liberacion-del-globo}.
 
 \subsection{Comunicación post-aterrizaje}\label{sistema-de-comunicaciuxf3n-post-aterrizaje}
 
