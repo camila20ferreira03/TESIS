@@ -2125,7 +2125,40 @@ Gestion de Energia: Apagar SDR: Desactivar la conexion a ADALM-Pluto SDR cuando 
 
 \subsection{Energy Budget}\label{energy-budget}
 
-PONER TABLA
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.15}
+  \caption{Presupuesto energético del payload. $V$: tensión, $I$: corriente, $P$: potencia, $t$: duración de uso, $E$: energía.}
+  \label{tab:presupuesto-energetico}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{3.8cm}
+                  >{\raggedright\arraybackslash}p{3.0cm}
+                  rrrrr}
+    \toprule
+    \textbf{Dispositivo} & \textbf{Modo} & \textbf{$V$ [V]} & \textbf{$I$ [mA]} & \textbf{$P$ [W]} & \textbf{$t$ [h]} & \textbf{$E$ [Wh]} \\
+    \midrule
+    Raspberry Pi 5                  & Codificación + firmware & 5   & 1800   & 9                    & 3   & 27                   \\
+    ADALM-PLUTO SDR                 & Transmitiendo           & 5   & 340    & 2,15                 & 1,5 & 2,795                \\
+    EBYTE LoRa E22-400T22S (SX1262) & Transmitiendo a 22 dBm  & 5   & 133    & 0,665                & 0,3 & 0,1995               \\
+                                    & Idle                    & 5   & 11     & 0,055                & 2,7 & 0,1485               \\
+    Conversor MAX31865              & Activo                  & 3,3 & 3,5    & 0,01155              & 3   & 0,03465              \\
+    Sensor MS5611                   & Activo                  & 3,3 & 1.5 & $3{,}3\cdot10^{-7}$  & 3   & $9{,}9\cdot10^{-7}$  \\
+    Medidor INA226                  & Activo                  & 5   & 0,42   & 0,0021               & 3   & 0,0063               \\
+    GPS u-blox NEO-6M               & Activo                  & 3,3 & 67     & 0,2211               & 13  & 2,8743               \\
+    Camera Module 3                 & Activo                  & 5   & 300    & 1,5                  & 3   & 4,5                  \\
+    Quectel BC660K-GL (NB-IoT)      & Idle                    & 3,3 & 0,11   & 0,000363             & 3   & 0,001089             \\
+    Amplificador ZX60-V63+          & Activo                  & 5   & 78     & 0,39                 & 1,3 & 0,507                \\                
+    \bottomrule
+  \end{tabular}
+\end{table}
+\cite{ref60}\cite{ref116}\cite{ref117}\cite{ref118}\cite{ref119}
+
+
+Capacidad total requerida durante el vuelo: 37,84~Wh.
+
+
+
 
 \subsection{Baterias}\label{baterias-1}
 
@@ -2573,6 +2606,24 @@ Para el enlace de video, se tenían 112.58 dB de atenuación de espacio libre. S
   \includegraphics[width=0.8\linewidth]{./imagenes/grafica-RSSI-distancia.png}
 \end{center}
 
+\subsection{Estadisticas tramas recibidas}\label{estadisticas-tramas-recibidas}
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{p{4.2cm}cccc}
+    \toprule
+    \textbf{Fase} & \textbf{\shortstack{Paquetes transmitidos}} & \textbf{Recibidos} & \textbf{\% recibido} & \textbf{Perdidos} \\
+    \midrule
+    \textbf{Ascenso}& 674 & 621 & \textbf{92,1\,\%} & 53 \\
+    \midrule
+    \textbf{Descenso} & 176 & 172 & \textbf{97,7\,\%} & 4 \\
+    \midrule
+    \textbf{Total} & \textbf{850} & \textbf{793} & 93,3\,\% & \textbf{57} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Paquetes recibidos por fase del vuelo}
+\end{table}
+
 \subsection{Graficas con datos capturados por el payload}\label{graficas-con-datos-capturados-por-el-payload}
 
 \begin{center}
@@ -2590,6 +2641,9 @@ Para el enlace de video, se tenían 112.58 dB de atenuación de espacio libre. S
 \begin{center}
   \includegraphics[width=0.8\linewidth]{./imagenes/grafica-voltaje.png}
 \end{center}
+
+
+
 
 \subsection{Trámites}\label{tramites}
 
