@@ -851,31 +851,33 @@ Un amplificador de potencia (PA) convierte señales de baja potencia en una de m
   Eficiencia: Refiere a la eficacia con la que la potencia de CC de entrada se convierte en potencia de salida de RF, expresada típicamente como un porcentaje. La alta eficiencia minimiza el desperdicio de energía, reduce la generación de calor y extiende la vida útil de la batería \cite{ref89}.
 \item
   Linealidad (IPn): Si un amplificador se comporta linealmente, entonces la señal de salida cambiará proporcionalmente a la señal de entrada \cite{ref90}. La no linealidad tiene como producto armónicos e interferencia intermodulación. Los productos de orden par tienden a ser fáciles de filtrar. Los de orden impar son más difíciles de filtrar porque los términos caen mas cerca de la banda útil. Debido a esto, el parámetro IP3 es una medida fundamental al tomar en cuenta el producto de tercer orden. Es el impar más significativo a excepción del primer orden (Figura~\ref{fig:intermodulacion}) \cite{ref91}.
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\linewidth,keepaspectratio]{./imagenes/image18.png}
+    \caption{Productos de intermodulación y armónicos generados por un amplificador no lineal ante dos tonos de entrada $\omega_a$ y $\omega_b$ \cite{ref91}.}
+    \label{fig:intermodulacion}
+  \end{figure}  
 \item
   P1dB: Es el punto de compresión de un amplificador en el que su potencia de salida es 1 dB menor que la que tendría si mantuviera un comportamiento lineal ideal. Esta especificación permite determinar el límite superior de la región de operación lineal del amplificador. A partir de este punto, la ganancia comienza a disminuir y la potencia de salida deja de aumentar proporcionalmente con la potencia de entrada (Figura~\ref{fig:p1db}) \cite{ref92}.
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image62.png}
+    \caption{Punto de compresión de 1~dB: potencia de salida en función de la potencia de entrada (izquierda) y caída de la ganancia al aumentar la potencia de entrada (derecha) \cite{ref94}.}
+    \label{fig:p1db}
+  \end{figure}
 \item
   Psat: Es la potencia máxima de salida de un amplificador. Corresponde al punto en el que el amplificador alcanza la saturación y ya no puede aumentar su potencia de salida, incluso si se continúa incrementando la potencia de entrada \cite{ref92}.
 \item
   Frecuencia de operación: Define el espectro de frecuencias dentro del cual un amplificador de potencia de RF mantiene el rendimiento especificado \cite{ref93}.
 \end{itemize}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.6\linewidth,keepaspectratio]{./imagenes/image18.png}
-\caption{Productos de intermodulación y armónicos generados por un amplificador no lineal ante dos tonos de entrada $\omega_a$ y $\omega_b$ \cite{ref91}.}
-\label{fig:intermodulacion}
-\end{figure}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image62.png}
-\caption{Punto de compresión de 1~dB: potencia de salida en función de la potencia de entrada (izquierda) y caída de la ganancia al aumentar la potencia de entrada (derecha) \cite{ref94}.}
-\label{fig:p1db}
-\end{figure}
+
+
 
 \subsubsection{Antenas}\label{antenas-marco}
 
-Una antena está formada por elementos conductores que transmiten o reciben ondas electromagnéticas. Su tamaño y forma dependen de la frecuencia de operación y de la direccionalidad buscada. Como regla general, para que una antena sea efectiva su longitud debe ser de al menos una décima parte de la longitud de onda.
+Una antena está formada por elementos conductores que transmiten o reciben ondas electromagnéticas. Su tamaño y forma dependen de la frecuencia de operación y de la direccionalidad buscada.
 
 \paragraph{Tipos de antenas}\label{tipos-de-antenas}
 
@@ -883,12 +885,34 @@ Una antena está formada por elementos conductores que transmiten o reciben onda
 \item
   \textbf{Dipolo:} consta de dos elementos conductores que se extienden en direcciones opuestas desde el punto de alimentación \cite{ref120}.
 \item
-  \textbf{Monopolo:} consta de un único elemento conductor, generalmente montado sobre una superficie reflectante o plano de tierra que cumple el papel de la mitad faltante del dipolo \cite{ref120}.
+  \textbf{Monopolo:} Una antena monopolo es un radiador vertical que representa "una mitad" de un dipolo, utilizando la tierra o un sistema de cables (radiales) como plano de referencia para actuar como la otra mitad. El diseño más común es el que mide un cuarto de la longitud de la onda que se quiere transmitir. Su parámetro más crítico para la eficiencia es el sistema de tierra. La tierra actúa como un "espejo" eléctrico que completa la antena. Si el sistema de tierra es pobre, gran parte de la potencia del transmisor se desperdiciará en forma de calor, se altera la impedancia y por ende se desajusta la Relación de Onda Estacionaria. Además, se degrada el patrón de radiación \cite{ref70}.
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/patron-radiacion-monopolo.png}
+    \caption{Patrón de radiación de una antena monopolo.}
+    \label{fig:patron-radiacion-monopolo}
+  \end{figure}  
+
+  En caso de usar radiales como plano de tierra, se recomienda utilizar de 3 a 4 radiales que midan también un cuarto de la longitud de onda. En el proyecto GLOBOSAT01 se utilizaron 3 elementos radiales \cite{ref71}. Un monopolo de λ/4 sobre un plano de tierra tiene una impedancia cercana a 37 Ω. Al inclinar los radiales hacia abajo (monopolo vertical) unos 45 grados, la impedancia sube hacia los 50 Ω, lo que permite una conexión directa a un cable coaxial estándar con una ROE muy baja \cite{ref70}.
+
+  En caso de usar una plancha metálica y que actúe como un plano de tierra eficaz, debe tener un tamaño suficiente para "reflejar" la señal y minimizar las pérdidas. La plancha debe extenderse desde la base del radiador al menos un cuarto de longitud de onda en todas las direcciones. En este caso, no es posible modificar la impedancia para acercarla a 50 Ω por lo que se deberá de asumir un ROE de aproximadamente 1.4 o realizar otro tipo de acoplamiento \cite{ref70}.
+
 \item
-  \textbf{Yagi:} es una antena direccional compuesta por un elemento excitado, un reflector y uno o más directores. \cite{ref120}.
+  \textbf{Yagi:} La antena Yagi-Uda es un tipo de antena direccional que se compone de varios elementos. Se trata de un arreglo parasitario, lo que significa que solo un elemento está conectado directamente al transmisor, mientras que los demás (parásitos) reirradian energía inducida por el campo electromagnético del primero. Se compone por tres elementos: reflector, excitado y director. El elemento excitado es típicamente un dipolo plegado. El reflector se coloca detrás del elemento excitado, en dirección opuesta a la radiación deseada, permitiendo cancelar o reducir la señal hacia atrás. Suele ser 3\% más largo que la longitud de media onda en el conductor. Los elementos directores se colocan delante del elemento excitado en la dirección de máxima radiación. El primer director es típicamente un 3\% más corto que el elemento excitado. Al añadir más directores, se incrementa la ganancia y se estrecha el haz de la señal \cite{ref70}.
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth,keepaspectratio]{./imagenes/image20.png}
+    \caption{Antena Yagi-Uda}
+    \label{fig:yagi-uada}
+  \end{figure} 
+
+  Los elementos se montan paralelos entre sí sobre un botalón (boom). El espaciamiento típico varía entre 0.1λ y 0.25λ. Un espaciamiento mayor suele mejorar el ancho de banda y la ganancia, pero requiere un boom más largo. La impedancia de una antena Yagi es mucho más baja que la de un dipolo común debido a la fuerte interacción eléctrica con sus elementos parásitos (reflector y directores) \cite{ref70}.
+
 \end{itemize}
 
-Los dipolos ofrecen mayor flexibilidad para usos direccionales, mientras que los monopolos son principalmente omnidireccionales. Los monopolos suelen ser más pequeños, lo que los hace adecuados para aplicaciones compactas, mientras que los dipolos generalmente proporcionan mayor alcance y eficiencia en instalaciones fijas \cite{ref120}.
+
 
 \paragraph{Construcción de antenas}\label{construcciuxf3n-y-materiales-antenas}
 
@@ -1069,26 +1093,53 @@ Para definir la distancia máxima de transmisión, se investigaron proyectos de 
   GloboSat 02: Partió de la Base Aérea de Santa Bernardina, Durazno, y alcanzó una altura máxima de 33,1 km. Aterrizó en Molles de Godoy (Lavalleja) habiendo recorrido una distancia horizontal de 130 km. El vuelo duró aproximadamente 2 horas y 55 minutos.
 \end{itemize}
 
-\includegraphics[width=3.7830in,keepaspectratio]{./imagenes/image85.png}
 
-\cite{ref36} Recorrido vuelo GloboSat 02
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.7830in,keepaspectratio]{./imagenes/image85.png}
+    \caption{Recorrido vuelo GloboSat 02 \cite{ref36} }
+    \label{fig:recorrido-globosat-02}
+\end{figure}
+
+
 
 \begin{itemize}
 \item
   GloboSat 03: La distancia en línea recta desde el punto de lanzamiento hasta el aterrizaje fue de 40 km. Alcanzó una altura de 31.1 km y el vuelo duró 2 horas y 20 minutos.
 \end{itemize}
 
-\includegraphics[width=3.0875in,keepaspectratio]{./imagenes/image49.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.0875in,keepaspectratio]{./imagenes/image49.png}
+    \caption{Recorrido vuelo GloboSat 03 \cite{ref36} }
+    \label{fig:recorrido-globosat-03}
+\end{figure}
 
-\cite{ref36} Recorrido vuelo GloboSat 03
+
+
+
 
 Para la distancia del enlace de comunicación se tomó en cuenta el peor de los casos. Se realizó una predicción de la trayectoria utilizando la herramienta de Strato Flights \cite{ref37}. La herramienta utiliza las condiciones climáticas y del viento de la fecha ingresada para la predicción. Es evidente que no es exacto. En base a los lanzamientos de GloboSat, puede pasar cualquier cosa, porque depende de factores ambientales que no son predecibles. También depende de factores controlables como la velocidad de ascenso y descenso. Sin embargo, la predicción es útil para tomar como referencia el peor caso.
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image84.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image84.png}
+    \caption{Simulación de trayectoria de vuelo con Strato Flights.}
+    \label{fig:trayectoria-strato-flights}
+\end{figure}
 
 Utilizando la herramienta de SondeHub Predictor \cite{ref38} con los mismo parámetros, se realizó otra predicción, la cual dio muy similar a la anterior.
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image50.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image50.png}
+    \caption{Simulación de trayectoria de vuelo con SondeHub Predictor.}
+    \label{fig:trayectoria-sondehub-predictor}
+\end{figure}
+
+
 
 \cite{ref17,ref19,ref20,ref32} también confirman una distancia recorrida posible por arriba de los 100 km. Como la telemetría se debe recibir durante todo el trayecto, en base a las predicciones, se estima una distancia máxima de transmisión de 250 km. Aunque las predicciones establecen más distancia, se va a restringir la distancia recorrida para que no se vaya del país. En el caso del video, idealmente la transmisión solo se da en una ventana dentro de la estratosfera, es decir, aproximadamente a los 12 km de altura debe comenzar a transmitir. Según \cite{ref38} demora aproximadamente 40 minutos en llegar a la estratosfera habiendo recorrido 40 km. Y 1 hora y 20 minutos en llegar a los 25 km de altura habiendo recorrido 100 km. En base a esto, se estimó una máxima distancia de transmisión de video de 150 km.
 
@@ -1608,6 +1659,7 @@ Entonces, se adquirió el amplificador de potencia ZX60-V63+. En 1240 mhz:
 \item
   Impedancia: 50 ohm
 \end{itemize}
+\cite{ref141}
 
 Quedando la siguiente arquitectura:
 
@@ -1623,11 +1675,9 @@ El enlace es unidireccional, desde el globo hacia la estación terrena. En el gl
 
 \includegraphics[width=3.3741in,keepaspectratio]{./imagenes/image77.png}
 
-\cite{ref44} Se prefirio un monopolo debido a la forma geométrica que tiene. Una antena monopolo es un radiador vertical que representa "una mitad" de un dipolo, utilizando la tierra o un sistema de cables (radiales) como plano de referencia para actuar como la otra mitad. El diseño más común es el que mide un cuarto de la longitud de la onda que se quiere transmitir. Su parámetro más crítico para la eficiencia es el sistema de tierra. La tierra actúa como un "espejo" eléctrico que completa la antena. Si el sistema de tierra es pobre, gran parte de la potencia del transmisor se desperdiciará en forma de calor, se altera la impedancia y por ende se desajusta la Relación de Onda Estacionaria. Además, se degrada el patrón de radiación \cite{ref70}.
+\cite{ref44} 
 
-En caso de usar radiales como plano de tierra, se recomienda utilizar de 3 a 4 radiales que midan también un cuarto de la longitud de onda. En el proyecto GLOBOSAT01 se utilizaron 3 elementos radiales \cite{ref71}. Un monopolo de λ/4 sobre un plano de tierra tiene una impedancia cercana a 37 Ω. Al inclinar los radiales hacia abajo (monopolo vertical) unos 45 grados, la impedancia sube hacia los 50 Ω, lo que permite una conexión directa a un cable coaxial estándar con una ROE muy baja \cite{ref70}.
-
-En caso de usar una plancha metálica y que actúe como un plano de tierra eficaz, debe tener un tamaño suficiente para "reflejar" la señal y minimizar las pérdidas. La plancha debe extenderse desde la base del radiador al menos un cuarto de longitud de onda en todas las direcciones. En este caso, no es posible modificar la impedancia para acercarla a 50 Ω por lo que se deberá de asumir un ROE de aproximadamente 1.4 o realizar otro tipo de acoplamiento \cite{ref70}.
+Se prefirió un monopolo debido a la forma geométrica que tiene y su patron de radiacion que limita la radiación hacia el suelo, donde se encuentra la estación terrena. 
 
 \subsection{Construcción}\label{construcciuxf3n}
 
@@ -2174,7 +2224,7 @@ Gestion de Energia: Apagar SDR: Desactivar la conexion a ADALM-Pluto SDR cuando 
   \small
   \setlength{\tabcolsep}{3.5pt}
   \renewcommand{\arraystretch}{1.15}
-  \caption{Presupuesto energético del payload. $V$: tensión, $I$: corriente, $P$: potencia, $t$: duración de uso, $E$: energía.}
+  \caption{Presupuesto energético del payload durante el vuelo. $V$: tensión, $I$: corriente, $P$: potencia, $t$: duración de uso, $E$: energía.}
   \label{tab:presupuesto-energetico}
   \begin{tabular}{>{\raggedright\arraybackslash}p{3.8cm}
                   >{\raggedright\arraybackslash}p{3.0cm}
@@ -2182,24 +2232,26 @@ Gestion de Energia: Apagar SDR: Desactivar la conexion a ADALM-Pluto SDR cuando 
     \toprule
     \textbf{Dispositivo} & \textbf{Modo} & \textbf{$V$ [V]} & \textbf{$I$ [mA]} & \textbf{$P$ [W]} & \textbf{$t$ [h]} & \textbf{$E$ [Wh]} \\
     \midrule
-    Raspberry Pi 5                  & Codificación + firmware & 5   & 1800   & 9                    & 3   & 27                   \\
-    ADALM-PLUTO SDR                 & Transmitiendo           & 5   & 340    & 2,15                 & 1,5 & 2,795                \\
-    EBYTE LoRa E22-400T22S (SX1262) & Transmitiendo a 22 dBm  & 5   & 133    & 0,665                & 0,3 & 0,1995               \\
-                                    & Idle                    & 5   & 11     & 0,055                & 2,7 & 0,1485               \\
-    Conversor MAX31865              & Activo                  & 3,3 & 3,5    & 0,01155              & 3   & 0,03465              \\
-    Sensor MS5611                   & Activo                  & 3,3 & 1.5 & $3{,}3\cdot10^{-7}$  & 3   & $9{,}9\cdot10^{-7}$  \\
-    Medidor INA226                  & Activo                  & 5   & 0,42   & 0,0021               & 3   & 0,0063               \\
-    GPS u-blox NEO-6M               & Activo                  & 3,3 & 67     & 0,2211               & 13  & 2,8743               \\
-    Camera Module 3                 & Activo                  & 5   & 300    & 1,5                  & 3   & 4,5                  \\
-    Quectel BC660K-GL (NB-IoT)      & Idle                    & 3,3 & 0,11   & 0,000363             & 3   & 0,001089             \\
-    Amplificador ZX60-V63+          & Activo                  & 5   & 78     & 0,39                 & 1,3 & 0,507                \\                
+    Raspberry Pi 5                  & Codificación + firmware & 5   & 1800 & 9        & 3   & 27       \\
+    ADALM-PLUTO SDR                 & Transmitiendo           & 5   & 340  & 1,7      & 1,5 & 2,55     \\
+    EBYTE LoRa E22-400T22S (SX1262) & Transmitiendo a 22 dBm  & 5   & 133  & 0,665    & 0,3 & 0,1995   \\
+                                    & Idle                    & 5   & 11   & 0,055    & 2,7 & 0,1485   \\
+    Conversor MAX31865              & Activo                  & 3,3 & 3,5  & 0,01155  & 3   & 0,03465  \\
+    Sensor MS5611                   & Activo                  & 3,3 & 1,5  & 0,00495  & 3   & 0,01485  \\
+    Medidor INA226                  & Activo                  & 5   & 0,42 & 0,0021   & 3   & 0,0063   \\
+    GPS u-blox NEO-6M               & Activo                  & 3,3 & 67   & 0,2211   & 3   & 0,6633   \\
+    Camera Module 3                 & Activo                  & 5   & 200  & 1        & 3   & 3        \\
+    Quectel BC660K-GL (NB-IoT)      & Idle                    & 3,3 & 0,11 & 0,000363 & 3   & 0,001089 \\
+    Amplificador ZX60-V63+          & Activo                  & 5   & 78   & 0,39     & 1,5 & 0,585    \\
     \bottomrule
   \end{tabular}
 \end{table}
-\cite{ref60}\cite{ref116}\cite{ref117}\cite{ref118}\cite{ref119}
+\cite{ref60}\cite{ref116}\cite{ref117}\cite{ref118}\cite{ref119}\cite{ref140}\cite{ref141}
 
 
-Capacidad total requerida durante el vuelo: 37,84~Wh.
+Capacidad total requerida durante el vuelo: 34,2~Wh.
+
+
 
 
 
@@ -2474,23 +2526,44 @@ Una vez todo fijo a la caja, se colocó en la estructura de la estación terrena
 
 En la estación terrena, se determinó que la mejor opción es tener una antena de ganancia media o alta. Las antenas Yagi-Uda son muy utilizadas en proyectos similares \cite{ref2,ref44,ref71}. La estación terrena se encuentra en un lugar fijo y estable en la Tierra. A diferencia del globo, que está en movimiento constante y girando, la antena de la estación terrena no necesita ser omnidireccional. Esto permite utilizar antenas altamente directivas que concentran su sensibilidad en una dirección específica, captando señales mucho más débiles. De esta forma, compensar la baja ganancia y la radiación débil del transmisor del globo, logrando un buen enlace aunque la antena del globo sea simple y de baja ganancia.
 
-La antena Yagi-Uda se trata de un arreglo parasitario, lo que significa que solo un elemento está conectado directamente al transmisor, mientras que los demás (parásitos) reirradian energía inducida por el campo electromagnético del primero. Se compone por tres elementos: reflector, excitado y director. El elemento excitado es típicamente un dipolo plegado. El reflector se coloca detrás del elemento excitado, en dirección opuesta a la radiación deseada, permitiendo cancelar o reducir la señal hacia atrás. Suele ser 3\% más largo que la longitud de media onda en el conductor. Los elementos directores se colocan delante del elemento excitado en la dirección de máxima radiación. El primer director es típicamente un 3\% más corto que el elemento excitado. Al añadir más directores, se incrementa la ganancia y se estrecha el haz de la señal \cite{ref70}. 
-
-\includegraphics[width=2.5938in,keepaspectratio]{./imagenes/image20.png}
-
-Los elementos se montan paralelos entre sí sobre un botalón (boom). El espaciamiento típico varía entre 0.1λ y 0.25λ. Un espaciamiento mayor suele mejorar el ancho de banda y la ganancia, pero requiere un boom más largo. La impedancia de una antena Yagi es mucho más baja que la de un dipolo común debido a la fuerte interacción eléctrica con sus elementos parásitos (reflector y directores) \cite{ref70}.
-
 \subsubsection{Antenas adquiridas}\label{antenas-adquiridas}
 
 Se verificó el acoplamiento de las antenas Yagi adquiridas.
 
 Telemetria:
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image12.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/antena-70cm.png}
+    \caption{Antena Yagi-Uda aquirida para recibir telemetría \cite{ref142}}
+    \label{fig:antena-70cm}
+\end{figure}  
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image12.png}
+    \caption{Medición de acoplamiento de la antena Yagi-Uda para recibir telemetría}
+    \label{fig:acoplamiento-antena-70cm}
+\end{figure}  
+
 
 Video:
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image2.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/antena-23cm.png}
+    \caption{Antena Yagi-Uda prestada por Fernando Manacorda para recibir video \cite{ref143}}
+    \label{fig:antena-23cm}
+\end{figure}  
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image2.png}
+    \caption{Medición de acoplamiento de la antena Yagi-Uda para recibir video}
+    \label{fig:acoplamiento-antena-23cm}
+\end{figure}  
 
 Las dos antenas obtuvieron muy buenos acoplamientos, ambas reflejan menos del 1\% de la potencia que les incide.
 
