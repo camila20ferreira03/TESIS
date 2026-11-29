@@ -2406,7 +2406,7 @@ Gestion de Energia: Apagar SDR: Desactivar la conexion a ADALM-Pluto SDR cuando 
 
 \subsection{Energy Budget}\label{energy-budget}
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \small
   \setlength{\tabcolsep}{3.5pt}
@@ -2419,7 +2419,7 @@ Gestion de Energia: Apagar SDR: Desactivar la conexion a ADALM-Pluto SDR cuando 
     \toprule
     \textbf{Dispositivo} & \textbf{Modo} & \textbf{$V$ [V]} & \textbf{$I$ [mA]} & \textbf{$P$ [W]} & \textbf{$t$ [h]} & \textbf{$E$ [Wh]} \\
     \midrule
-    Raspberry Pi 5                  & Codificación + firmware & 5   & 1800 & 9        & 3   & 27       \\
+    Raspberry Pi 5                  & Codificación + firmware & 5   & 600  & 3        & 3   & 9       \\
     ADALM-PLUTO SDR                 & Transmitiendo           & 5   & 340  & 1,7      & 1,5 & 2,55     \\
     EBYTE LoRa E22-400T22S (SX1262) & Transmitiendo a 22 dBm  & 5   & 133  & 0,665    & 0,3 & 0,1995   \\
                                     & Idle                    & 5   & 11   & 0,055    & 2,7 & 0,1485   \\
@@ -2433,14 +2433,38 @@ Gestion de Energia: Apagar SDR: Desactivar la conexion a ADALM-Pluto SDR cuando 
     \bottomrule
   \end{tabular}
 \end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.15}
+  \caption{Presupuesto energético del payload despues de aterrizar. $V$: tensión, $I$: corriente, $P$: potencia, $t$: duración de uso, $E$: energía.}
+  \label{tab:presupuesto-energetico-2}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{3.8cm}
+                  >{\raggedright\arraybackslash}p{3.0cm}
+                  rrrrr}
+    \toprule
+    \textbf{Dispositivo} & \textbf{Modo} & \textbf{$V$ [V]} & \textbf{$I$ [mA]} & \textbf{$P$ [W]} & \textbf{$t$ [h]} & \textbf{$E$ [Wh]} \\
+    \midrule
+    Raspberry Pi 5                  & Codificación + firmware & 5   & 600  & 3        & 5   & 15        \\
+    EBYTE LoRa E22-400T22S (SX1262) & Transmitiendo a 22 dBm  & 5   & 133  & 0,665    & 0,5 & 0,3325    \\
+                                    & Idle                    & 5   & 11   & 0,055    & 4,5 & 0,2475    \\
+    Conversor MAX31865              & Activo                  & 3,3 & 3,5  & 0,01155  & 5   & 0,05775   \\
+    Sensor MS5611                   & Activo                  & 3,3 & 1,5  & 0,00495  & 5   & 0,02475   \\
+    Medidor INA226                  & Activo                  & 5   & 0,42 & 0,0021   & 5   & 0,0105    \\
+    GPS u-blox NEO-6M               & Activo                  & 3,3 & 67   & 0,2211   & 5   & 1,1055    \\
+    Camera Module 3                 & Activo                  & 5   & 200  & 1        & 5   & 5         \\
+    Quectel BC660K-GL (NB-IoT)      & Transmitiendo a 23 dBm  & 3,3 & 330  & 1,089    & 0,5 & 0,5445    \\
+                                    & Idle                    & 3,3 & 0,11 & 0,000363 & 4,5 & 0,0016335 \\
+    \midrule
+    \multicolumn{6}{l}{\textbf{Total}} & \textbf{22,32} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 \cite{ref60}\cite{ref116}\cite{ref117}\cite{ref118}\cite{ref119}\cite{ref140}\cite{ref141}
 
-
-Capacidad total requerida durante el vuelo: 34,2~Wh.
-
-
-
-
+Capacidad total requerida durante el vuelo: 38,52~Wh.
 
 
 \subsection{Baterias}\label{baterias-1}
@@ -2931,13 +2955,13 @@ Para recibir el video, se evaluaron varias opciones. \cite{ref49} compara distin
 
 \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image5.png}
 
-\cite{ref43} \hl{destaca al RTL-SDR como un receptor de ultra bajo costo que es ideal para el análisis espectral básico, muy utilizado en proyectos de globos para recibir telemetría y datos de GPS.}
+\cite{ref43} destaca al RTL-SDR como un receptor de ultra bajo costo que es ideal para el análisis espectral básico, muy utilizado en proyectos de globos para recibir telemetría y datos de GPS.
 
-\hl{El RTL-SDR ha sido utilizado como receptor de video digital en diversos proyectos experimentales. El proyecto OH3VHH-1 recibió transmisiones DVB-S1 desde un globo estratosférico} \cite{ref51}\hl{, el Horus Project empleó RTL-SDR para la recepción de DATV de gran altitud} \cite{ref52}\hl{, y radioaficionados utilizaron este mismo dispositivo para recibir las transmisiones DVB-S de la Estación Espacial Internacional (ISS)} \cite{ref53}\hl{.}
+El RTL-SDR ha sido utilizado como receptor de video digital en diversos proyectos experimentales. El proyecto OH3VHH-1 recibió transmisiones DVB-S1 desde un globo estratosférico \cite{ref51}, el Horus Project empleó RTL-SDR para la recepción de DATV de gran altitud \cite{ref52}, y radioaficionados utilizaron este mismo dispositivo para recibir las transmisiones DVB-S de la Estación Espacial Internacional (ISS) \cite{ref53}.
 
 \hl{Se adquirió un RTL-SDR V3 por su muy bajo costo comparado con las otras opciones. Además, su ancho de banda de operación estable de 2.56 Mhz es ideal para lo que requerimos para el video. También cuenta con una comunidad muy amplia y mucha documentación disponible.}
 
-El receptor de telemetría es el mismo módulo \hl{EBYTE LoRa E22-400T22S.}
+El receptor de telemetría es el mismo módulo EBYTE LoRa E22-400T22S. 
 
 \subsubsection{Librería gr-dvbs2rx}\label{libreria-gr-dvbs2rx}
 
