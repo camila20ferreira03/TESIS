@@ -260,6 +260,7 @@ El/Los autor/autores de este trabajo final de carrera declara(n) que es/son el/l
 \item Fernando Manacorda 
 \item Charlie Pechiar
 \item Radio Club Uruguay
+\item Gustavo Compagnone
 \item Linde 
 \item Marcelo Barglavaz 
 \item Diego Belotti 
@@ -2457,12 +2458,11 @@ Gestion de Energia: Apagar SDR: Desactivar la conexion a ADALM-Pluto SDR cuando 
     Camera Module 3                 & Activo                  & 5   & 200  & 1        & 5   & 5         \\
     Quectel BC660K-GL (NB-IoT)      & Transmitiendo a 23 dBm  & 3,3 & 330  & 1,089    & 0,5 & 0,5445    \\
                                     & Idle                    & 3,3 & 0,11 & 0,000363 & 4,5 & 0,0016335 \\
-    \midrule
-    \multicolumn{6}{l}{\textbf{Total}} & \textbf{22,32} \\
-    \bottomrule
+    \bottomrule      
+    \cite{ref60}\cite{ref116}\cite{ref117}\cite{ref118}\cite{ref119}\cite{ref140}\cite{ref141}                          
   \end{tabular}
 \end{table}
-\cite{ref60}\cite{ref116}\cite{ref117}\cite{ref118}\cite{ref119}\cite{ref140}\cite{ref141}
+
 
 Capacidad total requerida durante el vuelo: 38,52~Wh.
 
@@ -2750,7 +2750,7 @@ Los dos alcanzan una velocidad de descenso de entre 5 y 5,5 m/s para un payload 
 
 También se consideró fabricar un paracaídas casero con tela, hilo y líneas de nylon, pero se descartó por varios motivos. Primero, no se iban a poder hacer ensayos de caídas reales, por lo que se iba a estar seguro si funcionaba. No se iba a poder confirmar que efectivamente bajara a una velocidad de 5 m/s. El payload corre mucho riesgo de romperse en caso de bajar más rápido, o de caer fuera del país si desciende muy lento. Segundo, los paracaídas comerciales evaluados, usan patrones de corte y costura optimizados para evitar enredos. Tratar de reproducir esto sin experiencia previa es muy riesgoso ya que puede fallar al abrirse. Además, a diferencia de un componente electrónico que se puede probar acá en la tierra, el paracaídas se valida solo en el vuelo real bajando desde decenas de kilómetros de altura. Por último, usar un paracaídas comercial con especificaciones y datos de prueba publicados permite justificar el diseño del sistema de recuperación con datos verificables, en vez de tener estimaciones propias.
 
-Se seleccionó el Rocketman High Altitude Balloon Parachute de 4 ft. Cumple con el objetivo de velocidad de aterrizaje. Tiene la mejor relación arrastre/peso de las opciones evaluadas minimizando el peso total del sistema. Su diseño de 4 líneas y material ripstop reduce el riesgo de enredo y garantiza una apertura estable. Además, es una empresa confiable que realizó sistemas de recuperación para empresas reconocidas como Nasa o SpaceX \cite{ref98}. Se descartó la opción de High Altitude Science por tener el doble de peso y también por costar el doble de precio.
+Se seleccionó el Rocketman High Altitude Balloon Parachute de 4 ft. Cumple con el objetivo de velocidad de aterrizaje. Tiene la mejor relación arrastre/peso de las opciones evaluadas minimizando el peso total del sistema. Su diseño de 4 líneas y material ripstop reduce el riesgo de enredo y garantiza una apertura estable. Además, es una empresa confiable que realizó sistemas de recuperación para empresas reconocidas como NASA o SpaceX \cite{ref98}. Se descartó la opción de High Altitude Science por tener el doble de peso y también por costar el doble de precio.
 
 El descenso comienza cuando revienta el globo o cuando actúa el sistema de liberación descrito en la sección~\ref{sistema-de-liberacion-del-globo}.
 
@@ -2959,7 +2959,7 @@ Para recibir el video, se evaluaron varias opciones. \cite{ref49} compara distin
 
 El RTL-SDR ha sido utilizado como receptor de video digital en diversos proyectos experimentales. El proyecto OH3VHH-1 recibió transmisiones DVB-S1 desde un globo estratosférico \cite{ref51}, el Horus Project empleó RTL-SDR para la recepción de DATV de gran altitud \cite{ref52}, y radioaficionados utilizaron este mismo dispositivo para recibir las transmisiones DVB-S de la Estación Espacial Internacional (ISS) \cite{ref53}.
 
-\hl{Se adquirió un RTL-SDR V3 por su muy bajo costo comparado con las otras opciones. Además, su ancho de banda de operación estable de 2.56 Mhz es ideal para lo que requerimos para el video. También cuenta con una comunidad muy amplia y mucha documentación disponible.}
+Se adquirió un RTL-SDR V3 por su muy bajo costo comparado con las otras opciones. Además, su ancho de banda de operación estable de 2.56 Mhz es ideal para lo que requerimos para el video. También cuenta con una comunidad muy amplia y mucha documentación disponible.
 
 El receptor de telemetría es el mismo módulo EBYTE LoRa E22-400T22S. 
 
@@ -3155,7 +3155,7 @@ Para el enlace de video, se tenían 112.58 dB de atenuación de espacio libre. S
     \end{tabular}
     \captionof{table}{Pendiente de RSSI en función de la distancia}
   \end{center}
-  \item Los tres huecos en las graficas de vuelo son producto de dos veces que se apago la Raspberry Pi del payload y una vez que se apago la estacion terrena por falta de energía en la batería que la estaba alimentando. Que el payload se haya apagado y vuelto a prender indica el correcto funcionamiento del cirtcuito NE555N.
+  \item Los tres huecos en las graficas de vuelo 3D son producto de dos veces que se apago la Raspberry Pi del payload y una vez que se apago la estacion terrena por falta de energía en la batería que la estaba alimentando. Que el payload se haya apagado y vuelto a prender indica el correcto funcionamiento del cirtcuito NE555N. En las graficas generadas a partir de los datos capturados por el payload, se puede ver como se apaha la Rasberry Pi justo antes de tocar tierra.
 \end{itemize}
 
 \subsection{Vuelo en Google Earth}\label{vuelo-en-google-earth}
