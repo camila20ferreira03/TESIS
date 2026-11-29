@@ -913,7 +913,6 @@ Una antena está formada por elementos conductores que transmiten o reciben onda
 \end{itemize}
 
 
-
 \paragraph{Construcción de antenas}\label{construcciuxf3n-y-materiales-antenas}
 
 La velocidad de propagación de la onda de radio a lo largo de un hilo conductor de cobre es ligeramente menor que la velocidad de la luz en el espacio libre. Debido al propio material y otros efectos capacitivos, la longitud del elemento radiador suele ser aproximadamente 5\% menor que la longitud teórica de un cuarto de onda \cite{ref70}.
@@ -2930,8 +2929,53 @@ Además, proporciona la aplicación dvbs2-tx para la transmisión. Al igual que 
 
 \section{Dashboard}\label{dashboard}
 
-\textbf{\hfill\break
-}
+\subsection{Diseño del dashboard}\label{diseno-dashboard}
+
+\subsubsection{Aspectos de diseño}\label{aspectos-diseno-dashboard}
+
+Los principales aspectos de diseño del sistema de dashboard y almacenamiento de información de la misión son la seguridad y la tolerancia a fallos. Esta última incluye tanto la redundancia, para evitar la pérdida de información ante fallas de componentes, como la escalabilidad, para que el sistema pueda responder correctamente ante aumentos de carga durante la transmisión en vivo.
+
+\subsubsection{Arquitectura}\label{arquitectura-dashboard}
+
+El sistema corre en Google Cloud y se divide en tres partes: la ingesta de datos, la persistencia y la visualización de datos. La arquitectura se muestra en la Figura~\ref{fig:arquitectura-dashboard}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/arquitectura-dashboard.png}
+\caption{Arquitectura del sistema de dashboard en Google Cloud.}
+\label{fig:arquitectura-dashboard}
+\end{figure}
+
+El dashboard es una aplicación estática sin servidor propio. Sus archivos se guardan en un bucket de Cloud Storage y se distribuyen con Cloud CDN desde los edge nodes de Google, cerca de cada usuario. Delante del CDN hay un HTTPS Load Balancer global de Cloud Load Balancing, que es el único punto de entrada para los visitantes, en el dominio stratovision.xyz. La ground station no pasa por él: llama directamente al servicio ingest con su token de IAM.
+
+Durante la transmisión en vivo se espera un número elevado de usuarios, por lo que el backend corre en Cloud Run, una plataforma que ejecuta contenedores sin administrar servidores y ajusta la cantidad de instancias según la demanda, incluso bajando a cero cuando no hay tráfico. Cloud Build construye una sola imagen Docker, que se guarda en Artifact Registry y se despliega como tres servicios independientes: ingest, publico y MQTT/APRS.
+
+Dado que el tráfico proveniente de la ground station es crítico, la ingesta corre en un servicio separado del que atiende a los usuarios. Así, un aumento de visitas no afecta la recepción de telemetría. El servicio ingest recibe por HTTPS los datos y comandos que envía la ground station y, mediante Identity and Access Management (IAM), se definió una cuenta de servicio para la ground station con un rol que le permite invocar el servicio. Cualquier otro pedido se rechaza antes de llegar al contenedor. Además, valida cada paquete contra un esquema JSON y usa un identificador único por paquete, de modo que un reenvío no genera duplicados.
+
+El servicio publico expone la API de solo lectura que consulta el dashboard y solo recibe tráfico a través del Load Balancer. Para soportar picos de usuarios, guarda en memoria las respuestas de todos sus endpoints durante unos 2 segundos. Así, si muchos usuarios piden lo mismo dentro de ese intervalo, el servicio responde desde esa copia sin volver a consultar Firestore. Además, está protegido con Cloud Armor, que limita cada IP a unas 120 consultas por minuto y rechaza el exceso antes de que llegue a Cloud Run. El dashboard consulta la API cada 3 segundos aproximadamente y reduce la frecuencia si el servidor responde que está saturado.
+
+El servicio MQTT/APRS tiene como objetivo incorporar al sistema datos de posición que no llegan por la ground station. Por un lado, recibe desde APRS-IS las posiciones de la baliza que capta la red de radioaficionados y que esa red publica en internet. Por otro, escucha el broker MQTT donde el módulo NarrowBand-IoT del payload publica sus datos. Para eso mantiene ambas conexiones siempre abiertas, por lo que tiene al menos una instancia activa en todo momento.
+
+Para almacenar los datos se eligió Firestore, una base de datos NoSQL de documentos dentro de GCP. Allí se guarda la telemetría que envía la ground station, un paquete cada 10 segundos. Es una base documental de baja latencia, adecuada para el vuelo en curso: el dashboard la lee con frecuencia, porque el servicio publico la consulta cada pocos segundos, el servicio ingest escribe en ella mediante transacciones y cada tipo de dato queda en su propia colección. Como hay un único vuelo activo a la vez, este modelo simple alcanza sin necesidad de un servidor SQL administrado. Los servicios ingest y MQTT/APRS escriben en ella con la misma cuenta de servicio, con permiso de lectura y escritura, mientras que el servicio publico usa otra cuenta que solo puede leer.
+
+Se guardan tres tipos de datos:
+
+\begin{enumerate}
+\item
+  \textbf{Telemetría y posiciones.} Se almacenan en Firestore, una base de datos NoSQL de documentos dentro de GCP. La colección de paquetes guarda la telemetría LoRa validada (temperatura, presión, GPS, estado del sistema, entre otros). Otras colecciones guardan las posiciones recibidas por NB-IoT y por APRS, y los paquetes que llegan fuera del vuelo.
+\item
+  \textbf{Estado del vuelo.} También en Firestore, un documento de configuración guarda el estado de la misión (inactivo, esperando, en vuelo o terminado) y las horas de inicio y fin. Las acciones de administración, como iniciar o terminar un vuelo, se hacen desde la ground station a través del servicio ingest.
+\item
+  \textbf{Archivo histórico.} Al cerrar un vuelo, los datos se exportan a un bucket de Cloud Storage con versionado, en formato JSONL y CSV junto con un resumen, antes de limpiar la base de datos para el siguiente vuelo.
+\end{enumerate}
+
+El dashboard es público y no tiene cuentas de usuario, por lo que no se almacenan datos de usuarios.
+
+\subsection{Transmisión de video en YouTube}\label{transmision-youtube}
+
+La transmisión de video en vivo se hace a través de YouTube y se muestra en el dashboard con el reproductor embebido, en dos recuadros: uno para el payload y otro para el armado.
+
+El video del payload se va guardando en la ground station en archivos .ts, y un programa en Python lo retransmite a YouTube por RTMP. Para conectarse usa la clave de transmisión del canal.
 
 \parte{Parte VI: Validación y cierre}
 
