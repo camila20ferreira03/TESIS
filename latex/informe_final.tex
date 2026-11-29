@@ -1801,7 +1801,8 @@ Para la última iteración se soldaron los segmentos de alambre de cobre de 2 mm
 \end{figure}
 
 
-Formulamos la relación entre la potencia reflejada y la potencia transmitida en función del ROE:
+Formula de la relación entre la potencia reflejada y la potencia transmitida en función del ROE:
+
 \(P_{Reflejada\ } = \ P_{Transmitida}\ .\ {(\frac{ROE\  - \ 1}{ROE\  + \ 1})}^{2}\)
 
 \begin{figure}[H]
@@ -2765,7 +2766,24 @@ Después de llegar a tierra, el dispositivo continúa enviando cada 10 minutos h
 
 \subsection{Procedimiento de localización y recuperación}\label{localizacion-recuperacion}
 
-\pendiente{Procedimiento de localización y recuperación.}
+Como el payload no pudo conectarse a la red NB-IoT, se tuvo que recurrir a otra estrategia para localizarlo. Primero se utilizo la última trama de telemetría recibida por LoRa para estimar la ubicación aproximada. Luego, estando cerca de la ubicación, con ayuda de Ricardo Pereira y Pablo Vidal, se detectó que el modulo APRS seguia transmitiendo. Utilizando un receptor de APRS y una antena direccional, se detectaban picos en el espectro, pero no se lograba decoficiar la señal.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/busqueda-aprs.jpg}
+    \caption{Busqueda del payload mediante el módulo APRS.}
+    \label{fig:busqueda-aprs}
+\end{figure}
+
+Después de varias veces frenando y avanzando, se logró decodificar la señal y obtener la ubicación exacta del payload. 
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/recuperacion.jpg}
+    \caption{Estado del payload al momento de la recuperación.}
+    \label{fig:recuperacion}
+\end{figure}
 
 \parte{Parte V: Segmento terrestre}
 
@@ -2983,46 +3001,101 @@ El video del payload se va guardando en la ground station en archivos .ts, y un 
 
 \subsection{Pruebas de laboratorio}\label{laboratorio}
 
-En primer lugar, después de varios intentos, se lograron las transmisiones de video y telemetría en el laboratorio, a menos de 10 metros de distancia.
+En primer lugar, se lograron las transmisiones de video y telemetría en el laboratorio, a menos de 10 metros de distancia.
 
-Telemetria:
+Telemetría:
 
-\includegraphics[width=3.0497in,keepaspectratio]{./imagenes/image88.png}\includegraphics[width=3.0473in,keepaspectratio]{./imagenes/image17.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.0497in,keepaspectratio]{./imagenes/image88.png}\includegraphics[width=3.0473in,keepaspectratio]{./imagenes/image17.png}
+    \caption{Primeras pruebas de transmisión de telemetría en laboratorio.}
+    \label{fig:primeras-pruebas-telemetria}
+\end{figure}
+
 
 Video:
 
-\includegraphics[width=2.7031in,keepaspectratio]{./imagenes/image96.png}\includegraphics[width=2.9479in,keepaspectratio]{./imagenes/image39.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.7031in,keepaspectratio]{./imagenes/image96.png}\includegraphics[width=2.9479in,keepaspectratio]{./imagenes/image39.png}
+    \caption{Primeras pruebas de transmisión de video en laboratorio.}
+    \label{fig:primeras-pruebas-video}
+\end{figure}
+
+
 
 \subsection{Pruebas a corta distancia}\label{corta-distancia}
 
 Después, se verificó el funcionamiento de los enlaces en simultáneo a una distancia de aproximadamente 50 metros. En esta prueba se utilizaron las dos antenas yagi en el lado de la estación terrena, y dos antenas monopolo del lado.
 
-\includegraphics[width=2.7781in,keepaspectratio]{./imagenes/image43.png}\includegraphics[width=3.0093in,keepaspectratio]{./imagenes/image98.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.7781in,keepaspectratio]{./imagenes/image43.png}\includegraphics[width=3.0093in,keepaspectratio]{./imagenes/image98.png}
+    \caption{Pruebas a 50 metros.}
+    \label{fig:pruebas-corta-distancia}
+\end{figure}
+
 
 \subsection{Simulación de larga distancia en pasillo}\label{simulaciuxf3n-larga-distancia-en-pasillo-de-la-universidad}
 
 Utilizando un medidor de potencia, se verificó la potencia con la que salía la señal de video. La prueba dio una potencia de entre 0 y 1 dBm. El ADALM-PLUTO SDR tiene una máxima potencia de salida de 7 dBm. Se puede variar la potencia de la señal alterando la escala de las muestras de los símbolos QPSK.
 
-\includegraphics[width=1.7656in,keepaspectratio]{./imagenes/image58.png}\includegraphics[width=3.7510in,keepaspectratio]{./imagenes/image44.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.7656in,keepaspectratio]{./imagenes/image58.png}\includegraphics[width=3.7510in,keepaspectratio]{./imagenes/image44.png}
+    \caption{Simulación de larga distancia en pasillo.}
+    \label{fig:simulacion-larga-distancia-pasillo}
+\end{figure}
+
+
 
 Se realizó una prueba de larga distancia preliminar en el pasillo de la universidad con línea directa. La señal que salía del transmisor tenía una potencia de entre 0 y 1 dBm. Simulando una atenuación inicial de aproximadamente 30 dB. Entre el transmisor y el receptor habían aproximadamente 65 metros, por lo que en 1240 mhz suma 70 dB de atenuación. Del lado del receptor se conectaron atenuadores pasivos entre la antena y el LNA. Se tenía un atenuador de 10 dB y otros dos de 20 dB. Se logró recibir video teniendo una atenuación total de 150 dB, pero se observó una pérdida notoria en los fotogramas. A medida que se retiran los atenuadores, disminuyen las pérdidas.
 
 \subsection{Simulación con separación de 2,5 km}\label{simulaciuxf3n-larga-distancia-con-separaciuxf3n-de-2.5-km}
 
-\includegraphics[width=3.3106in,keepaspectratio]{./imagenes/image97.png}\includegraphics[width=2.4768in,keepaspectratio]{./imagenes/image52.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.3106in,keepaspectratio]{./imagenes/image97.png}\includegraphics[width=2.4768in,keepaspectratio]{./imagenes/image52.png}
+    \caption{Simulación con separación de 2,5 km.}
+    \label{fig:simulacion-larga-distancia-2.5-km}
+\end{figure}
+
+
 
 Entre el techo de un edificio y el techo de la facultad se realizó la tercera prueba de larga distancia. Se logró recibir telemetría sin atenuadores, con una pérdida de espacio libre de 93 dB. También se recibió telemetría con 50 dB de atenuación adicional. Por otro lado, se recibió vídeo sin atenuación con una pérdida de espacio libre de 103 dB. Se adiciono 10 dB de atenuación y se logró recibir video, pero después de un rato de pruebas, se dejó de recibir video con y sin atenuación. Se sospecha que se debió a una falla con un cable que se descubrió en una prueba posterior.
 
 \subsection{Simulación con separación de 8,2 km}\label{simulaciuxf3n-larga-distancia-con-separaciuxf3n-de-8.2-km}
 Se realizó una cuarta prueba de larga distancia entre la plaza Virgilio y el faro de punta carretas. Adicionalmente, el objetivo de la prueba era verificar que las antenas funcionan a largas distancias. Para el enlace de telemetría, se tenían 103,45 dB de atenuación de espacio libre a 8,2 kilómetros y se adiciono 40 dB con atenuadores.
 
-\includegraphics[width=3.7510in,keepaspectratio]{./imagenes/prueba-4-sin-atenuadores.png}
 
-\includegraphics[width=3.7510in,keepaspectratio]{./imagenes/prueba-4-con-atenuadores.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.7510in,keepaspectratio]{./imagenes/prueba-4-sin-atenuadores.png}
+    \caption{Tramas recibidas sin atenuadores.}
+    \label{fig:prueba-4-sin-atenuadores}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.7510in,keepaspectratio]{./imagenes/prueba-4-con-atenuadores.png}
+    \caption{Tramas recibidas con atenuadores.}
+    \label{fig:prueba-4-con-atenuadores}
+\end{figure}
+
 
 Para el enlace de video, se tenían 112.58 dB de atenuación de espacio libre. Se logró recibir video, agregando 20 dB de atenuación, es decir, simulando una distancia de 82 kilómetros. Solo se tenian atenuadores de 10 y 20 dB, no se logro recibir video con mas atenuacion.
 
-\includegraphics[width=3.7510in,keepaspectratio]{./imagenes/prueba-4-video-con-atenuadores.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.7510in,keepaspectratio]{./imagenes/prueba-4-video-con-atenuadores.png}
+    \caption{Video recibido con atenuadores.}
+    \label{fig:prueba-4-video-con-atenuadores}
+\end{figure}
+
+
+
 
 
 \section{Vuelo y resultados}\label{vuelo-resultados}
@@ -3056,24 +3129,60 @@ Para el enlace de video, se tenían 112.58 dB de atenuación de espacio libre. S
       $>$ 20 km  & 595 & $-19{,}4$ \\
       \hline
     \end{tabular}
+    \captionof{table}{Pendiente de RSSI en función de la distancia}
   \end{center}
+  \item Los tres huecos en las graficas de vuelo son producto de dos veces que se apago la Raspberry Pi del payload y una vez que se apago la estacion terrena por falta de energía en la batería que la estaba alimentando. Que el payload se haya apagado y vuelto a prender indica el correcto funcionamiento del cirtcuito NE555N.
 \end{itemize}
 
 \subsection{Vuelo en Google Earth}\label{vuelo-en-google-earth}
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-arriba.png}
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-costado.png}
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-3d-1.png}
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-3d.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-arriba.png}
+    \caption{Vista superior del vuelo en Google Earth con distancia lineal recorrida y perfil de terreno.}
+    \label{fig:vuelo-arriba}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-costado.png}
+    \caption{Vista lateral del vuelo en Google Earth.}
+    \label{fig:vuelo-costado}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-3d-1.png}
+    \caption{Vuelo en 3D en Google Earth.}
+    \label{fig:vuelo-3d-1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-3d.png}
+    \caption{Vuelo en 3D en Google Earth.}
+    \label{fig:vuelo-3d-2}
+\end{figure}
+
 
 \subsection{Graficas RSSI LoRa}\label{graficas-RSSI-lora}
 
-\begin{center}
-  \includegraphics[width=0.8\linewidth]{./imagenes/grafica-RSSI.png}
-\end{center}
-\begin{center}
-  \includegraphics[width=0.8\linewidth]{./imagenes/grafica-RSSI-distancia.png}
-\end{center}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-RSSI.png}
+    \caption{Grafica RSSI LoRa en función del tiempo.}
+    \label{fig:grafica-RSSI}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-RSSI-distancia.png}
+    \caption{Grafica RSSI LoRa en función de la distancia.}
+    \label{fig:grafica-RSSI-distancia}
+\end{figure}
+
 
 \subsection{Estadisticas tramas recibidas}\label{estadisticas-tramas-recibidas}
 
@@ -3095,22 +3204,36 @@ Para el enlace de video, se tenían 112.58 dB de atenuación de espacio libre. S
 
 \subsection{Graficas con datos capturados por el payload}\label{graficas-con-datos-capturados-por-el-payload}
 
-\begin{center}
-  \includegraphics[width=0.8\linewidth]{./imagenes/grafica-altura.png}
-\end{center}
-\begin{center}
-  \includegraphics[width=0.8\linewidth]{./imagenes/grafica-temperatura.png}
-\end{center}
-\begin{center}
-  \includegraphics[width=0.8\linewidth]{./imagenes/grafica-presion.png}
-\end{center}
-\begin{center}
-  \includegraphics[width=0.8\linewidth]{./imagenes/grafica-consumo.png}
-\end{center}
-\begin{center}
-  \includegraphics[width=0.8\linewidth]{./imagenes/grafica-voltaje.png}
-\end{center}
-
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-altura.png}
+    \caption{Grafica de la altura en función del tiempo.}
+    \label{fig:grafica-altura}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-temperatura.png}
+    \caption{Grafica de la temperatura en función del tiempo.}
+    \label{fig:grafica-temperatura}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-presion.png}
+    \caption{Grafica de la presión en función del tiempo.}
+    \label{fig:grafica-presion}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-consumo.png}
+    \caption{Grafica del consumo en función del tiempo.}
+    \label{fig:grafica-consumo}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-voltaje.png}
+    \caption{Grafica del voltaje en función del tiempo.}
+    \label{fig:grafica-voltaje}
+\end{figure}
 
 
 
