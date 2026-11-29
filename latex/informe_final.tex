@@ -1392,7 +1392,15 @@ Se consideraron varios tipos de sensores, teniendo en cuenta el rango operativo 
 
 Para la temperatura externa, se decidió usar el PT100 debido a su rango operativo de -200 a 850 °C. Se va a acompañar de un conversor RTD a Digital MAX31865. El PT100 es el único sensor que va a estar afuera de la estructura. No se espera que la temperatura interior alcance temperaturas extremas. Para evitar problemas por diferencias de presión, la presión interior va a ser igual a la exterior en todo momento. Esto también permite medir la presión atmosférica correctamente. Para medir la presión se decidió usar el MS5611 por su rango operativo de 10 a 1200 hPa y su resolución de altura superior al MS5607. El MS5611 también se va a aprovechar para medir la temperatura interior. Su rango de −40 a +85 °C es suficiente. Para el posicionamiento se utilizará el GPS U-Blox NEO-6M. La altura máxima que llega a registrar es más que suficiente, permite el modo que no se desactiva a los 18 km y es muy utilizado mundialmente. Para medir la corriente y voltaje se utilizará el INA226.
 
-\includegraphics[width=3.6667in,keepaspectratio]{./imagenes/image59.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/image59.png}
+    \caption{Primer prototipo de la sonda con los sensores de telemetría.}
+    \label{fig:prototipo-sensor-telemetria}
+\end{figure}
+
+
 
 \subsection{Cantidad de bytes de telemetría a transmitir}\label{cantidad-de-bytes-de-telemetruxeda-a-transmitir}
 
@@ -1440,7 +1448,13 @@ Los estados de transmisión de video son:
 
 \subsection{Arquitectura Transmisión de Telemetría}\label{arquitectura-transmisiuxf3n-de-telemetruxeda}
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image60.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image60.png}
+    \caption{Arquitectura de transmisión de telemetría.}
+    \label{fig:arquitectura-transmision-telemetria}
+\end{figure}
+
 
 Los módulos LoRa se destacan por ser extremadamente baratos. Debido a la gran diversidad de aplicaciones IoT, existen varios tipos de módulos. Samtech desarrolló distintos chips, el más simple es el transceptor SX1262. También tienen un chip más avanzado que, además de ser un transceptor LoRa, incluye scanner de GPS y WiFi. Estos chips también se combinan con otros módulos tales como microcontroladores y bluetooth para distintas aplicaciones. Para determinar el módulo LoRa, se tomó en cuenta el rango de frecuencia de operación, la potencia de transmisión, la sensibilidad mínima, la temperatura de operación y su consumo cuando transmite. La siguiente tabla incluye los más prometedores:
 
@@ -1493,27 +1507,43 @@ Otras tecnologías para transmitir telemetría, como APRS \cite{ref3,ref32,ref34
 
 \subsection{E22-400T22S}\label{e22-400t22s}
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image65.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image65.png}
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image42.png}
+    \caption{Datasheet del E22-400T22S.\cite{ref60}}
+    \label{fig:e22-400t22s}
+\end{figure}
 
-\cite{ref60}
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image42.png}
 
-\cite{ref60} 
 
 El módulo E22-400T22S solo permite modificar el Air Data Rate y con esto automáticamente ajusta los parámetros de transmisión, como el Spreading Factor, para lograr la tasa determinada. Además, tiene tamaños de paquetes configurables 32/64/128/240 y un buffer de 1000 bytes que, en caso que los datos superen el largo configurado, parte la información en distintos paquetes y usa el buffer para almacenarlos momentáneamente \cite{ref60}.
 
 \subsubsection{PCB Adaptador}\label{pcb-adaptador}
 
-\includegraphics[width=3.6145in,keepaspectratio]{./imagenes/image51.jpg}\includegraphics[width=1.7500in,keepaspectratio]{./imagenes/image80.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.6145in,keepaspectratio]{./imagenes/image51.jpg}\includegraphics[width=1.7500in,keepaspectratio]{./imagenes/image80.png}
+    \caption{PCB Adaptador para el módulo E22-400T22S.}
+    \label{fig:pcb-adaptador}
+\end{figure}
 
 Cuando se adquirió el módulo \hl{E22-400T22S, al no tener} pines para conectarlo fácilmente con la Raspberry, se compró un PCB adaptador de SOP16 para soldar y poder conectarle pines, aprovechando el paso de 1.27 mm entre pines que tiene el módulo.
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image45.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image45.png}
+    \caption{CAD del modulo E22-400T22S.\cite{ref60}}
+    \label{fig:cad-modulo}
+\end{figure}
 
-\cite{ref60}
-
-\includegraphics[width=3.2161in,keepaspectratio]{./imagenes/image81.png}\includegraphics[width=2.5177in,keepaspectratio]{./imagenes/image38.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.2161in,keepaspectratio]{./imagenes/image81.png}\includegraphics[width=2.5177in,keepaspectratio]{./imagenes/image38.png}
+    \caption{PCB SOP16 para el módulo E22-400T22S.}
+    \label{fig:pcb-sop16}
+\end{figure}
 
 \subsection{APRS}\label{aprs}
 
@@ -1574,11 +1604,24 @@ Alpha es el \emph{Roll-off Factor.} DVB-S2 permite los valores de 0.35, 0.25 y 0
 
 Según \cite{ref40} el sistema de transmisión se compone de un transmisor, seguido de un filtro pasabanda, seguido de otros componentes como amplificadores, splitters, entre otros, y finalizado con la antena.
 
-\includegraphics[width=5.1667in,keepaspectratio]{./imagenes/image70.png}
 
-\cite{ref40} La arquitectura inicial es la siguiente:
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image89.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.1667in,keepaspectratio]{./imagenes/image70.png}
+    \caption{Arquitectura de transmisión de video.\cite{ref40}}
+    \label{fig:arquitectura-transmision-video}
+\end{figure}
+
+
+ La arquitectura inicial es la siguiente:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image89.png}
+    \caption{Arquitectura inicial de transmisión de video.\cite{ref40}}
+    \label{fig:arquitectura-inicial-transmision-video}
+\end{figure}
 
 \subsubsection{Transmisor}\label{transmisor}
 
@@ -1600,9 +1643,17 @@ Debido a restricciones de tiempo, costo y conocimiento se decidió investigar Ra
 
 Para transmitir el video, se adquirió un ADALM-PLUTO SDR\hl{. De los tres SDR, era el más económico y disponible para comprar.} 
 
-\includegraphics[width=2.0469in,keepaspectratio]{./imagenes/image26.jpg}
+
 
 \subsubsection{Amplificador de Potencia}\label{amplificador-de-potencia-1}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.0469in,keepaspectratio]{./imagenes/image26.jpg}
+    \caption{Amplificador de potencia RF2126.}
+    \label{fig:amplificador-potencia}
+\end{figure}
+
 
 Se adquirió el amplificador de potencia RF2126:
 
@@ -1637,7 +1688,14 @@ En principio se decidió poner dos RF2126 en serie con 6 dBm de potencia de entr
 
 Entonces, se adquirió el amplificador de potencia ZX60-V63+. En 1240 mhz:
 
-\includegraphics[width=2.2708in,keepaspectratio]{./imagenes/image78.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.2708in,keepaspectratio]{./imagenes/image78.png}
+    \caption{Amplificador de potencia ZX60-V63+.}
+    \label{fig:amplificador-potencia-zx60-v63}
+\end{figure}
+
 
 \begin{itemize}
 \item
@@ -1661,21 +1719,41 @@ Entonces, se adquirió el amplificador de potencia ZX60-V63+. En 1240 mhz:
 \end{itemize}
 \cite{ref141}
 
-Quedando la siguiente arquitectura:
+Quedando la arquictura de la figura \ref{fig:segunda-arquitectura}.
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image31.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image31.png}
+    \caption{Segunda arquitectura de transmisión de video.}
+    \label{fig:segunda-arquitectura}
+\end{figure}
+
 
 Después de pruebas con el medidor de potencia, se descubrió que el amplificador RF2126 saturaba en 20 dBm, por lo que se terminó descartando.
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image93.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image93.png}
+    \caption{Arquitectura final de transmisión de video.}
+    \label{fig:arquitectura-final}
+\end{figure}
+
 
 \section{Antenas de transmisión}\label{antenas-transmisiuxf3n-de-video-y-telemetruxeda}
 
 El enlace es unidireccional, desde el globo hacia la estación terrena. En el globo, se determinó que la mejor opción es usar una antena de baja ganancia, específicamente un dipolo o monopolo. El globo gira y cambia de orientación constantemente, por lo que se necesita un patrón de radiación casi omnidireccional y ancho de haz amplio. Estas antenas son simples, muy livianas, baratas y confiables, permitiendo la comunicación sin necesidad de apuntamiento preciso \cite{ref2,ref44}.
 
-\includegraphics[width=3.3741in,keepaspectratio]{./imagenes/image77.png}
 
-\cite{ref44} 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.3741in,keepaspectratio]{./imagenes/image77.png}
+    \caption{ZEPHYRUS X CubeSat Test Platform.\cite{ref44} }
+    \label{fig:zephyrus-x-cubesat-test-platform}
+\end{figure}
+
+
+
+
 
 Se prefirió un monopolo debido a la forma geométrica que tiene y su patron de radiacion que limita la radiación hacia el suelo, donde se encuentra la estación terrena. 
 
@@ -1683,9 +1761,25 @@ Se prefirió un monopolo debido a la forma geométrica que tiene y su patron de 
 
 Para construir los elementos radiadores de los monopolos, se adquirieron conectores SMA y alambre de cobre de 1mm de diámetro. De esta manera se tenía una interfaz conveniente para conectar otros cables coaxiales SMA.
 
-\includegraphics[width=2.2351in,keepaspectratio]{./imagenes/image54.png}\includegraphics[width=2.7153in,keepaspectratio]{./imagenes/image25.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.2351in,keepaspectratio]{./imagenes/image54.png}\includegraphics[width=2.7153in,keepaspectratio]{./imagenes/image25.png}
+    \caption{Conectores SMA.\cite{ref144}}
+    \label{fig:conectores-sma}
+\end{figure}
 
-Para ensamblar, se cortó un pedazo de alambre de cobre, se redujo una parte de la punta y se insertó en la clavija del conector utilizando estaño. \includegraphics[width=1.6019in,keepaspectratio]{./imagenes/image67.png}\includegraphics[width=3.6823in,keepaspectratio]{./imagenes/image73.png}
+
+Para ensamblar, se cortó un pedazo de alambre de cobre, se redujo una parte de la punta y se insertó en la clavija del conector utilizando estaño. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.6019in,keepaspectratio]{./imagenes/image67.png}\includegraphics[width=3.6823in,keepaspectratio]{./imagenes/image73.png}
+    \caption{Primeras versiones de antenas de telemetría y video.}
+    \label{fig:primeras-versiones-antenas}
+\end{figure}
+
+
+
 
 Para la antena de 433 mhz, se requirió una antena de aproximadamente 17 cm. Hacer un plano de tierra con una plancha metálica no es posible debido al tamaño, el peso y el espacio que ocupa. Se decidió que la mejor opción es utilizar radiales.
 
@@ -1693,31 +1787,73 @@ Para construir los radiales de la antena de 433 mhz se tuvo que realizar varias 
 
 Para la última iteración se soldaron los segmentos de alambre de cobre de 2 mm con terminales de bronce. Después, se soldaron tornillos sobre las puntas de la arandela cuadrada de cobre y se colocaron los terminales con los radiales sobre y se reforzó con más estaño. De esta manera se logró construir radiales que no sean fáciles de desprender de la arandela.
 
-\includegraphics[width=1.7135in,keepaspectratio]{./imagenes/image3.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.7135in,keepaspectratio]{./imagenes/image3.png}
+    \caption{Terminales de bronce para los radiales.\cite{ref145}}
+    \label{fig:terminales-bronce}
+\end{figure}
 
-\includegraphics[width=2.0208in,keepaspectratio]{./imagenes/image61.png}\includegraphics[width=1.4870in,keepaspectratio]{./imagenes/image83.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.0208in,keepaspectratio]{./imagenes/image61.png}\includegraphics[width=1.4870in,keepaspectratio]{./imagenes/image83.png}
+    \caption{Version final de los radiales de la antena de telemetría.}
+    \label{fig:version-final-radiales-telemetria}
+\end{figure}
 
+
+Formulamos la relación entre la potencia reflejada y la potencia transmitida en función del ROE:
 \(P_{Reflejada\ } = \ P_{Transmitida}\ .\ {(\frac{ROE\  - \ 1}{ROE\  + \ 1})}^{2}\)
 
-\includegraphics[width=3.5871in,keepaspectratio]{./imagenes/image41.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.5871in,keepaspectratio]{./imagenes/image41.png}
+    \caption{Acopamiento de la antena de telemetría.}
+    \label{fig:acopamiento-antena-telemetria}
+\end{figure}
 
 Con un SWR de 1.29 se refleja aproximadamente solo 1.62\% de la señal, lo cual indica un buen acoplamiento.
 
-\includegraphics[width=2.2117in,keepaspectratio]{./imagenes/image29.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.2117in,keepaspectratio]{./imagenes/image29.png}
+    \caption{Cortando plano de tierra antena de video.}
+    \label{fig:cortando-plano-tierra-antena-video}
+\end{figure}
+
 
 En relación a la antena de 1240 mhz, al principio se quiso construir aprovechando la cara inferior de la estructura. Para hacer el plano de tierra se cortó la base de 14x14 cm de aluminio y se realizó un orificio en el medio.
 
-\includegraphics[width=3.4006in,keepaspectratio]{./imagenes/image64.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.4006in,keepaspectratio]{./imagenes/image64.png}
+    \caption{Acopamiento de la antena de video con plano de tierra.}
+    \label{fig:acopamiento-antena-video-plano-tierra}
+\end{figure}
+
 
 Se verificó su acoplamiento y dieron valores aceptables, pero mejorables. Con un SWR de 1.91 se refleja aproximadamente 9\% de la potencia.
 
 Se terminó decidiendo que la antena de video se construyera con radiales debido a la flexibilidad que tiene para buscar el mejor acoplamiento posible y maximizar los valores del enlace con los recursos que se tiene.
 
-\includegraphics[width=2.2087in,keepaspectratio]{./imagenes/image22.png}\includegraphics[width=2.4501in,keepaspectratio]{./imagenes/image28.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.2087in,keepaspectratio]{./imagenes/image22.png}\includegraphics[width=2.4501in,keepaspectratio]{./imagenes/image28.png}
+    \caption{Radiales de la antena de video.}
+    \label{fig:radiales-antena-video}
+\end{figure}
+
 
 Para construir la segunda versión de la antena de video, se implementó el mismo diseño que la versión 3 de la antena de telemetría
 
-\includegraphics[width=3.6761in,keepaspectratio]{./imagenes/image6.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.6761in,keepaspectratio]{./imagenes/image6.png}
+    \caption{Acoplamiento de la antena de video con radiales.}
+    \label{fig:acopamiento-antena-video-radiales}
+\end{figure}
+
 
 Con esta nueva versión, se logró mejorar el acoplamiento significativamente. Se pasó de tener una antena que refleja el 9\% de la potencia incidente, a tener una que solo refleja aproximadamente 3\%.
 
@@ -1725,19 +1861,48 @@ Con esta nueva versión, se logró mejorar el acoplamiento significativamente. S
 
 Usando la segunda versión de los radiales, se verificó el efecto que tiene la estructura metálica del payload sobre las antenas. En primer lugar se verificó la posibilidad de tener la antena de telemetría colineal a la de video.
 
-\includegraphics[width=2.4285in,keepaspectratio]{./imagenes/image48.png}\includegraphics[width=3.3589in,keepaspectratio]{./imagenes/image91.png}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.4285in,keepaspectratio]{./imagenes/image48.png}\includegraphics[width=3.3589in,keepaspectratio]{./imagenes/image91.png}
+    \caption{Prueba de acoplamiento con antenas colineales.}
+    \label{fig:acopamiento-antenas-colineales}
+\end{figure}
+
 
 Según el resultado del VNA, tenerlas cerca, con el coaxial de telemetría pegada al radial de video afecta significativamente al acoplamiento de la antena. Con un SWR de 6.25, se refleja aproximadamente el 52\% de la potencia.
 
-\includegraphics[width=2.6413in,keepaspectratio]{./imagenes/image30.png}\includegraphics[width=3.1461in,keepaspectratio]{./imagenes/image69.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.6413in,keepaspectratio]{./imagenes/image30.png}\includegraphics[width=3.1461in,keepaspectratio]{./imagenes/image69.png}
+    \caption{Prueba de acoplamiento con antenas separadas.}
+    \label{fig:acopamiento-antenas-separadas}
+\end{figure}
+
+
 
 Se movió de lugar la antena de telemetría para evaluar qué otra posición puede tener para que tengan el mejor acoplamiento posible. Primero, la antena de telemetría se saco completamente y se verificó el acoplamiento de la antena de video. Se obtuvo una impedancia de 97.3 + 9.41j, generando un SWR de 1.97, el cual hace que se devuelva aproximadamente 11\% de la potencia transmitida.
 
-\includegraphics[width=2.4983in,keepaspectratio]{./imagenes/image16.png}\includegraphics[width=3.2891in,keepaspectratio]{./imagenes/image13.png}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.4983in,keepaspectratio]{./imagenes/image16.png}\includegraphics[width=3.2891in,keepaspectratio]{./imagenes/image13.png}
+    \caption{Acoplamiento de la antena de telemetria separada de la carcasa.}
+    \label{fig:acopamiento-antena-telemetria-separada-carcasa}
+\end{figure}
+
 
 También se verificó la antena de telemetría, sin tener la estructura de aluminio cerca. Se obtuvo una impedancia de 46 + 20.2j, generando un SWR de 1.53, el cual hace que se devuelva aproximadamente 5\% de la potencia transmitida.
 
-\includegraphics[width=2.5466in,keepaspectratio]{./imagenes/image47.png}\includegraphics[width=3.2408in,keepaspectratio]{./imagenes/image71.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.5466in,keepaspectratio]{./imagenes/image47.png}\includegraphics[width=3.2408in,keepaspectratio]{./imagenes/image71.png}
+    \caption{Acoplamiento de la antena de telemetría con la carcasa cerca.}
+    \label{fig:acopamiento-antena-telemetria-carcasa}
+\end{figure}
+
 
 Por último, se acercó la estructura de aluminio al costado de la antena de telemetría y se verificó que el acoplamiento no empeora significativamente. Además, como las dos antenas operan en bandas diferentes, la potencia que transmite una no afecta la señal de la otra.
 
@@ -1751,7 +1916,14 @@ El payload está compuesto por dos placas: la placa principal y la placa de alim
 
 \textbf{Placa Principal}
 
-\includegraphics[width=2.1719in,keepaspectratio]{./imagenes/image94.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.1719in,keepaspectratio]{./imagenes/image94.png}
+    \caption{Placa principal del payload.}
+    \label{fig:placa-principal}
+\end{figure}
+
 
 Para vincular los distintos periféricos con los pines GPIO de la placa se emplea una GPIO breakout board, lo que permite distribuir de forma ordenada las conexiones hacia los diferentes módulos. Las componentes conectados a la placa principal junto a su funcion y el detalle de conexiones se encuentran a continuacion.
 
@@ -1974,7 +2146,14 @@ El firmware engloba los subsistemas de adquisición de telemetría, transmisión
 
 El software de payload corre en Python 3 y se ejecuta como un único proceso en la Raspberry Pi. Al arrancar crea una sesión de almacenamiento, inicializa los sensores y los transmisores, y lanza distintos hilos de la clase Thread de la librería threading que corren en paralelo dentro del proceso.
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image9.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image9.png}
+    \caption{Esquema general del software de payload.}
+    \label{fig:esquema-general}
+\end{figure}
+
+
 
 Dentro del programa principal se manejan cuatro hilos de trabajo:
 
@@ -2137,7 +2316,15 @@ Para su diseño, se consideraron los siguientes requerimientos operativos:
 
 Las restricciones mencionadas se pueden ver reflejadas en los diagramas de flujo de toma de decisiones.
 
-\includegraphics[width=4.9493in,keepaspectratio]{./imagenes/image40.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=4.9493in,keepaspectratio]{./imagenes/image40.png}
+    \caption{Diagrama de flujo de toma de decisiones.}
+    \label{fig:diagrama-flujo}
+\end{figure}
+
+
+
 
 El control del payload se organiza mediante dos máquinas de estado que operan en paralelo:
 
@@ -2272,7 +2459,16 @@ Los equipos de los proyectos Horus y SF-HAB utilizaron pilas primarias Energizer
 Además, ofrecen una mayor capacidad energética por kilogramo que las baterías de ion-litio 18650 utilizadas por \cite{ref2} con valores de aproximadamente 300 Wh/kg y 180 Wh/kg, respectivamente \cite{ref101}.
 
 Por otro lado, si bien las baterías de cloruro de tionilo-litio (LiSOCl₂) ofrecen la mayor energía utilizable por kilogramo \cite{ref102} y permiten operar a temperaturas más bajas \cite{ref39} presentan el problema de la pasivación. Este fenómeno consiste en la formación de una película aislante sobre la superficie del ánodo de litio, producto de la reacción entre el cloruro de tionilo y el litio. En aplicaciones que requieren pulsos de corriente elevados, esta capa de pasivación puede limitar el desempeño de la batería \cite{ref103}.
-\includegraphics[width=3.3281in,keepaspectratio]{./imagenes/image34.png}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.3281in,keepaspectratio]{./imagenes/image34.png}
+    \caption{Diagrama de capacidad de la batería Energizer Lithium AA (L91) a diferentes temperaturas.}
+    \label{fig:capacidad-bateria}
+\end{figure}
+
+
 
 Hablando con Richard Corbo, quien tuvo varias expediciones a Antártida, nos comentó que la capacidad de la batería se reduce drásticamente a temperaturas muy bajas. Contó que su celular se quedaba sin batería mucho antes de lo normal, principalmente porque las temperaturas eran muy bajas. Viendo el datasheet de las baterías L91, se puede observar este comportamiento, a medida que baja la temperatura, baja la capacidad. Este fenómeno ocurre en las baterías en general porque, a temperaturas bajas, la actividad química disminuye \cite{ref104}.
 
@@ -2286,7 +2482,14 @@ Se debe tomar en cuenta que a mayor demanda de corriente, el voltaje disminuye d
 
 Con un banco de 6V, se prevé una caída de hasta 5.1 - 5.4V. Estos voltajes no dejan un margen suficientemente alto para mitigar otras posibles causas de caída en voltaje (temperatura, picos de consumo inesperados, etc). Además, debe quedar suficiente energía para que el sistema de encontrado del dispositivo quede activo durante X horas posteriores a aterrizar. Para un banco de 7.5V se puede prever una caída de hasta 6.375 - 6.75V, dejando un buen margen en caso de imprevistos. Se determina que se va a construir un banco con 5 baterías en serie.
 
-\includegraphics[width=2.8698in,keepaspectratio]{./imagenes/image21.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.8698in,keepaspectratio]{./imagenes/image21.png}
+    \caption{Coversor XL4015 \cite{ref146}}
+    \label{fig:}
+\end{figure}
+
 
 El conversor HiLetgo XL4015 (5A) tiene una eficiencia de hasta 96\% (Dependiendo del voltaje de entrada/salida, corriente y presión atmosférica) \cite{ref106}. Suponiendo una eficiencia de aproximadamente 93\%, la potencia que entrega el banco de baterías se calcula haciendo \(P_{Salida} = \ P_{entrada}\ .\ 0.93\). Para la salida se requieren 15W (5V, 3000mA como máximo). Entonces, la potencia de entrada son aproximadamente \(16.1W\). Con un banco de 7.5V, las baterías van a descargar aproximadamente 2.15A.
 
@@ -2294,12 +2497,28 @@ Para aumentar la capacidad, se conectan sub bancos (conjunto de baterías en ser
 
 En el laboratorio se verificó el correcto funcionamiento del reductor utilizando una fuente y un medidor. Se calibró girando el tornillo del trimpot.
 
-\includegraphics[width=2.8899in,keepaspectratio]{./imagenes/image72.png}\includegraphics[width=2.8975in,keepaspectratio]{./imagenes/image8.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.8899in,keepaspectratio]{./imagenes/image72.png}\includegraphics[width=2.8975in,keepaspectratio]{./imagenes/image8.png}
+    \caption{Prueba del reductor XL4015}
+    \label{fig:prueba-reductor}
+\end{figure}
+
+
+
 
 \subsection{Cambios despues del primer intento de liberación}\label{cambios-despues-del-primer-intento-de-liberacion}
 Durante el primer intento de liberación del payload, se apagaba la Raspberry un tiempo después de prender todo el sistema. En el momento se diagnosticó que el ADALM-PLUTO SDR, usado para transmitir el video, produce caídas de tensión suficientes para apagar la Raspberry. Para solucionar este problema, se decidió dividir el banco de baterías. Un sub banco para alimentar solo el PLUTO con su amplificador y los otros dos sub bancos para alimentar la Raspi, los sensores y la cámara. Para conectar el PLUTO a la Raspi sin que se entregue energía a través del cable USB, se cortó su 5V y se conectó al banco del PLUTO para que al SDR le sigan llegando 5V del USB. Con esta nueva configuración, se logró separar las alimentaciones para evitar que el SDR apague la Raspi. La única conexión restante es que la Raspi la manda solo datos al PLUTO.
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/banco-separado.jpg}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/banco-separado.jpg}
+    \caption{Prueba separación de bancos de baterías con fuentes de laboratorio.}
+    \label{fig:banco-separado}
+\end{figure}
+
+
+
 
 \subsection{Arquitectura}\label{arquitectura}
 
@@ -2311,17 +2530,37 @@ En \cite{ref2} utilizaron una carcasa de aluminio 6061 para la disipación de ca
 
 Adicionalmente, las caras de mayor superficie que no fueron esqueletizadas presentaban una superficie altamente reflectiva. De este modo, la carcasa no sólo disipa el calor generado internamente, sino que también reduce la absorción del calor incidente en forma de luz.
 
-\includegraphics[width=2.7267in,keepaspectratio]{./imagenes/image35.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.3741in,keepaspectratio]{./imagenes/image77.png}
+    \caption{ZEPHYRUS X CubeSat Test Platform.\cite{ref44} }
+    \label{fig:zephyrus-x-cubesat-test-platform}
+\end{figure}
+
+
+
 
 En \cite{ref32} utilizaron aluminio para el exterior y poliestireno expandido para el interior de la estructura. El aluminio les permitió tener un diseño fuerte y robusto, pero a costo sobre el presupuesto de peso. Por otro lado, les fue conveniente por lo liviano que es. Además, porque es barato y proporciona cierto aislamiento térmico que el aluminio no ofrece. \cite{ref2} no explica específicamente porque combina las dos, pero se supone que redujeron la cantidad de aluminio y adicionaron poliestireno para mantener la durabilidad y mejorar el aislamiento térmico que es importante para componentes como las baterías.
 
-\includegraphics[width=2.7284in,keepaspectratio]{./imagenes/image63.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.7284in,keepaspectratio]{./imagenes/image63.png}
+    \caption{University of Colorado Boulder BalloonSat Payload Structure with Aluminum and Polystyrene. \cite{ref32}}
+    \label{fig:university-of-colorado-boulder-balloonsat-payload-structure-with-aluminum-and-polystyrene}
+\end{figure}
+
 
 En \cite{ref3} utilizaron poliestireno expandido para la capa interna de la estructura para proporcionar aislación térmica. Para el prototipo no utilizaron aluminio, pero igualmente construyeron una estructura de aluminio como los establece el estándar del CubeSat para hacer pruebas en el laboratorio. Aclararon que las opciones más comunes para CubeSats son los tipos 5005, 5052, 6061, 7075 de aluminio. Terminaron usando PLA para la capa externa.
 
 Para la estructura se implementará un sistema de gestión térmica pasivo y activo. El pasivo no implica el uso de energía, es de bajo costo, volumen y riesgo. En Uruguay no es posible conseguir aluminios de los tipos que establece el estándar CubeSat sin invertir más de lo que se está dispuesto, por lo que se va a resolver con aluminio que se venden en joyerías. Se utilizará aluminio para la capa externa con el objetivo de darle rigidez, absorber y retener el calor generado por componentes, y reducir el calor incidente. Para mantener la temperatura interior dentro de los valores operativos de los componentes, se utilizará una capa de Poliestireno Expandido. Los componentes que más generan calor (amplificadores, transmisores, etc) y que sobrevivan temperaturas bajas, se colocarán contra el aluminio para disipar el calor por conducción. Para el sistema activo, se utilizará el calor que genera el transmisor LoRa E22-400T22S. Se implementará un disipador para aumentar/mantener la temperatura de las baterías. Además, se rodearán con una capa de Poliestireno adicional para asegurar que se contenga la temperatura.
 
-\includegraphics[width=2.8482in,keepaspectratio]{./imagenes/image56.png}\includegraphics[width=2.8329in,keepaspectratio]{./imagenes/image75.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.8482in,keepaspectratio]{./imagenes/image56.png}\includegraphics[width=2.8329in,keepaspectratio]{./imagenes/image75.png}
+    \caption{Cortado de aluminio para la carcasa.}
+    \label{fig:cortado-de-aluminio-para-la-carcasa}
+\end{figure}
 
 \subsection{Diseño térmico}\label{diseno-termico}
 
@@ -2333,20 +2572,48 @@ Una vez teniendo el sistema de telemetría funcionando en una protoboard, se adq
 
 Placa Payload V1:
 
-\includegraphics[width=1.5413in,keepaspectratio]{./imagenes/image24.png}\includegraphics[width=1.9839in,keepaspectratio]{./imagenes/image23.png}\includegraphics[width=2.2622in,keepaspectratio]{./imagenes/image87.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.5413in,keepaspectratio]{./imagenes/image24.png}\includegraphics[width=1.9839in,keepaspectratio]{./imagenes/image23.png}\includegraphics[width=2.2622in,keepaspectratio]{./imagenes/image87.png}
+    \caption{Placa Payload V1.}
+    \label{fig:placa-payload-v1}
+\end{figure}
 
 Placa Payload V2:
 
-\includegraphics[width=2.0807in,keepaspectratio]{./imagenes/image95.jpg}\includegraphics[width=2.0677in,keepaspectratio]{./imagenes/image74.jpg}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.0807in,keepaspectratio]{./imagenes/image95.jpg}\includegraphics[width=2.0677in,keepaspectratio]{./imagenes/image74.jpg}
+    \caption{Placa Payload V2.}
+    \label{fig:placa-payload-v2}
+\end{figure}
+
 
 \subsection{Armado de payload}\label{armado-de-payload}
 Para facilitar el armado y desarmado de la carcasa de aluminio, se construyó una caja a medida  para que lo de adentro entre justo y se deslice. Incluyendo ranuras para pasar los cables que salen de la Espuma Plast. Una vez puesta la carcasa principal, se pone una tapa inferior para cerrar y fijar las antenas. 
 
-\noindent
-\includegraphics[width=0.49\linewidth]{./imagenes/carcasa-arriba.jpeg}\hfill
-\includegraphics[width=0.49\linewidth]{./imagenes/carcasa.jpg}
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/tapa.jpg}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.49\linewidth]{./imagenes/carcasa-arriba.jpeg}\hfill\includegraphics[width=0.49\linewidth]{./imagenes/carcasa.jpg}
+    \caption{Carcasa de aluminio.}
+    \label{fig:carcasa-aluminio}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/tapa.jpg}
+    \caption{Tapa inferior de la carcasa.}
+    \label{fig:tapa-inferior}
+\end{figure}
+
+
+
 
 \subsection{Cambios después del primer intento de liberacion}\label{cambios-despues-del-primer-intento-de-liberacion}
 En el diseño del primer intento, el interruptor utilizado para encender todo el sistema se colocó en la parte de adentro. Al ser el componente que corta y permite la circulación de energía, no se quiso tener expuesto al frío. Cuando surgió el problema de que se apagaba la Raspi, se tenía que armar y desarmar constantemente. Lo que consumía mucho tiempo. Además, el armado y desarmado produjo que se rompiera uno de los puertos micro USB del PLUTO SDR, debido a que era la tapa de espuma plast que se ponía y sacaba constantemente. En base a esto, se decidió lo siguiente:
@@ -2355,7 +2622,13 @@ En el diseño del primer intento, el interruptor utilizado para encender todo el
   \item Se cambió la pared de espuma plast que funciona como tapa para poder acceder adentro. Se cambió a una tapa con componentes menos críticos. La tapa inicial tenía el PLUTO, se eligió esa porque era la más cómoda para acceder al interruptor. En caso que se tenga que abrir, no se están moviendo componentes críticos constantemente.  
 \end{enumerate}
 
-\includegraphics[width=0.49\linewidth]{./imagenes/tapa-cambiada.jpg}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.49\linewidth]{./imagenes/tapa-cambiada.jpg}
+    \caption{Tapa movible del payload.}
+    \label{fig:tapa-movible-del-payload}
+\end{figure}
+
 
 
 
@@ -2502,25 +2775,62 @@ Después de llegar a tierra, el dispositivo continúa enviando cada 10 minutos h
 
 Según \cite{ref40} el sistema de recepción se compone de la antena, seguido de otros componentes como amplificadores, diplexores, atenuadores, entre otros. Finalizando con un filtro pasa banda, seguido de un LNA y por último el receptor.
 
-\includegraphics[width=5.1667in,keepaspectratio]{./imagenes/image7.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.1667in,keepaspectratio]{./imagenes/image7.png}
+    \caption{Arquitectura de recepción.}
+    \label{fig:arquitectura-recepcion}
+\end{figure}
+
 
 La arquitectura que se utilizará es la siguiente:
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/arquitectura-recepcion.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/arquitectura-recepcion.png}
+    \caption{Arquitectura de recepción de telemetría y video.}
+    \label{fig:arquitectura-recepcion-telemetria-video}
+\end{figure}
+
+
+
 
 \subsection{Arquitectura general}\label{estaciuxf3n-terrena}
 
 Para construir la estación terrena se seleccionaron materiales económicos. Se adquirieron tubos de PVC, conexiones de tubo en forma de T y L, tornillos para fijar las conexiones, y planchas de madera para la base. Adicionalmente, se construyó para que se pueda modificar el tilt y azimut manualmente.
 
-\includegraphics[width=2.5573in,keepaspectratio]{./imagenes/image37.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.5573in,keepaspectratio]{./imagenes/image37.png}
+    \caption{Estructura de la estación terrena.}
+    \label{fig:estructura-estacion-terrena}
+\end{figure}
+
 
 Para el hardware, se compró una caja de electricidad y se adaptó para fijar cada componente. El módulo LoRa, las luces LED, y el LNA, se soldaron sobre una placa.
 
-\includegraphics[width=1.7135in,keepaspectratio]{./imagenes/image92.png}\includegraphics[width=1.7116in,keepaspectratio]{./imagenes/image10.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.7135in,keepaspectratio]{./imagenes/image92.png}\includegraphics[width=1.7116in,keepaspectratio]{./imagenes/image10.png}
+    \caption{Hardware de la estación terrena.}
+    \label{fig:hardware-estacion-terrena}
+\end{figure}
+
+
+
 
 Una vez todo fijo a la caja, se colocó en la estructura de la estación terrena y se verificó su correcto funcionamiento.
 
-\includegraphics[width=4.2500in,keepaspectratio]{./imagenes/image11.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=4.2500in,keepaspectratio]{./imagenes/image11.png}
+    \caption{Funcionamiento de la estación terrena.}
+    \label{fig:funcionamiento-estacion-terrena}
+\end{figure}
+
+
 
 \subsection{Antenas de recepción}\label{antenas-recepciuxf3n-de-video-y-telemetruxeda}
 
@@ -2586,7 +2896,15 @@ Para rechazar interferencias fuera de banda, evitar saturación e intermodulaci�
     \item Impedancia: 50 ohm
 \end{itemize}
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/respuesta-filtro.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/respuesta-filtro.png}
+    \caption{Respuesta en frecuencia del filtro pasa banda}
+    \label{fig:respuesta-filtro}
+\end{figure}
+
+
 
 
 \subsection{Receptor y demodulación}\label{receptor-cap}
