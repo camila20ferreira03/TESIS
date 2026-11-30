@@ -1060,23 +1060,7 @@ DVB-S2 es compatible con servicios de televisión codificados MPEG-2 y MPEG-4 \c
 \label{fig:dvb-s2-transmision}
 \end{figure}
 
-\parte{Parte III: Diseño general del sistema}
-
-\section{Requerimientos y arquitectura}\label{requerimientos-arquitectura}
-
-\pendiente{Requerimientos y arquitectura.}
-
-\subsection{Requerimientos del sistema}\label{requerimientos-sistema}
-
-\pendiente{Requerimientos del sistema.}
-
-\subsection{Arquitectura general: segmento de vuelo y segmento terrestre}\label{arquitectura-general}
-
-\pendiente{Arquitectura general: segmento de vuelo y segmento terrestre.}
-
-\subsection{Fases de la misión}\label{fases-mision}
-
-\pendiente{Fases de la misión.}
+\parte{Parte III: Diseño e implementación del sistema de vuelo}
 
 \section{Diseño del enlace}\label{transmisiuxf3n}
 
@@ -1312,8 +1296,6 @@ SNR Margin & dB & \cellcolor{green!40}$\mathbf{28{,}11306346}$ \\
 
 
 
-\parte{Parte IV: Segmento de vuelo}
-
 \section{Sistema de telemetría}\label{telemetruxeda}
 
 A la superficie terrestre se van a transmitir dos flujos de datos de distinta naturaleza: Telemetría y Video. La función principal de la telemetría es informar el estado en el que se encuentra el globo sonda. Es importante para monitorear la sonda y, en caso de falla, poder determinar el motivo. Se tomarán medidas y transmitirán los siguientes datos:
@@ -1545,7 +1527,7 @@ Cuando se adquirió el módulo \hl{E22-400T22S, al no tener} pines para conectar
     \label{fig:pcb-sop16}
 \end{figure}
 
-\subsection{APRS}\label{aprs}
+\subsection{APRS}\label{aprs-telemetria}
 
 Reutilizamos una radiosonda Vaisala RS41-SG que nos prestaron para hacer seguimiento del globo. Reemplazamos el firmware original por RS41ng, un firmware de código abierto que la hace transmitir APRS. Lo grabamos con un programador ST-Link conectado por SWD, después de desbloquear la memoria del microcontrolador. La configuramos para transmitir en 439.000~MHz, dentro de la banda de radioaficionados, con modulación APRS a 1200~baud, el indicativo CX1DPH-11 y la potencia máxima del transmisor.
 
@@ -2587,7 +2569,7 @@ Adicionalmente, las caras de mayor superficie que no fueron esqueletizadas prese
     \centering
     \includegraphics[width=3.3741in,keepaspectratio]{./imagenes/image77.png}
     \caption{ZEPHYRUS X CubeSat Test Platform.\cite{ref44} }
-    \label{fig:zephyrus-x-cubesat-test-platform}
+    \label{fig:zephyrus-x-cubesat-test-platform-estructura}
 \end{figure}
 
 
@@ -2668,7 +2650,7 @@ Para facilitar el armado y desarmado de la carcasa de aluminio, se construyó un
 
 
 
-\subsection{Cambios después del primer intento de liberacion}\label{cambios-despues-del-primer-intento-de-liberacion}
+\subsection{Cambios después del primer intento de liberacion}\label{cambios-despues-del-primer-intento-de-liberacion-estructura}
 En el diseño del primer intento, el interruptor utilizado para encender todo el sistema se colocó en la parte de adentro. Al ser el componente que corta y permite la circulación de energía, no se quiso tener expuesto al frío. Cuando surgió el problema de que se apagaba la Raspi, se tenía que armar y desarmar constantemente. Lo que consumía mucho tiempo. Además, el armado y desarmado produjo que se rompiera uno de los puertos micro USB del PLUTO SDR, debido a que era la tapa de espuma plast que se ponía y sacaba constantemente. En base a esto, se decidió lo siguiente:
 \begin{enumerate}
   \item Colocar el interruptor mecánico en la parte de afuera para así poder llegar al lugar de lanzamiento y no desperdiciar tiempo armando. Lo que también minimiza los posibles errores. Solo la palanca sale para afuera, el resto del switch se colocó en la pared de adentro para protegerlos del frío.
@@ -2838,7 +2820,7 @@ Después de varias veces frenando y avanzando, se logró decodificar la señal y
     \label{fig:recuperacion}
 \end{figure}
 
-\parte{Parte V: Segmento terrestre}
+\parte{Parte IV: Diseño e implementación del sistema terrestre}
 
 \section{Estación terrena}\label{arquitectura-recepciuxf3n-de-telemetruxeda-y-video}
 
@@ -3048,7 +3030,7 @@ La transmisión de video en vivo se hace a través de YouTube y se muestra en el
 
 El video del payload se va guardando en la ground station en archivos .ts, y un programa en Python lo retransmite a YouTube por RTMP. Para conectarse usa la clave de transmisión del canal.
 
-\parte{Parte VI: Validación y cierre}
+\parte{Parte V: Validación y cierre}
 
 \section{Pruebas del sistema}\label{pruebas-de-transmisiuxf3n-de-video-y-telemetruxeda}
 
