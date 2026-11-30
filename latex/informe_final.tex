@@ -260,6 +260,7 @@ El/Los autor/autores de este trabajo final de carrera declara(n) que es/son el/l
 \item Fernando Manacorda 
 \item Charlie Pechiar
 \item Radio Club Uruguay
+\item Gustavo Compagnone
 \item Linde 
 \item Marcelo Barglavaz 
 \item Diego Belotti 
@@ -695,6 +696,18 @@ Cada línea permanece en HIGH por defecto y, como se observa en la Figura~\ref{f
 
 \newpage
 
+\section{Componentes electrónicos}\label{componentes-electronicos}
+
+\subsection{Transistores}\label{transistores}
+
+\hl{PENDIENTE (TRANSISTORES)}
+
+\subsection{NE555N}\label{ne555n}
+
+\hl{PENDIENTE (NE555N)}
+
+\newpage
+
 \section{Video digital}\label{video-digital}
 
 \subsection{Codificación de video}\label{codificaciuxf3n-de-video}
@@ -840,22 +853,70 @@ Un amplificador de potencia (PA) convierte señales de baja potencia en una de m
 \item
   Eficiencia: Refiere a la eficacia con la que la potencia de CC de entrada se convierte en potencia de salida de RF, expresada típicamente como un porcentaje. La alta eficiencia minimiza el desperdicio de energía, reduce la generación de calor y extiende la vida útil de la batería \cite{ref89}.
 \item
-  Linealidad (IPn): Si un amplificador se comporta linealmente, entonces la señal de salida cambiará proporcionalmente a la señal de entrada \cite{ref90}. La no linealidad tiene como producto armónicos e interferencia intermodulación. Los productos de orden par tienden a ser fáciles de filtrar. Los de orden impar son más difíciles de filtrar porque los términos caen mas cerca de la banda útil. Debido a esto, el parámetro IP3 es una medida fundamental al tomar en cuenta el producto de tercer orden. Es el impar más significativo a excepción del primer orden \cite{ref91}. 
-  \includegraphics[width=3.0489in,keepaspectratio]{./imagenes/image18.png}
+  Linealidad (IPn): Si un amplificador se comporta linealmente, entonces la señal de salida cambiará proporcionalmente a la señal de entrada \cite{ref90}. La no linealidad tiene como producto armónicos e interferencia intermodulación. Los productos de orden par tienden a ser fáciles de filtrar. Los de orden impar son más difíciles de filtrar porque los términos caen mas cerca de la banda útil. Debido a esto, el parámetro IP3 es una medida fundamental al tomar en cuenta el producto de tercer orden. Es el impar más significativo a excepción del primer orden (Figura~\ref{fig:intermodulacion}) \cite{ref91}.
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\linewidth,keepaspectratio]{./imagenes/image18.png}
+    \caption{Productos de intermodulación y armónicos generados por un amplificador no lineal ante dos tonos de entrada $\omega_a$ y $\omega_b$ \cite{ref91}.}
+    \label{fig:intermodulacion}
+  \end{figure}  
 \item
-  P1dB: Es el punto de compresión de un amplificador en el que su potencia de salida es 1 dB menor que la que tendría si mantuviera un comportamiento lineal ideal. Esta especificación permite determinar el límite superior de la región de operación lineal del amplificador. A partir de este punto, la ganancia comienza a disminuir y la potencia de salida deja de aumentar proporcionalmente con la potencia de entrada \cite{ref92}.
-\end{itemize}
-
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image62.png}
-
-\cite{ref94}\begin{itemize}
+  P1dB: Es el punto de compresión de un amplificador en el que su potencia de salida es 1 dB menor que la que tendría si mantuviera un comportamiento lineal ideal. Esta especificación permite determinar el límite superior de la región de operación lineal del amplificador. A partir de este punto, la ganancia comienza a disminuir y la potencia de salida deja de aumentar proporcionalmente con la potencia de entrada (Figura~\ref{fig:p1db}) \cite{ref92}.
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image62.png}
+    \caption{Punto de compresión de 1~dB: potencia de salida en función de la potencia de entrada (izquierda) y caída de la ganancia al aumentar la potencia de entrada (derecha) \cite{ref94}.}
+    \label{fig:p1db}
+  \end{figure}
 \item
   Psat: Es la potencia máxima de salida de un amplificador. Corresponde al punto en el que el amplificador alcanza la saturación y ya no puede aumentar su potencia de salida, incluso si se continúa incrementando la potencia de entrada \cite{ref92}.
 \item
   Frecuencia de operación: Define el espectro de frecuencias dentro del cual un amplificador de potencia de RF mantiene el rendimiento especificado \cite{ref93}.
 \end{itemize}
 
-\subsubsection{Construcción y materiales de antenas}\label{construcciuxf3n-y-materiales-antenas}
+
+
+
+
+\subsubsection{Antenas}\label{antenas-marco}
+
+Una antena está formada por elementos conductores que transmiten o reciben ondas electromagnéticas. Su tamaño y forma dependen de la frecuencia de operación y de la direccionalidad buscada.
+
+\paragraph{Tipos de antenas}\label{tipos-de-antenas}
+
+\begin{itemize}
+\item
+  \textbf{Dipolo:} consta de dos elementos conductores que se extienden en direcciones opuestas desde el punto de alimentación \cite{ref120}.
+\item
+  \textbf{Monopolo:} Una antena monopolo es un radiador vertical que representa "una mitad" de un dipolo, utilizando la tierra o un sistema de cables (radiales) como plano de referencia para actuar como la otra mitad. El diseño más común es el que mide un cuarto de la longitud de la onda que se quiere transmitir. Su parámetro más crítico para la eficiencia es el sistema de tierra. La tierra actúa como un "espejo" eléctrico que completa la antena. Si el sistema de tierra es pobre, gran parte de la potencia del transmisor se desperdiciará en forma de calor, se altera la impedancia y por ende se desajusta la Relación de Onda Estacionaria. Además, se degrada el patrón de radiación \cite{ref70}.
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/patron-radiacion-monopolo.png}
+    \caption{Patrón de radiación de una antena monopolo.}
+    \label{fig:patron-radiacion-monopolo}
+  \end{figure}  
+
+  En caso de usar radiales como plano de tierra, se recomienda utilizar de 3 a 4 radiales que midan también un cuarto de la longitud de onda. En el proyecto GLOBOSAT01 se utilizaron 3 elementos radiales \cite{ref71}. Un monopolo de λ/4 sobre un plano de tierra tiene una impedancia cercana a 37 Ω. Al inclinar los radiales hacia abajo (monopolo vertical) unos 45 grados, la impedancia sube hacia los 50 Ω, lo que permite una conexión directa a un cable coaxial estándar con una ROE muy baja \cite{ref70}.
+
+  En caso de usar una plancha metálica y que actúe como un plano de tierra eficaz, debe tener un tamaño suficiente para "reflejar" la señal y minimizar las pérdidas. La plancha debe extenderse desde la base del radiador al menos un cuarto de longitud de onda en todas las direcciones. En este caso, no es posible modificar la impedancia para acercarla a 50 Ω por lo que se deberá de asumir un ROE de aproximadamente 1.4 o realizar otro tipo de acoplamiento \cite{ref70}.
+
+\item
+  \textbf{Yagi:} La antena Yagi-Uda es un tipo de antena direccional que se compone de varios elementos. Se trata de un arreglo parasitario, lo que significa que solo un elemento está conectado directamente al transmisor, mientras que los demás (parásitos) reirradian energía inducida por el campo electromagnético del primero. Se compone por tres elementos: reflector, excitado y director. El elemento excitado es típicamente un dipolo plegado. El reflector se coloca detrás del elemento excitado, en dirección opuesta a la radiación deseada, permitiendo cancelar o reducir la señal hacia atrás. Suele ser 3\% más largo que la longitud de media onda en el conductor. Los elementos directores se colocan delante del elemento excitado en la dirección de máxima radiación. El primer director es típicamente un 3\% más corto que el elemento excitado. Al añadir más directores, se incrementa la ganancia y se estrecha el haz de la señal \cite{ref70}.
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth,keepaspectratio]{./imagenes/image20.png}
+    \caption{Antena Yagi-Uda}
+    \label{fig:yagi-uada}
+  \end{figure} 
+
+  Los elementos se montan paralelos entre sí sobre un botalón (boom). El espaciamiento típico varía entre 0.1λ y 0.25λ. Un espaciamiento mayor suele mejorar el ancho de banda y la ganancia, pero requiere un boom más largo. La impedancia de una antena Yagi es mucho más baja que la de un dipolo común debido a la fuerte interacción eléctrica con sus elementos parásitos (reflector y directores) \cite{ref70}.
+
+\end{itemize}
+
+
+\paragraph{Construcción de antenas}\label{construcciuxf3n-y-materiales-antenas}
 
 La velocidad de propagación de la onda de radio a lo largo de un hilo conductor de cobre es ligeramente menor que la velocidad de la luz en el espacio libre. Debido al propio material y otros efectos capacitivos, la longitud del elemento radiador suele ser aproximadamente 5\% menor que la longitud teórica de un cuarto de onda \cite{ref70}.
 
@@ -875,6 +936,10 @@ Un Amplificador de Bajo Ruido (LNA) es un componente electrónico fundamental ub
 \subsubsection{Atenuadores}\label{atenuadores}
 
 Un atenuador es un componente pasivo que introduce una pérdida conocida y fija (en dB) entre el transmisor y el receptor. La idea es reemplazar el espacio libre por un atenuador calibrado que simule la atenuación que tendría la señal a esa distancia real. Primero se calcula la atenuación que se quiere simular con la fórmula de espacio libre (FSPL), que depende de la distancia y la frecuencia. Los atenuadores comerciales vienen en valores fijos (3, 6, 10, 20, 30 dB) y soportan una potencia determinada que el transmisor no puede superar. Se combinan varios en cascada para sumar el valor objetivo. Se prueba transmitiendo paquetes reales y revisando RSSI/SNR en el receptor, aumentando la atenuación gradualmente hasta encontrar el punto donde empieza a fallar. Esto da el margen de enlace real, útil para anticipar pérdidas adicionales en vuelo.
+
+\subsubsection{Filtros}\label{filtros}
+
+\hl{PENDIENTE (FILTROS)}
 
 \subsection{Enlaces de datos}\label{enlaces-de-datos}
 
@@ -1030,26 +1095,53 @@ Para definir la distancia máxima de transmisión, se investigaron proyectos de 
   GloboSat 02: Partió de la Base Aérea de Santa Bernardina, Durazno, y alcanzó una altura máxima de 33,1 km. Aterrizó en Molles de Godoy (Lavalleja) habiendo recorrido una distancia horizontal de 130 km. El vuelo duró aproximadamente 2 horas y 55 minutos.
 \end{itemize}
 
-\includegraphics[width=3.7830in,keepaspectratio]{./imagenes/image85.png}
 
-\cite{ref36} Recorrido vuelo GloboSat 02
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.7830in,keepaspectratio]{./imagenes/image85.png}
+    \caption{Recorrido vuelo GloboSat 02 \cite{ref36} }
+    \label{fig:recorrido-globosat-02}
+\end{figure}
+
+
 
 \begin{itemize}
 \item
   GloboSat 03: La distancia en línea recta desde el punto de lanzamiento hasta el aterrizaje fue de 40 km. Alcanzó una altura de 31.1 km y el vuelo duró 2 horas y 20 minutos.
 \end{itemize}
 
-\includegraphics[width=3.0875in,keepaspectratio]{./imagenes/image49.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.0875in,keepaspectratio]{./imagenes/image49.png}
+    \caption{Recorrido vuelo GloboSat 03 \cite{ref36} }
+    \label{fig:recorrido-globosat-03}
+\end{figure}
 
-\cite{ref36} Recorrido vuelo GloboSat 03
+
+
+
 
 Para la distancia del enlace de comunicación se tomó en cuenta el peor de los casos. Se realizó una predicción de la trayectoria utilizando la herramienta de Strato Flights \cite{ref37}. La herramienta utiliza las condiciones climáticas y del viento de la fecha ingresada para la predicción. Es evidente que no es exacto. En base a los lanzamientos de GloboSat, puede pasar cualquier cosa, porque depende de factores ambientales que no son predecibles. También depende de factores controlables como la velocidad de ascenso y descenso. Sin embargo, la predicción es útil para tomar como referencia el peor caso.
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image84.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image84.png}
+    \caption{Simulación de trayectoria de vuelo con Strato Flights.}
+    \label{fig:trayectoria-strato-flights}
+\end{figure}
 
 Utilizando la herramienta de SondeHub Predictor \cite{ref38} con los mismo parámetros, se realizó otra predicción, la cual dio muy similar a la anterior.
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image50.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image50.png}
+    \caption{Simulación de trayectoria de vuelo con SondeHub Predictor.}
+    \label{fig:trayectoria-sondehub-predictor}
+\end{figure}
+
+
 
 \cite{ref17,ref19,ref20,ref32} también confirman una distancia recorrida posible por arriba de los 100 km. Como la telemetría se debe recibir durante todo el trayecto, en base a las predicciones, se estima una distancia máxima de transmisión de 250 km. Aunque las predicciones establecen más distancia, se va a restringir la distancia recorrida para que no se vaya del país. En el caso del video, idealmente la transmisión solo se da en una ventana dentro de la estratosfera, es decir, aproximadamente a los 12 km de altura debe comenzar a transmitir. Según \cite{ref38} demora aproximadamente 40 minutos en llegar a la estratosfera habiendo recorrido 40 km. Y 1 hora y 20 minutos en llegar a los 25 km de altura habiendo recorrido 100 km. En base a esto, se estimó una máxima distancia de transmisión de video de 150 km.
 
@@ -1302,7 +1394,15 @@ Se consideraron varios tipos de sensores, teniendo en cuenta el rango operativo 
 
 Para la temperatura externa, se decidió usar el PT100 debido a su rango operativo de -200 a 850 °C. Se va a acompañar de un conversor RTD a Digital MAX31865. El PT100 es el único sensor que va a estar afuera de la estructura. No se espera que la temperatura interior alcance temperaturas extremas. Para evitar problemas por diferencias de presión, la presión interior va a ser igual a la exterior en todo momento. Esto también permite medir la presión atmosférica correctamente. Para medir la presión se decidió usar el MS5611 por su rango operativo de 10 a 1200 hPa y su resolución de altura superior al MS5607. El MS5611 también se va a aprovechar para medir la temperatura interior. Su rango de −40 a +85 °C es suficiente. Para el posicionamiento se utilizará el GPS U-Blox NEO-6M. La altura máxima que llega a registrar es más que suficiente, permite el modo que no se desactiva a los 18 km y es muy utilizado mundialmente. Para medir la corriente y voltaje se utilizará el INA226.
 
-\includegraphics[width=3.6667in,keepaspectratio]{./imagenes/image59.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/image59.png}
+    \caption{Primer prototipo de la sonda con los sensores de telemetría.}
+    \label{fig:prototipo-sensor-telemetria}
+\end{figure}
+
+
 
 \subsection{Cantidad de bytes de telemetría a transmitir}\label{cantidad-de-bytes-de-telemetruxeda-a-transmitir}
 
@@ -1350,7 +1450,13 @@ Los estados de transmisión de video son:
 
 \subsection{Arquitectura Transmisión de Telemetría}\label{arquitectura-transmisiuxf3n-de-telemetruxeda}
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image60.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image60.png}
+    \caption{Arquitectura de transmisión de telemetría.}
+    \label{fig:arquitectura-transmision-telemetria}
+\end{figure}
+
 
 Los módulos LoRa se destacan por ser extremadamente baratos. Debido a la gran diversidad de aplicaciones IoT, existen varios tipos de módulos. Samtech desarrolló distintos chips, el más simple es el transceptor SX1262. También tienen un chip más avanzado que, además de ser un transceptor LoRa, incluye scanner de GPS y WiFi. Estos chips también se combinan con otros módulos tales como microcontroladores y bluetooth para distintas aplicaciones. Para determinar el módulo LoRa, se tomó en cuenta el rango de frecuencia de operación, la potencia de transmisión, la sensibilidad mínima, la temperatura de operación y su consumo cuando transmite. La siguiente tabla incluye los más prometedores:
 
@@ -1403,27 +1509,43 @@ Otras tecnologías para transmitir telemetría, como APRS \cite{ref3,ref32,ref34
 
 \subsection{E22-400T22S}\label{e22-400t22s}
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image65.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image65.png}
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image42.png}
+    \caption{Datasheet del E22-400T22S.\cite{ref60}}
+    \label{fig:e22-400t22s}
+\end{figure}
 
-\cite{ref60}
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image42.png}
 
-\cite{ref60} 
 
 El módulo E22-400T22S solo permite modificar el Air Data Rate y con esto automáticamente ajusta los parámetros de transmisión, como el Spreading Factor, para lograr la tasa determinada. Además, tiene tamaños de paquetes configurables 32/64/128/240 y un buffer de 1000 bytes que, en caso que los datos superen el largo configurado, parte la información en distintos paquetes y usa el buffer para almacenarlos momentáneamente \cite{ref60}.
 
 \subsubsection{PCB Adaptador}\label{pcb-adaptador}
 
-\includegraphics[width=3.6145in,keepaspectratio]{./imagenes/image51.jpg}\includegraphics[width=1.7500in,keepaspectratio]{./imagenes/image80.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.6145in,keepaspectratio]{./imagenes/image51.jpg}\includegraphics[width=1.7500in,keepaspectratio]{./imagenes/image80.png}
+    \caption{PCB Adaptador para el módulo E22-400T22S.}
+    \label{fig:pcb-adaptador}
+\end{figure}
 
 Cuando se adquirió el módulo \hl{E22-400T22S, al no tener} pines para conectarlo fácilmente con la Raspberry, se compró un PCB adaptador de SOP16 para soldar y poder conectarle pines, aprovechando el paso de 1.27 mm entre pines que tiene el módulo.
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image45.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image45.png}
+    \caption{CAD del modulo E22-400T22S.\cite{ref60}}
+    \label{fig:cad-modulo}
+\end{figure}
 
-\cite{ref60}
-
-\includegraphics[width=3.2161in,keepaspectratio]{./imagenes/image81.png}\includegraphics[width=2.5177in,keepaspectratio]{./imagenes/image38.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.2161in,keepaspectratio]{./imagenes/image81.png}\includegraphics[width=2.5177in,keepaspectratio]{./imagenes/image38.png}
+    \caption{PCB SOP16 para el módulo E22-400T22S.}
+    \label{fig:pcb-sop16}
+\end{figure}
 
 \subsection{APRS}\label{aprs}
 
@@ -1484,11 +1606,24 @@ Alpha es el \emph{Roll-off Factor.} DVB-S2 permite los valores de 0.35, 0.25 y 0
 
 Según \cite{ref40} el sistema de transmisión se compone de un transmisor, seguido de un filtro pasabanda, seguido de otros componentes como amplificadores, splitters, entre otros, y finalizado con la antena.
 
-\includegraphics[width=5.1667in,keepaspectratio]{./imagenes/image70.png}
 
-\cite{ref40} La arquitectura inicial es la siguiente:
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image89.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.1667in,keepaspectratio]{./imagenes/image70.png}
+    \caption{Arquitectura de transmisión de video.\cite{ref40}}
+    \label{fig:arquitectura-transmision-video}
+\end{figure}
+
+
+ La arquitectura inicial es la siguiente:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image89.png}
+    \caption{Arquitectura inicial de transmisión de video.\cite{ref40}}
+    \label{fig:arquitectura-inicial-transmision-video}
+\end{figure}
 
 \subsubsection{Transmisor}\label{transmisor}
 
@@ -1510,9 +1645,17 @@ Debido a restricciones de tiempo, costo y conocimiento se decidió investigar Ra
 
 Para transmitir el video, se adquirió un ADALM-PLUTO SDR\hl{. De los tres SDR, era el más económico y disponible para comprar.} 
 
-\includegraphics[width=2.0469in,keepaspectratio]{./imagenes/image26.jpg}
+
 
 \subsubsection{Amplificador de Potencia}\label{amplificador-de-potencia-1}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.0469in,keepaspectratio]{./imagenes/image26.jpg}
+    \caption{Amplificador de potencia RF2126.}
+    \label{fig:amplificador-potencia}
+\end{figure}
+
 
 Se adquirió el amplificador de potencia RF2126:
 
@@ -1547,7 +1690,14 @@ En principio se decidió poner dos RF2126 en serie con 6 dBm de potencia de entr
 
 Entonces, se adquirió el amplificador de potencia ZX60-V63+. En 1240 mhz:
 
-\includegraphics[width=2.2708in,keepaspectratio]{./imagenes/image78.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.2708in,keepaspectratio]{./imagenes/image78.png}
+    \caption{Amplificador de potencia ZX60-V63+.}
+    \label{fig:amplificador-potencia-zx60-v63}
+\end{figure}
+
 
 \begin{itemize}
 \item
@@ -1569,34 +1719,69 @@ Entonces, se adquirió el amplificador de potencia ZX60-V63+. En 1240 mhz:
 \item
   Impedancia: 50 ohm
 \end{itemize}
+\cite{ref141}
 
-Quedando la siguiente arquitectura:
+Quedando la arquictura de la figura \ref{fig:segunda-arquitectura}.
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image31.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image31.png}
+    \caption{Segunda arquitectura de transmisión de video.}
+    \label{fig:segunda-arquitectura}
+\end{figure}
+
 
 Después de pruebas con el medidor de potencia, se descubrió que el amplificador RF2126 saturaba en 20 dBm, por lo que se terminó descartando.
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image93.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image93.png}
+    \caption{Arquitectura final de transmisión de video.}
+    \label{fig:arquitectura-final}
+\end{figure}
+
 
 \section{Antenas de transmisión}\label{antenas-transmisiuxf3n-de-video-y-telemetruxeda}
 
 El enlace es unidireccional, desde el globo hacia la estación terrena. En el globo, se determinó que la mejor opción es usar una antena de baja ganancia, específicamente un dipolo o monopolo. El globo gira y cambia de orientación constantemente, por lo que se necesita un patrón de radiación casi omnidireccional y ancho de haz amplio. Estas antenas son simples, muy livianas, baratas y confiables, permitiendo la comunicación sin necesidad de apuntamiento preciso \cite{ref2,ref44}.
 
-\includegraphics[width=3.3741in,keepaspectratio]{./imagenes/image77.png}
 
-\cite{ref44} Se prefirio un monopolo debido a la forma geométrica que tiene. Una antena monopolo es un radiador vertical que representa "una mitad" de un dipolo, utilizando la tierra o un sistema de cables (radiales) como plano de referencia para actuar como la otra mitad. El diseño más común es el que mide un cuarto de la longitud de la onda que se quiere transmitir. Su parámetro más crítico para la eficiencia es el sistema de tierra. La tierra actúa como un "espejo" eléctrico que completa la antena. Si el sistema de tierra es pobre, gran parte de la potencia del transmisor se desperdiciará en forma de calor, se altera la impedancia y por ende se desajusta la Relación de Onda Estacionaria. Además, se degrada el patrón de radiación \cite{ref70}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.3741in,keepaspectratio]{./imagenes/image77.png}
+    \caption{ZEPHYRUS X CubeSat Test Platform.\cite{ref44} }
+    \label{fig:zephyrus-x-cubesat-test-platform}
+\end{figure}
 
-En caso de usar radiales como plano de tierra, se recomienda utilizar de 3 a 4 radiales que midan también un cuarto de la longitud de onda. En el proyecto GLOBOSAT01 se utilizaron 3 elementos radiales \cite{ref71}. Un monopolo de λ/4 sobre un plano de tierra tiene una impedancia cercana a 37 Ω. Al inclinar los radiales hacia abajo (monopolo vertical) unos 45 grados, la impedancia sube hacia los 50 Ω, lo que permite una conexión directa a un cable coaxial estándar con una ROE muy baja \cite{ref70}.
 
-En caso de usar una plancha metálica y que actúe como un plano de tierra eficaz, debe tener un tamaño suficiente para "reflejar" la señal y minimizar las pérdidas. La plancha debe extenderse desde la base del radiador al menos un cuarto de longitud de onda en todas las direcciones. En este caso, no es posible modificar la impedancia para acercarla a 50 Ω por lo que se deberá de asumir un ROE de aproximadamente 1.4 o realizar otro tipo de acoplamiento \cite{ref70}.
+
+
+
+Se prefirió un monopolo debido a la forma geométrica que tiene y su patron de radiacion que limita la radiación hacia el suelo, donde se encuentra la estación terrena. 
 
 \subsection{Construcción}\label{construcciuxf3n}
 
 Para construir los elementos radiadores de los monopolos, se adquirieron conectores SMA y alambre de cobre de 1mm de diámetro. De esta manera se tenía una interfaz conveniente para conectar otros cables coaxiales SMA.
 
-\includegraphics[width=2.2351in,keepaspectratio]{./imagenes/image54.png}\includegraphics[width=2.7153in,keepaspectratio]{./imagenes/image25.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.2351in,keepaspectratio]{./imagenes/image54.png}\includegraphics[width=2.7153in,keepaspectratio]{./imagenes/image25.png}
+    \caption{Conectores SMA.\cite{ref144}}
+    \label{fig:conectores-sma}
+\end{figure}
 
-Para ensamblar, se cortó un pedazo de alambre de cobre, se redujo una parte de la punta y se insertó en la clavija del conector utilizando estaño. \includegraphics[width=1.6019in,keepaspectratio]{./imagenes/image67.png}\includegraphics[width=3.6823in,keepaspectratio]{./imagenes/image73.png}
+
+Para ensamblar, se cortó un pedazo de alambre de cobre, se redujo una parte de la punta y se insertó en la clavija del conector utilizando estaño. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.6019in,keepaspectratio]{./imagenes/image67.png}\includegraphics[width=3.6823in,keepaspectratio]{./imagenes/image73.png}
+    \caption{Primeras versiones de antenas de telemetría y video.}
+    \label{fig:primeras-versiones-antenas}
+\end{figure}
+
+
+
 
 Para la antena de 433 mhz, se requirió una antena de aproximadamente 17 cm. Hacer un plano de tierra con una plancha metálica no es posible debido al tamaño, el peso y el espacio que ocupa. Se decidió que la mejor opción es utilizar radiales.
 
@@ -1604,31 +1789,74 @@ Para construir los radiales de la antena de 433 mhz se tuvo que realizar varias 
 
 Para la última iteración se soldaron los segmentos de alambre de cobre de 2 mm con terminales de bronce. Después, se soldaron tornillos sobre las puntas de la arandela cuadrada de cobre y se colocaron los terminales con los radiales sobre y se reforzó con más estaño. De esta manera se logró construir radiales que no sean fáciles de desprender de la arandela.
 
-\includegraphics[width=1.7135in,keepaspectratio]{./imagenes/image3.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.7135in,keepaspectratio]{./imagenes/image3.png}
+    \caption{Terminales de bronce para los radiales.\cite{ref145}}
+    \label{fig:terminales-bronce}
+\end{figure}
 
-\includegraphics[width=2.0208in,keepaspectratio]{./imagenes/image61.png}\includegraphics[width=1.4870in,keepaspectratio]{./imagenes/image83.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.0208in,keepaspectratio]{./imagenes/image61.png}\includegraphics[width=1.4870in,keepaspectratio]{./imagenes/image83.png}
+    \caption{Version final de los radiales de la antena de telemetría.}
+    \label{fig:version-final-radiales-telemetria}
+\end{figure}
+
+
+Formula de la relación entre la potencia reflejada y la potencia transmitida en función del ROE:
 
 \(P_{Reflejada\ } = \ P_{Transmitida}\ .\ {(\frac{ROE\  - \ 1}{ROE\  + \ 1})}^{2}\)
 
-\includegraphics[width=3.5871in,keepaspectratio]{./imagenes/image41.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.5871in,keepaspectratio]{./imagenes/image41.png}
+    \caption{Acopamiento de la antena de telemetría.}
+    \label{fig:acopamiento-antena-telemetria}
+\end{figure}
 
 Con un SWR de 1.29 se refleja aproximadamente solo 1.62\% de la señal, lo cual indica un buen acoplamiento.
 
-\includegraphics[width=2.2117in,keepaspectratio]{./imagenes/image29.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.2117in,keepaspectratio]{./imagenes/image29.png}
+    \caption{Cortando plano de tierra antena de video.}
+    \label{fig:cortando-plano-tierra-antena-video}
+\end{figure}
+
 
 En relación a la antena de 1240 mhz, al principio se quiso construir aprovechando la cara inferior de la estructura. Para hacer el plano de tierra se cortó la base de 14x14 cm de aluminio y se realizó un orificio en el medio.
 
-\includegraphics[width=3.4006in,keepaspectratio]{./imagenes/image64.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.4006in,keepaspectratio]{./imagenes/image64.png}
+    \caption{Acopamiento de la antena de video con plano de tierra.}
+    \label{fig:acopamiento-antena-video-plano-tierra}
+\end{figure}
+
 
 Se verificó su acoplamiento y dieron valores aceptables, pero mejorables. Con un SWR de 1.91 se refleja aproximadamente 9\% de la potencia.
 
 Se terminó decidiendo que la antena de video se construyera con radiales debido a la flexibilidad que tiene para buscar el mejor acoplamiento posible y maximizar los valores del enlace con los recursos que se tiene.
 
-\includegraphics[width=2.2087in,keepaspectratio]{./imagenes/image22.png}\includegraphics[width=2.4501in,keepaspectratio]{./imagenes/image28.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.2087in,keepaspectratio]{./imagenes/image22.png}\includegraphics[width=2.4501in,keepaspectratio]{./imagenes/image28.png}
+    \caption{Radiales de la antena de video.}
+    \label{fig:radiales-antena-video}
+\end{figure}
+
 
 Para construir la segunda versión de la antena de video, se implementó el mismo diseño que la versión 3 de la antena de telemetría
 
-\includegraphics[width=3.6761in,keepaspectratio]{./imagenes/image6.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.6761in,keepaspectratio]{./imagenes/image6.png}
+    \caption{Acoplamiento de la antena de video con radiales.}
+    \label{fig:acopamiento-antena-video-radiales}
+\end{figure}
+
 
 Con esta nueva versión, se logró mejorar el acoplamiento significativamente. Se pasó de tener una antena que refleja el 9\% de la potencia incidente, a tener una que solo refleja aproximadamente 3\%.
 
@@ -1636,35 +1864,73 @@ Con esta nueva versión, se logró mejorar el acoplamiento significativamente. S
 
 Usando la segunda versión de los radiales, se verificó el efecto que tiene la estructura metálica del payload sobre las antenas. En primer lugar se verificó la posibilidad de tener la antena de telemetría colineal a la de video.
 
-\includegraphics[width=2.4285in,keepaspectratio]{./imagenes/image48.png}\includegraphics[width=3.3589in,keepaspectratio]{./imagenes/image91.png}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.4285in,keepaspectratio]{./imagenes/image48.png}\includegraphics[width=3.3589in,keepaspectratio]{./imagenes/image91.png}
+    \caption{Prueba de acoplamiento con antenas colineales.}
+    \label{fig:acopamiento-antenas-colineales}
+\end{figure}
+
 
 Según el resultado del VNA, tenerlas cerca, con el coaxial de telemetría pegada al radial de video afecta significativamente al acoplamiento de la antena. Con un SWR de 6.25, se refleja aproximadamente el 52\% de la potencia.
 
-\includegraphics[width=2.6413in,keepaspectratio]{./imagenes/image30.png}\includegraphics[width=3.1461in,keepaspectratio]{./imagenes/image69.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.6413in,keepaspectratio]{./imagenes/image30.png}\includegraphics[width=3.1461in,keepaspectratio]{./imagenes/image69.png}
+    \caption{Prueba de acoplamiento con antenas separadas.}
+    \label{fig:acopamiento-antenas-separadas}
+\end{figure}
+
+
 
 Se movió de lugar la antena de telemetría para evaluar qué otra posición puede tener para que tengan el mejor acoplamiento posible. Primero, la antena de telemetría se saco completamente y se verificó el acoplamiento de la antena de video. Se obtuvo una impedancia de 97.3 + 9.41j, generando un SWR de 1.97, el cual hace que se devuelva aproximadamente 11\% de la potencia transmitida.
 
-\includegraphics[width=2.4983in,keepaspectratio]{./imagenes/image16.png}\includegraphics[width=3.2891in,keepaspectratio]{./imagenes/image13.png}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.4983in,keepaspectratio]{./imagenes/image16.png}\includegraphics[width=3.2891in,keepaspectratio]{./imagenes/image13.png}
+    \caption{Acoplamiento de la antena de telemetria separada de la carcasa.}
+    \label{fig:acopamiento-antena-telemetria-separada-carcasa}
+\end{figure}
+
 
 También se verificó la antena de telemetría, sin tener la estructura de aluminio cerca. Se obtuvo una impedancia de 46 + 20.2j, generando un SWR de 1.53, el cual hace que se devuelva aproximadamente 5\% de la potencia transmitida.
 
-\includegraphics[width=2.5466in,keepaspectratio]{./imagenes/image47.png}\includegraphics[width=3.2408in,keepaspectratio]{./imagenes/image71.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.5466in,keepaspectratio]{./imagenes/image47.png}\includegraphics[width=3.2408in,keepaspectratio]{./imagenes/image71.png}
+    \caption{Acoplamiento de la antena de telemetría con la carcasa cerca.}
+    \label{fig:acopamiento-antena-telemetria-carcasa}
+\end{figure}
+
 
 Por último, se acercó la estructura de aluminio al costado de la antena de telemetría y se verificó que el acoplamiento no empeora significativamente. Además, como las dos antenas operan en bandas diferentes, la potencia que transmite una no afecta la señal de la otra.
 
-\section{Computadora de a bordo y software}\label{payload}
+\section{Hardware y software a bordo}\label{payload}
 
-\subsection{Arquitectura de comunicación}\label{arquitectura-de-comunicaciuxf3n}
+\subsection{Hardware}\label{hardware-a-bordo}
+
+\subsubsection{Arquitectura de comunicación}\label{arquitectura-de-comunicaciuxf3n}
 
 El payload está compuesto por dos placas: la placa principal y la placa de alimentación.
 
 \textbf{Placa Principal}
 
-\includegraphics[width=2.1719in,keepaspectratio]{./imagenes/image94.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.1719in,keepaspectratio]{./imagenes/image94.png}
+    \caption{Placa principal del payload.}
+    \label{fig:placa-principal}
+\end{figure}
+
 
 Para vincular los distintos periféricos con los pines GPIO de la placa se emplea una GPIO breakout board, lo que permite distribuir de forma ordenada las conexiones hacia los diferentes módulos. Las componentes conectados a la placa principal junto a su funcion y el detalle de conexiones se encuentran a continuacion.
 
-\subsubsection*{U-Blox NEO-6M}\phantomsection\label{u-blox-neo-6m}
+\paragraph*{U-Blox NEO-6M}\phantomsection\label{u-blox-neo-6m}
 
 El módulo GPS U-Blox NEO-6M se encarga de recibir las coordenadas de posición del payload durante el vuelo. Se comunica con la Raspberry Pi mediante el protocolo UART0, disponible en los pines GPIO 14 y 15 (RXD0/TXD0).
 
@@ -1812,7 +2078,60 @@ La placa cuenta con dos terminales borne que conectan la placa de alimentación 
 
 Además de los módulos anteriores, el payload incorpora un Pluto SDR, utilizado como radio para la transmisión de video. Este dispositivo se conecta a la Raspberry Pi mediante USB. La Raspberry Pi Camera se conecta por el puerto CSI, sin usar pines GPIO del header.
 
-\subsection{Configuración Raspberry Pi}\label{configuraciuxf3n-raspberry-pi}
+\subsubsection{Sistema de liberación del globo (quematanza)}\label{sistema-de-liberacion-del-globo}
+
+En caso de que la carga útil detecte que sale de la zona permitida o el vuelo cumplió su tiempo máximo, se implementó un sistema de corte, utilizados en proyectos anteriores como {[}Ur06{]} y {[}CFL09{]}, en donde se usa un filamento de nicrom, que calentándose corta la tanza a la cual está atada el globo estratosférico, liberándolo y comenzando el descenso.
+
+El circuito está compuesto por un filamento de nicrom NiCr en una cantidad de 80/20 con 0,15 mm de diámetro que está enrollado 3 cm alrededor de la tanza. Este está conectado a cables que lo llevan a la placa del circuito y que se conectan a una batería de polímero de litio de 3,3 V dedicada para este circuito, un MOSFET de canal N IRL44 y dos resistencias. El filamento se conecta entre el positivo de la batería y el drain del MOSFET, mientras que el source se conecta a GND. El circuito se muestra en la Figura~\ref{fig:quematanza-circuito}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/image55.png}
+\caption{Circuito del sistema de liberación del globo (quematanza).}
+\label{fig:quematanza-circuito}
+\end{figure}
+
+El MOSFET actúa como un interruptor controlado por voltaje. Cuando el voltaje entre gate y source es nulo, no existe camino de conducción entre drain y source y el filamento no recibe corriente. Cuando dicho voltaje supera el umbral del dispositivo que es de entre 1,0 V y 2,0 V, se forma un canal que une drain y source con muy baja resistencia, cerrando el circuito del filamento.
+
+El gate del MOSFET se conecta a un pin GPIO de la Raspberry Pi a través de una resistencia serie de 1 kΩ. Dado que el gate se comporta como un capacitor, cada conmutación del GPIO produciría un pico de corriente elevado para cargarlo o descargarlo. Esta resistencia limita dicho pico a aproximadamente 3,3 mA, valor inferior a la corriente que puede entregar un pin GPIO, protegiendo así a la Raspberry Pi y amortiguando posibles oscilaciones en la línea del gate. Entre el gate y GND se ubica una resistencia de pull-down de 10 kΩ, cuya función es definir el estado del gate cuando el GPIO no lo está controlando. Cuando el GPIO fuerza 3,3 V, el gate alcanza aproximadamente 3 V según el divisor formado por ambas resistencias, lo que asegura el encendido del MOSFET con un consumo en el pin de apenas 0,3 mA. En operación normal el GPIO permanece en nivel bajo y el filamento no conduce corriente. Cuando el software de vuelo determina que debe realizarse el corte, pone el GPIO en nivel alto. El MOSFET pasa a conducir y cierra el circuito batería--filamento--drain--source--GND. La corriente calienta el filamento hasta fundir la cuerda, liberando la carga útil.
+
+\subsubsection{Watchdog}\label{watchdog}
+
+El watchdog es un circuito independiente que vigila a la Raspberry Pi 5 durante el vuelo. La Raspberry Pi le envía una señal periódica, el latido. Si el latido se corta porque la Raspberry Pi quedó en standby, el watchdog la vuelve a encender.
+
+Está hecho con un NE555 \cite{ref121,ref122} en modo astable, con $R_1 = 1~\text{M}\Omega$, $R_2 = 3{,}9~\text{k}\Omega$ y $C_1 = 100~\mu\text{F}$. El circuito se muestra en la Figura~\ref{fig:watchdog-circuito}. Se alimenta con los 5~V de la fuente, que siguen presentes cuando la Raspberry Pi entra en estado de standby, y comparte la tierra con la Raspberry Pi y los sensores. El pin 4 va a $V_{CC}$ para evitar resets falsos.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/watchdog-circuito.png}
+\caption{Circuito del watchdog.}
+\label{fig:watchdog-circuito}
+\end{figure}
+
+El latido sale del GPIO26 de la Raspberry Pi, que está 0,3~s en HIGH cada 2,3~s. Entra por una resistencia de 4,7~k$\Omega$, con un pull-down de 10~k$\Omega$, a la base de un transistor 2N2222A cuyo colector vacía $C_1$ a través de $R_3 = 470~\Omega$. $C_1$ se carga a través de $R_1 + R_2$ con una constante de tiempo
+\begin{equation}
+  \tau = (R_1 + R_2) \cdot C_1 \approx 1~\text{M}\Omega \cdot 100~\mu\text{F} \approx 100~\text{s}.
+  \label{eq:watchdog-tau}
+\end{equation}
+
+El transistor además aísla a la Raspberry Pi, ya que su GPIO nunca toca el capacitor.
+
+La salida del 555 va a J2, el header del botón de encendido de la Raspberry Pi 5, a través de un diodo 1N4148 con el cátodo hacia el pin 3. Con la salida en ALTO el diodo no conduce y J2 queda en su tensión de reposo, a 3,3~V. Con la salida en BAJO el diodo lleva J2 a GND durante 0,3~s, lo mismo que apretar el botón.
+
+Si la Raspberry Pi está en standby, ese pulso la enciende. Si en cambio se colgó, el primer pulso la apaga y el siguiente la vuelve a encender.
+
+Si el latido se corta, el primer pulso llega a los 2 minutos aproximadamente, porque $C_1$ tiene que subir desde 0~V hasta 2/3 de $V_{CC}$. Después de cada pulso el 555 no vacía $C_1$ del todo, sino que lo deja en 1/3 de $V_{CC}$. Si la Raspberry Pi no vuelve a latir, $C_1$ solo tiene que subir de 1/3 a 2/3, así que los pulsos siguientes llegan cada
+
+\begin{equation}
+  t_2 = 0{,}693 \cdot \tau \approx 70~\text{s},
+  \label{eq:watchdog-pulsos-siguientes}
+\end{equation}
+
+Si en cambio la Raspberry Pi arranca y manda aunque sea un latido, $C_1$ vuelve a 0~V y, si el latido se corta de nuevo, el siguiente pulso vuelve a tardar unos 2 minutos. Para que el ruido no provoque pulsos falsos, el circuito lleva un capacitor cerámico de 100~nF entre el pin 8 y GND, pegado al chip, y uno de 10~nF en el pin 5.
+
+\subsection{Software}\label{software-a-bordo}
+
+\subsubsection{Configuración Raspberry Pi}\label{configuraciuxf3n-raspberry-pi}
 
 Para habilitar el uso de las interfaces UART, SPI e I2C se debe cambiar el archivo de configuración de la Raspi ``/boot/firmware/config.txt''.
 
@@ -1822,15 +2141,22 @@ dtparam=spi=on
 
 dtparam=uart0=on
 
-\subsection{Arquitectura de software}\label{arquitectura-de-software}
+\subsubsection{Arquitectura de software}\label{arquitectura-de-software}
 
 El firmware engloba los subsistemas de adquisición de telemetría, transmisión de telemetría a la estación terrena, transmisión de video a la estación terrena, control del mecanismo de liberación de globo (paracaídas/corte), lógica de modos de operación, almacenamiento local de telemetría, información de vuelo y video, y gestión de energía y batería. Todo esto siendo lo más tolerante a fallos posible.
 
-\subsubsection{Esquema General}\label{esquema-general}
+\paragraph{Esquema General}\label{esquema-general}
 
 El software de payload corre en Python 3 y se ejecuta como un único proceso en la Raspberry Pi. Al arrancar crea una sesión de almacenamiento, inicializa los sensores y los transmisores, y lanza distintos hilos de la clase Thread de la librería threading que corren en paralelo dentro del proceso.
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image9.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image9.png}
+    \caption{Esquema general del software de payload.}
+    \label{fig:esquema-general}
+\end{figure}
+
+
 
 Dentro del programa principal se manejan cuatro hilos de trabajo:
 
@@ -1874,7 +2200,7 @@ Después hay dos subprocesos externos, que los lanza el Video Thread con la libr
   dvbs2-tx: alimenta el ADALM-Pluto SDR para el downlink DVB-S2.
 \end{itemize}
 
-\subsubsection{Sensor Thread - Adquisición de Telemetría}\label{sensor-thread---adquisiciuxf3n-de-telemetruxeda}
+\paragraph{Sensor Thread - Adquisición de Telemetría}\label{sensor-thread---adquisiciuxf3n-de-telemetruxeda}
 
 El Sensor Thread es el responsable de llamar a Sensor Reader, la clase que expone los servicios de inicializar los sensores, leer un ciclo completo de mediciones y liberar el hardware en caso de reinicio o finalización de la adquisición de telemetría. Cada 5 segundos, a la que llamamos frecuencia de adquisición, el hilo obtiene los valores de los sensores, arma con esos datos una línea de telemetría y la guarda en el almacenamiento local. Al armar el paquete, el Sensor Thread también le pide al Control Thread su estado actual (fase de vuelo y si se está transmitiendo video) y lo incluye como dos campos adicionales del paquete. Si algún valor no está disponible en el momento de armar el paquete, ese campo queda vacío y el paquete se arma igual, sin interrumpirse.
 
@@ -1920,7 +2246,7 @@ El Sensor Thread obtiene los datos del INA226 a través de dos métodos: get\_vo
 
 Con estos valores se construye el paquete de datos. En disco se guarda, cada 5 s, la carga de ese intervalo junto con el acumulado desde el arranque del payload. En el paquete para la transmisión LoRa solo se envia la carga acumulada desde que comenzo el vuelo
 
-\subsubsection{Telemetry Thread - Transmisión LoRa}\label{telemetry-thread---transmisiuxf3n-lora}
+\paragraph{Telemetry Thread - Transmisión LoRa}\label{telemetry-thread---transmisiuxf3n-lora}
 
 El Telemetry Thread es el responsable de llamar a LoRa Sender, la clase que expone los servicios de inicializar el módulo EBYTE LoRa E22-400T22S, transmitir un paquete y reiniciar el módulo LoRa en caso de que deje de responder. El hilo consume el paquete publicado en la cola por el Sensor Thread y lo transmite por LoRa cada 10 segundos, intervalo al que llamamos frecuencia de transmisión. Para cada envío se arma la trama de telemetría con las últimas lecturas de los sensores disponibles. El armado de la trama se puede ver en la tabla (PONER ARMADO DE LA TRAMA o REFRENCIA A LA TABLA)
 
@@ -1928,7 +2254,7 @@ Tanto en la inicialización como durante el vuelo se realiza un chequeo del esta
 
 (INTEGRIDAD DE DATOS)
 
-\subsubsection{Video Thread - Captura y Transmisión de Video}\label{video-thread---captura-y-transmisiuxf3n-de-video}
+\paragraph{Video Thread - Captura y Transmisión de Video}\label{video-thread---captura-y-transmisiuxf3n-de-video}
 
 Este hilo es responsable de controlar los módulos necesarios para la filmación y transmisión de video.
 
@@ -1946,7 +2272,7 @@ Se inicializa la cámara en un subproceso, que comienza la captura y compresión
 
 El subproceso de transmisión es dvbs2-tx, que recibe el flujo MPEG-TS por stdin (alimentado por el pipe de escritura del Video Thread) y lo envía al Pluto SDR vía USB, con los parámetros especificados para la transmisión. (VERIFICAR QUE ESTEN TODOS)
 
-\subsubsection{Control Thread}\label{control-thread}
+\paragraph{Control Thread}\label{control-thread}
 
 Este módulo es el componente responsable de gestionar los cambios de estado y las decisiones operativas en función del tiempo de vuelo y de las variables del payload (posición, altura, velocidad y consumo).
 
@@ -1993,7 +2319,15 @@ Para su diseño, se consideraron los siguientes requerimientos operativos:
 
 Las restricciones mencionadas se pueden ver reflejadas en los diagramas de flujo de toma de decisiones.
 
-\includegraphics[width=4.9493in,keepaspectratio]{./imagenes/image40.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=4.9493in,keepaspectratio]{./imagenes/image40.png}
+    \caption{Diagrama de flujo de toma de decisiones.}
+    \label{fig:diagrama-flujo}
+\end{figure}
+
+
+
 
 El control del payload se organiza mediante dos máquinas de estado que operan en paralelo:
 
@@ -2039,11 +2373,11 @@ Mientras el payload se encuentre en fase de ascenso, se verifica en cada ciclo s
 
 Durante la fase de descenso, se verifica en cada ciclo si la altitud del payload se encuentra en 1000 metros o menos sobre la superficie. Al cumplirse esta condición, se activa el NarrowBand IoT con el objetivo de transmitir por la Red IoT la localización del payload tras el aterrizaje, ya que se pierde la línea de vista para la transmisión de telemetría por LoRa
 
-\subsubsection{Almacenamiento Local}\label{almacenamiento-local}
+\paragraph{Almacenamiento Local}\label{almacenamiento-local}
 
 El payload guarda en disco dos tipos de información, según si cambian o no entre reinicios: los datos de sesión (uno por arranque) y el estado de vuelo (persistente, único para todo el vuelo).
 
-\subsubsection*{Datos de sesión}\phantomsection\label{datos-de-sesiuxf3n}
+\paragraph*{Datos de sesión}\phantomsection\label{datos-de-sesiuxf3n}
 
 Cada arranque del sistema genera un conjunto nuevo de tres archivos, todos identificados con el mismo identificador de sesión.
 
@@ -2056,11 +2390,11 @@ Cada arranque del sistema genera un conjunto nuevo de tres archivos, todos ident
   \textbf{Video}: Guarda el stream de video continuo de la cámara a medida que la cámara va entregando cada bloque de datos en formato TS. La grabación continúa incluso si el enlace de trasmicion está apagado.
 \end{itemize}
 
-\subsubsection*{Estado de vuelo}\phantomsection\label{estado-de-vuelo}
+\paragraph*{Estado de vuelo}\phantomsection\label{estado-de-vuelo}
 
 A diferencia de los tres anteriores, este archivo es único y persiste entre reinicios: no se crea uno nuevo por sesión, sino que se actualiza sobre el mismo archivo durante todo el vuelo. La escritura es atómica, se escribe primero una copia temporal, se fuerza su escritura física a disco, y recién entonces se reemplaza el archivo definitivo. Esto garantiza que un corte de energía a mitad de la escritura nunca deja un archivo corrupto.
 
-\subsubsection{Gestión de Energía y Apagado de Componentes}\label{gestiuxf3n-de-energuxeda-y-apagado-de-componentes}
+\paragraph{Gestión de Energía y Apagado de Componentes}\label{gestiuxf3n-de-energuxeda-y-apagado-de-componentes}
 
 Gestion de Energia: Apagar SDR: Desactivar la conexion a ADALM-Pluto SDR cuando sea necesario reducir consumo (en el descenso)
 
@@ -2075,7 +2409,65 @@ Gestion de Energia: Apagar SDR: Desactivar la conexion a ADALM-Pluto SDR cuando 
 
 \subsection{Energy Budget}\label{energy-budget}
 
-PONER TABLA
+\begin{table}[H]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.15}
+  \caption{Presupuesto energético del payload durante el vuelo. $V$: tensión, $I$: corriente, $P$: potencia, $t$: duración de uso, $E$: energía.}
+  \label{tab:presupuesto-energetico}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{3.8cm}
+                  >{\raggedright\arraybackslash}p{3.0cm}
+                  rrrrr}
+    \toprule
+    \textbf{Dispositivo} & \textbf{Modo} & \textbf{$V$ [V]} & \textbf{$I$ [mA]} & \textbf{$P$ [W]} & \textbf{$t$ [h]} & \textbf{$E$ [Wh]} \\
+    \midrule
+    Raspberry Pi 5                  & Codificación + firmware & 5   & 600  & 3        & 3   & 9       \\
+    ADALM-PLUTO SDR                 & Transmitiendo           & 5   & 340  & 1,7      & 1,5 & 2,55     \\
+    EBYTE LoRa E22-400T22S (SX1262) & Transmitiendo a 22 dBm  & 5   & 133  & 0,665    & 0,3 & 0,1995   \\
+                                    & Idle                    & 5   & 11   & 0,055    & 2,7 & 0,1485   \\
+    Conversor MAX31865              & Activo                  & 3,3 & 3,5  & 0,01155  & 3   & 0,03465  \\
+    Sensor MS5611                   & Activo                  & 3,3 & 1,5  & 0,00495  & 3   & 0,01485  \\
+    Medidor INA226                  & Activo                  & 5   & 0,42 & 0,0021   & 3   & 0,0063   \\
+    GPS u-blox NEO-6M               & Activo                  & 3,3 & 67   & 0,2211   & 3   & 0,6633   \\
+    Camera Module 3                 & Activo                  & 5   & 200  & 1        & 3   & 3        \\
+    Quectel BC660K-GL (NB-IoT)      & Idle                    & 3,3 & 0,11 & 0,000363 & 3   & 0,001089 \\
+    Amplificador ZX60-V63+          & Activo                  & 5   & 78   & 0,39     & 1,5 & 0,585    \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.15}
+  \caption{Presupuesto energético del payload despues de aterrizar. $V$: tensión, $I$: corriente, $P$: potencia, $t$: duración de uso, $E$: energía.}
+  \label{tab:presupuesto-energetico-2}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{3.8cm}
+                  >{\raggedright\arraybackslash}p{3.0cm}
+                  rrrrr}
+    \toprule
+    \textbf{Dispositivo} & \textbf{Modo} & \textbf{$V$ [V]} & \textbf{$I$ [mA]} & \textbf{$P$ [W]} & \textbf{$t$ [h]} & \textbf{$E$ [Wh]} \\
+    \midrule
+    Raspberry Pi 5                  & Codificación + firmware & 5   & 600  & 3        & 5   & 15        \\
+    EBYTE LoRa E22-400T22S (SX1262) & Transmitiendo a 22 dBm  & 5   & 133  & 0,665    & 0,5 & 0,3325    \\
+                                    & Idle                    & 5   & 11   & 0,055    & 4,5 & 0,2475    \\
+    Conversor MAX31865              & Activo                  & 3,3 & 3,5  & 0,01155  & 5   & 0,05775   \\
+    Sensor MS5611                   & Activo                  & 3,3 & 1,5  & 0,00495  & 5   & 0,02475   \\
+    Medidor INA226                  & Activo                  & 5   & 0,42 & 0,0021   & 5   & 0,0105    \\
+    GPS u-blox NEO-6M               & Activo                  & 3,3 & 67   & 0,2211   & 5   & 1,1055    \\
+    Camera Module 3                 & Activo                  & 5   & 200  & 1        & 5   & 5         \\
+    Quectel BC660K-GL (NB-IoT)      & Transmitiendo a 23 dBm  & 3,3 & 330  & 1,089    & 0,5 & 0,5445    \\
+                                    & Idle                    & 3,3 & 0,11 & 0,000363 & 4,5 & 0,0016335 \\
+    \bottomrule      
+    \cite{ref60}\cite{ref116}\cite{ref117}\cite{ref118}\cite{ref119}\cite{ref140}\cite{ref141}                          
+  \end{tabular}
+\end{table}
+
+
+Capacidad total requerida durante el vuelo: 38,52~Wh.
+
 
 \subsection{Baterias}\label{baterias-1}
 
@@ -2093,7 +2485,16 @@ Los equipos de los proyectos Horus y SF-HAB utilizaron pilas primarias Energizer
 Además, ofrecen una mayor capacidad energética por kilogramo que las baterías de ion-litio 18650 utilizadas por \cite{ref2} con valores de aproximadamente 300 Wh/kg y 180 Wh/kg, respectivamente \cite{ref101}.
 
 Por otro lado, si bien las baterías de cloruro de tionilo-litio (LiSOCl₂) ofrecen la mayor energía utilizable por kilogramo \cite{ref102} y permiten operar a temperaturas más bajas \cite{ref39} presentan el problema de la pasivación. Este fenómeno consiste en la formación de una película aislante sobre la superficie del ánodo de litio, producto de la reacción entre el cloruro de tionilo y el litio. En aplicaciones que requieren pulsos de corriente elevados, esta capa de pasivación puede limitar el desempeño de la batería \cite{ref103}.
-\includegraphics[width=3.3281in,keepaspectratio]{./imagenes/image34.png}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.3281in,keepaspectratio]{./imagenes/image34.png}
+    \caption{Diagrama de capacidad de la batería Energizer Lithium AA (L91) a diferentes temperaturas.}
+    \label{fig:capacidad-bateria}
+\end{figure}
+
+
 
 Hablando con Richard Corbo, quien tuvo varias expediciones a Antártida, nos comentó que la capacidad de la batería se reduce drásticamente a temperaturas muy bajas. Contó que su celular se quedaba sin batería mucho antes de lo normal, principalmente porque las temperaturas eran muy bajas. Viendo el datasheet de las baterías L91, se puede observar este comportamiento, a medida que baja la temperatura, baja la capacidad. Este fenómeno ocurre en las baterías en general porque, a temperaturas bajas, la actividad química disminuye \cite{ref104}.
 
@@ -2107,7 +2508,14 @@ Se debe tomar en cuenta que a mayor demanda de corriente, el voltaje disminuye d
 
 Con un banco de 6V, se prevé una caída de hasta 5.1 - 5.4V. Estos voltajes no dejan un margen suficientemente alto para mitigar otras posibles causas de caída en voltaje (temperatura, picos de consumo inesperados, etc). Además, debe quedar suficiente energía para que el sistema de encontrado del dispositivo quede activo durante X horas posteriores a aterrizar. Para un banco de 7.5V se puede prever una caída de hasta 6.375 - 6.75V, dejando un buen margen en caso de imprevistos. Se determina que se va a construir un banco con 5 baterías en serie.
 
-\includegraphics[width=2.8698in,keepaspectratio]{./imagenes/image21.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.8698in,keepaspectratio]{./imagenes/image21.png}
+    \caption{Coversor XL4015 \cite{ref146}}
+    \label{fig:}
+\end{figure}
+
 
 El conversor HiLetgo XL4015 (5A) tiene una eficiencia de hasta 96\% (Dependiendo del voltaje de entrada/salida, corriente y presión atmosférica) \cite{ref106}. Suponiendo una eficiencia de aproximadamente 93\%, la potencia que entrega el banco de baterías se calcula haciendo \(P_{Salida} = \ P_{entrada}\ .\ 0.93\). Para la salida se requieren 15W (5V, 3000mA como máximo). Entonces, la potencia de entrada son aproximadamente \(16.1W\). Con un banco de 7.5V, las baterías van a descargar aproximadamente 2.15A.
 
@@ -2115,12 +2523,28 @@ Para aumentar la capacidad, se conectan sub bancos (conjunto de baterías en ser
 
 En el laboratorio se verificó el correcto funcionamiento del reductor utilizando una fuente y un medidor. Se calibró girando el tornillo del trimpot.
 
-\includegraphics[width=2.8899in,keepaspectratio]{./imagenes/image72.png}\includegraphics[width=2.8975in,keepaspectratio]{./imagenes/image8.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.8899in,keepaspectratio]{./imagenes/image72.png}\includegraphics[width=2.8975in,keepaspectratio]{./imagenes/image8.png}
+    \caption{Prueba del reductor XL4015}
+    \label{fig:prueba-reductor}
+\end{figure}
+
+
+
 
 \subsection{Cambios despues del primer intento de liberación}\label{cambios-despues-del-primer-intento-de-liberacion}
 Durante el primer intento de liberación del payload, se apagaba la Raspberry un tiempo después de prender todo el sistema. En el momento se diagnosticó que el ADALM-PLUTO SDR, usado para transmitir el video, produce caídas de tensión suficientes para apagar la Raspberry. Para solucionar este problema, se decidió dividir el banco de baterías. Un sub banco para alimentar solo el PLUTO con su amplificador y los otros dos sub bancos para alimentar la Raspi, los sensores y la cámara. Para conectar el PLUTO a la Raspi sin que se entregue energía a través del cable USB, se cortó su 5V y se conectó al banco del PLUTO para que al SDR le sigan llegando 5V del USB. Con esta nueva configuración, se logró separar las alimentaciones para evitar que el SDR apague la Raspi. La única conexión restante es que la Raspi la manda solo datos al PLUTO.
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/banco-separado.jpg}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/banco-separado.jpg}
+    \caption{Prueba separación de bancos de baterías con fuentes de laboratorio.}
+    \label{fig:banco-separado}
+\end{figure}
+
+
+
 
 \subsection{Arquitectura}\label{arquitectura}
 
@@ -2132,17 +2556,37 @@ En \cite{ref2} utilizaron una carcasa de aluminio 6061 para la disipación de ca
 
 Adicionalmente, las caras de mayor superficie que no fueron esqueletizadas presentaban una superficie altamente reflectiva. De este modo, la carcasa no sólo disipa el calor generado internamente, sino que también reduce la absorción del calor incidente en forma de luz.
 
-\includegraphics[width=2.7267in,keepaspectratio]{./imagenes/image35.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.3741in,keepaspectratio]{./imagenes/image77.png}
+    \caption{ZEPHYRUS X CubeSat Test Platform.\cite{ref44} }
+    \label{fig:zephyrus-x-cubesat-test-platform}
+\end{figure}
+
+
+
 
 En \cite{ref32} utilizaron aluminio para el exterior y poliestireno expandido para el interior de la estructura. El aluminio les permitió tener un diseño fuerte y robusto, pero a costo sobre el presupuesto de peso. Por otro lado, les fue conveniente por lo liviano que es. Además, porque es barato y proporciona cierto aislamiento térmico que el aluminio no ofrece. \cite{ref2} no explica específicamente porque combina las dos, pero se supone que redujeron la cantidad de aluminio y adicionaron poliestireno para mantener la durabilidad y mejorar el aislamiento térmico que es importante para componentes como las baterías.
 
-\includegraphics[width=2.7284in,keepaspectratio]{./imagenes/image63.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.7284in,keepaspectratio]{./imagenes/image63.png}
+    \caption{University of Colorado Boulder BalloonSat Payload Structure with Aluminum and Polystyrene. \cite{ref32}}
+    \label{fig:university-of-colorado-boulder-balloonsat-payload-structure-with-aluminum-and-polystyrene}
+\end{figure}
+
 
 En \cite{ref3} utilizaron poliestireno expandido para la capa interna de la estructura para proporcionar aislación térmica. Para el prototipo no utilizaron aluminio, pero igualmente construyeron una estructura de aluminio como los establece el estándar del CubeSat para hacer pruebas en el laboratorio. Aclararon que las opciones más comunes para CubeSats son los tipos 5005, 5052, 6061, 7075 de aluminio. Terminaron usando PLA para la capa externa.
 
 Para la estructura se implementará un sistema de gestión térmica pasivo y activo. El pasivo no implica el uso de energía, es de bajo costo, volumen y riesgo. En Uruguay no es posible conseguir aluminios de los tipos que establece el estándar CubeSat sin invertir más de lo que se está dispuesto, por lo que se va a resolver con aluminio que se venden en joyerías. Se utilizará aluminio para la capa externa con el objetivo de darle rigidez, absorber y retener el calor generado por componentes, y reducir el calor incidente. Para mantener la temperatura interior dentro de los valores operativos de los componentes, se utilizará una capa de Poliestireno Expandido. Los componentes que más generan calor (amplificadores, transmisores, etc) y que sobrevivan temperaturas bajas, se colocarán contra el aluminio para disipar el calor por conducción. Para el sistema activo, se utilizará el calor que genera el transmisor LoRa E22-400T22S. Se implementará un disipador para aumentar/mantener la temperatura de las baterías. Además, se rodearán con una capa de Poliestireno adicional para asegurar que se contenga la temperatura.
 
-\includegraphics[width=2.8482in,keepaspectratio]{./imagenes/image56.png}\includegraphics[width=2.8329in,keepaspectratio]{./imagenes/image75.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.8482in,keepaspectratio]{./imagenes/image56.png}\includegraphics[width=2.8329in,keepaspectratio]{./imagenes/image75.png}
+    \caption{Cortado de aluminio para la carcasa.}
+    \label{fig:cortado-de-aluminio-para-la-carcasa}
+\end{figure}
 
 \subsection{Diseño térmico}\label{diseno-termico}
 
@@ -2154,20 +2598,48 @@ Una vez teniendo el sistema de telemetría funcionando en una protoboard, se adq
 
 Placa Payload V1:
 
-\includegraphics[width=1.5413in,keepaspectratio]{./imagenes/image24.png}\includegraphics[width=1.9839in,keepaspectratio]{./imagenes/image23.png}\includegraphics[width=2.2622in,keepaspectratio]{./imagenes/image87.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.5413in,keepaspectratio]{./imagenes/image24.png}\includegraphics[width=1.9839in,keepaspectratio]{./imagenes/image23.png}\includegraphics[width=2.2622in,keepaspectratio]{./imagenes/image87.png}
+    \caption{Placa Payload V1.}
+    \label{fig:placa-payload-v1}
+\end{figure}
 
 Placa Payload V2:
 
-\includegraphics[width=2.0807in,keepaspectratio]{./imagenes/image95.jpg}\includegraphics[width=2.0677in,keepaspectratio]{./imagenes/image74.jpg}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.0807in,keepaspectratio]{./imagenes/image95.jpg}\includegraphics[width=2.0677in,keepaspectratio]{./imagenes/image74.jpg}
+    \caption{Placa Payload V2.}
+    \label{fig:placa-payload-v2}
+\end{figure}
+
 
 \subsection{Armado de payload}\label{armado-de-payload}
 Para facilitar el armado y desarmado de la carcasa de aluminio, se construyó una caja a medida  para que lo de adentro entre justo y se deslice. Incluyendo ranuras para pasar los cables que salen de la Espuma Plast. Una vez puesta la carcasa principal, se pone una tapa inferior para cerrar y fijar las antenas. 
 
-\noindent
-\includegraphics[width=0.49\linewidth]{./imagenes/carcasa-arriba.jpeg}\hfill
-\includegraphics[width=0.49\linewidth]{./imagenes/carcasa.jpg}
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/tapa.jpg}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.49\linewidth]{./imagenes/carcasa-arriba.jpeg}\hfill\includegraphics[width=0.49\linewidth]{./imagenes/carcasa.jpg}
+    \caption{Carcasa de aluminio.}
+    \label{fig:carcasa-aluminio}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/tapa.jpg}
+    \caption{Tapa inferior de la carcasa.}
+    \label{fig:tapa-inferior}
+\end{figure}
+
+
+
 
 \subsection{Cambios después del primer intento de liberacion}\label{cambios-despues-del-primer-intento-de-liberacion}
 En el diseño del primer intento, el interruptor utilizado para encender todo el sistema se colocó en la parte de adentro. Al ser el componente que corta y permite la circulación de energía, no se quiso tener expuesto al frío. Cuando surgió el problema de que se apagaba la Raspi, se tenía que armar y desarmar constantemente. Lo que consumía mucho tiempo. Además, el armado y desarmado produjo que se rompiera uno de los puertos micro USB del PLUTO SDR, debido a que era la tapa de espuma plast que se ponía y sacaba constantemente. En base a esto, se decidió lo siguiente:
@@ -2176,7 +2648,13 @@ En el diseño del primer intento, el interruptor utilizado para encender todo el
   \item Se cambió la pared de espuma plast que funciona como tapa para poder acceder adentro. Se cambió a una tapa con componentes menos críticos. La tapa inicial tenía el PLUTO, se eligió esa porque era la más cómoda para acceder al interruptor. En caso que se tenga que abrir, no se están moviendo componentes críticos constantemente.  
 \end{enumerate}
 
-\includegraphics[width=0.49\linewidth]{./imagenes/tapa-cambiada.jpg}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.49\linewidth]{./imagenes/tapa-cambiada.jpg}
+    \caption{Tapa movible del payload.}
+    \label{fig:tapa-movible-del-payload}
+\end{figure}
+
 
 
 
@@ -2274,19 +2752,9 @@ Los dos alcanzan una velocidad de descenso de entre 5 y 5,5 m/s para un payload 
 
 También se consideró fabricar un paracaídas casero con tela, hilo y líneas de nylon, pero se descartó por varios motivos. Primero, no se iban a poder hacer ensayos de caídas reales, por lo que se iba a estar seguro si funcionaba. No se iba a poder confirmar que efectivamente bajara a una velocidad de 5 m/s. El payload corre mucho riesgo de romperse en caso de bajar más rápido, o de caer fuera del país si desciende muy lento. Segundo, los paracaídas comerciales evaluados, usan patrones de corte y costura optimizados para evitar enredos. Tratar de reproducir esto sin experiencia previa es muy riesgoso ya que puede fallar al abrirse. Además, a diferencia de un componente electrónico que se puede probar acá en la tierra, el paracaídas se valida solo en el vuelo real bajando desde decenas de kilómetros de altura. Por último, usar un paracaídas comercial con especificaciones y datos de prueba publicados permite justificar el diseño del sistema de recuperación con datos verificables, en vez de tener estimaciones propias.
 
-Se seleccionó el Rocketman High Altitude Balloon Parachute de 4 ft. Cumple con el objetivo de velocidad de aterrizaje. Tiene la mejor relación arrastre/peso de las opciones evaluadas minimizando el peso total del sistema. Su diseño de 4 líneas y material ripstop reduce el riesgo de enredo y garantiza una apertura estable. Además, es una empresa confiable que realizó sistemas de recuperación para empresas reconocidas como Nasa o SpaceX \cite{ref98}. Se descartó la opción de High Altitude Science por tener el doble de peso y también por costar el doble de precio.
+Se seleccionó el Rocketman High Altitude Balloon Parachute de 4 ft. Cumple con el objetivo de velocidad de aterrizaje. Tiene la mejor relación arrastre/peso de las opciones evaluadas minimizando el peso total del sistema. Su diseño de 4 líneas y material ripstop reduce el riesgo de enredo y garantiza una apertura estable. Además, es una empresa confiable que realizó sistemas de recuperación para empresas reconocidas como NASA o SpaceX \cite{ref98}. Se descartó la opción de High Altitude Science por tener el doble de peso y también por costar el doble de precio.
 
-\subsection*{Sistema de Liberacion del globo}\phantomsection\label{sistema-de-liberacion-del-globo}
-
-En caso de que la carga útil detecte que sale de la zona permitida o el vuelo cumplió su tiempo máximo, se implementó un sistema de corte, utilizados en proyectos anteriores como {[}Ur06{]} y {[}CFL09{]}, en donde se usa un filamento de nicrom, que calentándose corta la tanza a la cual está atada el globo estratosférico, liberándolo y comenzando el descenso.
-
-El circuito está compuesto por un filamento de nicrom NiCr en una cantidad de 80/20 con 0,15 mm de diámetro que está enrollado 3 cm alrededor de la tanza. Este está conectado a cables que lo llevan a la placa del circuito y que se conectan a una batería de polímero de litio de 3,3 V dedicada para este circuito, un MOSFET de canal N IRL44 y dos resistencias. El filamento se conecta entre el positivo de la batería y el drain del MOSFET, mientras que el source se conecta a GND. Esto se ve en el siguiente circuito.
-
-\includegraphics[width=2.6719in,keepaspectratio]{./imagenes/image55.png}
-
-El MOSFET actúa como un interruptor controlado por voltaje. Cuando el voltaje entre gate y source es nulo, no existe camino de conducción entre drain y source y el filamento no recibe corriente. Cuando dicho voltaje supera el umbral del dispositivo que es de entre 1,0 V y 2,0 V, se forma un canal que une drain y source con muy baja resistencia, cerrando el circuito del filamento.
-
-El gate del MOSFET se conecta a un pin GPIO de la Raspberry Pi a través de una resistencia serie de 1 kΩ. Dado que el gate se comporta como un capacitor, cada conmutación del GPIO produciría un pico de corriente elevado para cargarlo o descargarlo. Esta resistencia limita dicho pico a aproximadamente 3,3 mA, valor inferior a la corriente que puede entregar un pin GPIO, protegiendo así a la Raspberry Pi y amortiguando posibles oscilaciones en la línea del gate. Entre el gate y GND se ubica una resistencia de pull-down de 10 kΩ, cuya función es definir el estado del gate cuando el GPIO no lo está controlando. Cuando el GPIO fuerza 3,3 V, el gate alcanza aproximadamente 3 V según el divisor formado por ambas resistencias, lo que asegura el encendido del MOSFET con un consumo en el pin de apenas 0,3 mA. En operación normal el GPIO permanece en nivel bajo y el filamento no conduce corriente. Cuando el software de vuelo determina que debe realizarse el corte, pone el GPIO en nivel alto. El MOSFET pasa a conducir y cierra el circuito batería--filamento--drain--source--GND. La corriente calienta el filamento hasta fundir la cuerda, liberando la carga útil.
+El descenso comienza cuando revienta el globo o cuando actúa el sistema de liberación descrito en la sección~\ref{sistema-de-liberacion-del-globo}.
 
 \subsection{Comunicación post-aterrizaje}\label{sistema-de-comunicaciuxf3n-post-aterrizaje}
 
@@ -2324,7 +2792,24 @@ Después de llegar a tierra, el dispositivo continúa enviando cada 10 minutos h
 
 \subsection{Procedimiento de localización y recuperación}\label{localizacion-recuperacion}
 
-\pendiente{Procedimiento de localización y recuperación.}
+Como el payload no pudo conectarse a la red NB-IoT, se tuvo que recurrir a otra estrategia para localizarlo. Primero se utilizo la última trama de telemetría recibida por LoRa para estimar la ubicación aproximada. Luego, estando cerca de la ubicación, con ayuda de Ricardo Pereira y Pablo Vidal, se detectó que el modulo APRS seguia transmitiendo. Utilizando un receptor de APRS y una antena direccional, se detectaban picos en el espectro, pero no se lograba decoficiar la señal.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/busqueda-aprs.jpg}
+    \caption{Busqueda del payload mediante el módulo APRS.}
+    \label{fig:busqueda-aprs}
+\end{figure}
+
+Después de varias veces frenando y avanzando, se logró decodificar la señal y obtener la ubicación exacta del payload. 
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/recuperacion.jpg}
+    \caption{Estado del payload al momento de la recuperación.}
+    \label{fig:recuperacion}
+\end{figure}
 
 \parte{Parte V: Segmento terrestre}
 
@@ -2333,35 +2818,66 @@ Después de llegar a tierra, el dispositivo continúa enviando cada 10 minutos h
 
 Según \cite{ref40} el sistema de recepción se compone de la antena, seguido de otros componentes como amplificadores, diplexores, atenuadores, entre otros. Finalizando con un filtro pasa banda, seguido de un LNA y por último el receptor.
 
-\includegraphics[width=5.1667in,keepaspectratio]{./imagenes/image7.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=5.1667in,keepaspectratio]{./imagenes/image7.png}
+    \caption{Arquitectura de recepción.}
+    \label{fig:arquitectura-recepcion}
+\end{figure}
+
 
 La arquitectura que se utilizará es la siguiente:
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/arquitectura-recepcion.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/arquitectura-recepcion.png}
+    \caption{Arquitectura de recepción de telemetría y video.}
+    \label{fig:arquitectura-recepcion-telemetria-video}
+\end{figure}
+
+
+
 
 \subsection{Arquitectura general}\label{estaciuxf3n-terrena}
 
 Para construir la estación terrena se seleccionaron materiales económicos. Se adquirieron tubos de PVC, conexiones de tubo en forma de T y L, tornillos para fijar las conexiones, y planchas de madera para la base. Adicionalmente, se construyó para que se pueda modificar el tilt y azimut manualmente.
 
-\includegraphics[width=2.5573in,keepaspectratio]{./imagenes/image37.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.5573in,keepaspectratio]{./imagenes/image37.png}
+    \caption{Estructura de la estación terrena.}
+    \label{fig:estructura-estacion-terrena}
+\end{figure}
+
 
 Para el hardware, se compró una caja de electricidad y se adaptó para fijar cada componente. El módulo LoRa, las luces LED, y el LNA, se soldaron sobre una placa.
 
-\includegraphics[width=1.7135in,keepaspectratio]{./imagenes/image92.png}\includegraphics[width=1.7116in,keepaspectratio]{./imagenes/image10.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.7135in,keepaspectratio]{./imagenes/image92.png}\includegraphics[width=1.7116in,keepaspectratio]{./imagenes/image10.png}
+    \caption{Hardware de la estación terrena.}
+    \label{fig:hardware-estacion-terrena}
+\end{figure}
+
+
+
 
 Una vez todo fijo a la caja, se colocó en la estructura de la estación terrena y se verificó su correcto funcionamiento.
 
-\includegraphics[width=4.2500in,keepaspectratio]{./imagenes/image11.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=4.2500in,keepaspectratio]{./imagenes/image11.png}
+    \caption{Funcionamiento de la estación terrena.}
+    \label{fig:funcionamiento-estacion-terrena}
+\end{figure}
+
+
 
 \subsection{Antenas de recepción}\label{antenas-recepciuxf3n-de-video-y-telemetruxeda}
 
 En la estación terrena, se determinó que la mejor opción es tener una antena de ganancia media o alta. Las antenas Yagi-Uda son muy utilizadas en proyectos similares \cite{ref2,ref44,ref71}. La estación terrena se encuentra en un lugar fijo y estable en la Tierra. A diferencia del globo, que está en movimiento constante y girando, la antena de la estación terrena no necesita ser omnidireccional. Esto permite utilizar antenas altamente directivas que concentran su sensibilidad en una dirección específica, captando señales mucho más débiles. De esta forma, compensar la baja ganancia y la radiación débil del transmisor del globo, logrando un buen enlace aunque la antena del globo sea simple y de baja ganancia.
-
-La antena Yagi-Uda se trata de un arreglo parasitario, lo que significa que solo un elemento está conectado directamente al transmisor, mientras que los demás (parásitos) reirradian energía inducida por el campo electromagnético del primero. Se compone por tres elementos: reflector, excitado y director. El elemento excitado es típicamente un dipolo plegado. El reflector se coloca detrás del elemento excitado, en dirección opuesta a la radiación deseada, permitiendo cancelar o reducir la señal hacia atrás. Suele ser 3\% más largo que la longitud de media onda en el conductor. Los elementos directores se colocan delante del elemento excitado en la dirección de máxima radiación. El primer director es típicamente un 3\% más corto que el elemento excitado. Al añadir más directores, se incrementa la ganancia y se estrecha el haz de la señal \cite{ref70}. 
-
-\includegraphics[width=2.5938in,keepaspectratio]{./imagenes/image20.png}
-
-Los elementos se montan paralelos entre sí sobre un botalón (boom). El espaciamiento típico varía entre 0.1λ y 0.25λ. Un espaciamiento mayor suele mejorar el ancho de banda y la ganancia, pero requiere un boom más largo. La impedancia de una antena Yagi es mucho más baja que la de un dipolo común debido a la fuerte interacción eléctrica con sus elementos parásitos (reflector y directores) \cite{ref70}.
 
 \subsubsection{Antenas adquiridas}\label{antenas-adquiridas}
 
@@ -2369,11 +2885,38 @@ Se verificó el acoplamiento de las antenas Yagi adquiridas.
 
 Telemetria:
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image12.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/antena-70cm.png}
+    \caption{Antena Yagi-Uda aquirida para recibir telemetría \cite{ref142}}
+    \label{fig:antena-70cm}
+\end{figure}  
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image12.png}
+    \caption{Medición de acoplamiento de la antena Yagi-Uda para recibir telemetría}
+    \label{fig:acoplamiento-antena-70cm}
+\end{figure}  
+
 
 Video:
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image2.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/antena-23cm.png}
+    \caption{Antena Yagi-Uda prestada por Fernando Manacorda para recibir video \cite{ref143}}
+    \label{fig:antena-23cm}
+\end{figure}  
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image2.png}
+    \caption{Medición de acoplamiento de la antena Yagi-Uda para recibir video}
+    \label{fig:acoplamiento-antena-23cm}
+\end{figure}  
 
 Las dos antenas obtuvieron muy buenos acoplamientos, ambas reflejan menos del 1\% de la potencia que les incide.
 
@@ -2396,7 +2939,15 @@ Para rechazar interferencias fuera de banda, evitar saturación e intermodulaci�
     \item Impedancia: 50 ohm
 \end{itemize}
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/respuesta-filtro.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/respuesta-filtro.png}
+    \caption{Respuesta en frecuencia del filtro pasa banda}
+    \label{fig:respuesta-filtro}
+\end{figure}
+
+
 
 
 \subsection{Receptor y demodulación}\label{receptor-cap}
@@ -2406,13 +2957,13 @@ Para recibir el video, se evaluaron varias opciones. \cite{ref49} compara distin
 
 \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image5.png}
 
-\cite{ref43} \hl{destaca al RTL-SDR como un receptor de ultra bajo costo que es ideal para el análisis espectral básico, muy utilizado en proyectos de globos para recibir telemetría y datos de GPS.}
+\cite{ref43} destaca al RTL-SDR como un receptor de ultra bajo costo que es ideal para el análisis espectral básico, muy utilizado en proyectos de globos para recibir telemetría y datos de GPS.
 
-\hl{El RTL-SDR ha sido utilizado como receptor de video digital en diversos proyectos experimentales. El proyecto OH3VHH-1 recibió transmisiones DVB-S1 desde un globo estratosférico} \cite{ref51}\hl{, el Horus Project empleó RTL-SDR para la recepción de DATV de gran altitud} \cite{ref52}\hl{, y radioaficionados utilizaron este mismo dispositivo para recibir las transmisiones DVB-S de la Estación Espacial Internacional (ISS)} \cite{ref53}\hl{.}
+El RTL-SDR ha sido utilizado como receptor de video digital en diversos proyectos experimentales. El proyecto OH3VHH-1 recibió transmisiones DVB-S1 desde un globo estratosférico \cite{ref51}, el Horus Project empleó RTL-SDR para la recepción de DATV de gran altitud \cite{ref52}, y radioaficionados utilizaron este mismo dispositivo para recibir las transmisiones DVB-S de la Estación Espacial Internacional (ISS) \cite{ref53}.
 
-\hl{Se adquirió un RTL-SDR V3 por su muy bajo costo comparado con las otras opciones. Además, su ancho de banda de operación estable de 2.56 Mhz es ideal para lo que requerimos para el video. También cuenta con una comunidad muy amplia y mucha documentación disponible.}
+Se adquirió un RTL-SDR V3 por su muy bajo costo comparado con las otras opciones. Además, su ancho de banda de operación estable de 2.56 Mhz es ideal para lo que requerimos para el video. También cuenta con una comunidad muy amplia y mucha documentación disponible.
 
-El receptor de telemetría es el mismo módulo \hl{EBYTE LoRa E22-400T22S.}
+El receptor de telemetría es el mismo módulo EBYTE LoRa E22-400T22S. 
 
 \subsubsection{Librería gr-dvbs2rx}\label{libreria-gr-dvbs2rx}
 
@@ -2422,8 +2973,53 @@ Además, proporciona la aplicación dvbs2-tx para la transmisión. Al igual que 
 
 \section{Dashboard}\label{dashboard}
 
-\textbf{\hfill\break
-}
+\subsection{Diseño del dashboard}\label{diseno-dashboard}
+
+\subsubsection{Aspectos de diseño}\label{aspectos-diseno-dashboard}
+
+Los principales aspectos de diseño del sistema de dashboard y almacenamiento de información de la misión son la seguridad y la tolerancia a fallos. Esta última incluye tanto la redundancia, para evitar la pérdida de información ante fallas de componentes, como la escalabilidad, para que el sistema pueda responder correctamente ante aumentos de carga durante la transmisión en vivo.
+
+\subsubsection{Arquitectura}\label{arquitectura-dashboard}
+
+El sistema corre en Google Cloud y se divide en tres partes: la ingesta de datos, la persistencia y la visualización de datos. La arquitectura se muestra en la Figura~\ref{fig:arquitectura-dashboard}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/arquitectura-dashboard.png}
+\caption{Arquitectura del sistema de dashboard en Google Cloud.}
+\label{fig:arquitectura-dashboard}
+\end{figure}
+
+El dashboard es una aplicación estática sin servidor propio. Sus archivos se guardan en un bucket de Cloud Storage y se distribuyen con Cloud CDN desde los edge nodes de Google, cerca de cada usuario. Delante del CDN hay un HTTPS Load Balancer global de Cloud Load Balancing, que es el único punto de entrada para los visitantes, en el dominio stratovision.xyz. La ground station no pasa por él: llama directamente al servicio ingest con su token de IAM.
+
+Durante la transmisión en vivo se espera un número elevado de usuarios, por lo que el backend corre en Cloud Run, una plataforma que ejecuta contenedores sin administrar servidores y ajusta la cantidad de instancias según la demanda, incluso bajando a cero cuando no hay tráfico. Cloud Build construye una sola imagen Docker, que se guarda en Artifact Registry y se despliega como tres servicios independientes: ingest, publico y MQTT/APRS.
+
+Dado que el tráfico proveniente de la ground station es crítico, la ingesta corre en un servicio separado del que atiende a los usuarios. Así, un aumento de visitas no afecta la recepción de telemetría. El servicio ingest recibe por HTTPS los datos y comandos que envía la ground station y, mediante Identity and Access Management (IAM), se definió una cuenta de servicio para la ground station con un rol que le permite invocar el servicio. Cualquier otro pedido se rechaza antes de llegar al contenedor. Además, valida cada paquete contra un esquema JSON y usa un identificador único por paquete, de modo que un reenvío no genera duplicados.
+
+El servicio publico expone la API de solo lectura que consulta el dashboard y solo recibe tráfico a través del Load Balancer. Para soportar picos de usuarios, guarda en memoria las respuestas de todos sus endpoints durante unos 2 segundos. Así, si muchos usuarios piden lo mismo dentro de ese intervalo, el servicio responde desde esa copia sin volver a consultar Firestore. Además, está protegido con Cloud Armor, que limita cada IP a unas 120 consultas por minuto y rechaza el exceso antes de que llegue a Cloud Run. El dashboard consulta la API cada 3 segundos aproximadamente y reduce la frecuencia si el servidor responde que está saturado.
+
+El servicio MQTT/APRS tiene como objetivo incorporar al sistema datos de posición que no llegan por la ground station. Por un lado, recibe desde APRS-IS las posiciones de la baliza que capta la red de radioaficionados y que esa red publica en internet. Por otro, escucha el broker MQTT donde el módulo NarrowBand-IoT del payload publica sus datos. Para eso mantiene ambas conexiones siempre abiertas, por lo que tiene al menos una instancia activa en todo momento.
+
+Para almacenar los datos se eligió Firestore, una base de datos NoSQL de documentos dentro de GCP. Allí se guarda la telemetría que envía la ground station, un paquete cada 10 segundos. Es una base documental de baja latencia, adecuada para el vuelo en curso: el dashboard la lee con frecuencia, porque el servicio publico la consulta cada pocos segundos, el servicio ingest escribe en ella mediante transacciones y cada tipo de dato queda en su propia colección. Como hay un único vuelo activo a la vez, este modelo simple alcanza sin necesidad de un servidor SQL administrado. Los servicios ingest y MQTT/APRS escriben en ella con la misma cuenta de servicio, con permiso de lectura y escritura, mientras que el servicio publico usa otra cuenta que solo puede leer.
+
+Se guardan tres tipos de datos:
+
+\begin{enumerate}
+\item
+  \textbf{Telemetría y posiciones.} Se almacenan en Firestore, una base de datos NoSQL de documentos dentro de GCP. La colección de paquetes guarda la telemetría LoRa validada (temperatura, presión, GPS, estado del sistema, entre otros). Otras colecciones guardan las posiciones recibidas por NB-IoT y por APRS, y los paquetes que llegan fuera del vuelo.
+\item
+  \textbf{Estado del vuelo.} También en Firestore, un documento de configuración guarda el estado de la misión (inactivo, esperando, en vuelo o terminado) y las horas de inicio y fin. Las acciones de administración, como iniciar o terminar un vuelo, se hacen desde la ground station a través del servicio ingest.
+\item
+  \textbf{Archivo histórico.} Al cerrar un vuelo, los datos se exportan a un bucket de Cloud Storage con versionado, en formato JSONL y CSV junto con un resumen, antes de limpiar la base de datos para el siguiente vuelo.
+\end{enumerate}
+
+El dashboard es público y no tiene cuentas de usuario, por lo que no se almacenan datos de usuarios.
+
+\subsection{Transmisión de video en YouTube}\label{transmision-youtube}
+
+La transmisión de video en vivo se hace a través de YouTube y se muestra en el dashboard con el reproductor embebido, en dos recuadros: uno para el payload y otro para el armado.
+
+El video del payload se va guardando en la ground station en archivos .ts, y un programa en Python lo retransmite a YouTube por RTMP. Para conectarse usa la clave de transmisión del canal.
 
 \parte{Parte VI: Validación y cierre}
 
@@ -2431,46 +3027,101 @@ Además, proporciona la aplicación dvbs2-tx para la transmisión. Al igual que 
 
 \subsection{Pruebas de laboratorio}\label{laboratorio}
 
-En primer lugar, después de varios intentos, se lograron las transmisiones de video y telemetría en el laboratorio, a menos de 10 metros de distancia.
+En primer lugar, se lograron las transmisiones de video y telemetría en el laboratorio, a menos de 10 metros de distancia.
 
-Telemetria:
+Telemetría:
 
-\includegraphics[width=3.0497in,keepaspectratio]{./imagenes/image88.png}\includegraphics[width=3.0473in,keepaspectratio]{./imagenes/image17.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.0497in,keepaspectratio]{./imagenes/image88.png}\includegraphics[width=3.0473in,keepaspectratio]{./imagenes/image17.png}
+    \caption{Primeras pruebas de transmisión de telemetría en laboratorio.}
+    \label{fig:primeras-pruebas-telemetria}
+\end{figure}
+
 
 Video:
 
-\includegraphics[width=2.7031in,keepaspectratio]{./imagenes/image96.png}\includegraphics[width=2.9479in,keepaspectratio]{./imagenes/image39.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.7031in,keepaspectratio]{./imagenes/image96.png}\includegraphics[width=2.9479in,keepaspectratio]{./imagenes/image39.png}
+    \caption{Primeras pruebas de transmisión de video en laboratorio.}
+    \label{fig:primeras-pruebas-video}
+\end{figure}
+
+
 
 \subsection{Pruebas a corta distancia}\label{corta-distancia}
 
 Después, se verificó el funcionamiento de los enlaces en simultáneo a una distancia de aproximadamente 50 metros. En esta prueba se utilizaron las dos antenas yagi en el lado de la estación terrena, y dos antenas monopolo del lado.
 
-\includegraphics[width=2.7781in,keepaspectratio]{./imagenes/image43.png}\includegraphics[width=3.0093in,keepaspectratio]{./imagenes/image98.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=2.7781in,keepaspectratio]{./imagenes/image43.png}\includegraphics[width=3.0093in,keepaspectratio]{./imagenes/image98.png}
+    \caption{Pruebas a 50 metros.}
+    \label{fig:pruebas-corta-distancia}
+\end{figure}
+
 
 \subsection{Simulación de larga distancia en pasillo}\label{simulaciuxf3n-larga-distancia-en-pasillo-de-la-universidad}
 
 Utilizando un medidor de potencia, se verificó la potencia con la que salía la señal de video. La prueba dio una potencia de entre 0 y 1 dBm. El ADALM-PLUTO SDR tiene una máxima potencia de salida de 7 dBm. Se puede variar la potencia de la señal alterando la escala de las muestras de los símbolos QPSK.
 
-\includegraphics[width=1.7656in,keepaspectratio]{./imagenes/image58.png}\includegraphics[width=3.7510in,keepaspectratio]{./imagenes/image44.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.7656in,keepaspectratio]{./imagenes/image58.png}\includegraphics[width=3.7510in,keepaspectratio]{./imagenes/image44.png}
+    \caption{Simulación de larga distancia en pasillo.}
+    \label{fig:simulacion-larga-distancia-pasillo}
+\end{figure}
+
+
 
 Se realizó una prueba de larga distancia preliminar en el pasillo de la universidad con línea directa. La señal que salía del transmisor tenía una potencia de entre 0 y 1 dBm. Simulando una atenuación inicial de aproximadamente 30 dB. Entre el transmisor y el receptor habían aproximadamente 65 metros, por lo que en 1240 mhz suma 70 dB de atenuación. Del lado del receptor se conectaron atenuadores pasivos entre la antena y el LNA. Se tenía un atenuador de 10 dB y otros dos de 20 dB. Se logró recibir video teniendo una atenuación total de 150 dB, pero se observó una pérdida notoria en los fotogramas. A medida que se retiran los atenuadores, disminuyen las pérdidas.
 
 \subsection{Simulación con separación de 2,5 km}\label{simulaciuxf3n-larga-distancia-con-separaciuxf3n-de-2.5-km}
 
-\includegraphics[width=3.3106in,keepaspectratio]{./imagenes/image97.png}\includegraphics[width=2.4768in,keepaspectratio]{./imagenes/image52.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.3106in,keepaspectratio]{./imagenes/image97.png}\includegraphics[width=2.4768in,keepaspectratio]{./imagenes/image52.png}
+    \caption{Simulación con separación de 2,5 km.}
+    \label{fig:simulacion-larga-distancia-2.5-km}
+\end{figure}
+
+
 
 Entre el techo de un edificio y el techo de la facultad se realizó la tercera prueba de larga distancia. Se logró recibir telemetría sin atenuadores, con una pérdida de espacio libre de 93 dB. También se recibió telemetría con 50 dB de atenuación adicional. Por otro lado, se recibió vídeo sin atenuación con una pérdida de espacio libre de 103 dB. Se adiciono 10 dB de atenuación y se logró recibir video, pero después de un rato de pruebas, se dejó de recibir video con y sin atenuación. Se sospecha que se debió a una falla con un cable que se descubrió en una prueba posterior.
 
 \subsection{Simulación con separación de 8,2 km}\label{simulaciuxf3n-larga-distancia-con-separaciuxf3n-de-8.2-km}
 Se realizó una cuarta prueba de larga distancia entre la plaza Virgilio y el faro de punta carretas. Adicionalmente, el objetivo de la prueba era verificar que las antenas funcionan a largas distancias. Para el enlace de telemetría, se tenían 103,45 dB de atenuación de espacio libre a 8,2 kilómetros y se adiciono 40 dB con atenuadores.
 
-\includegraphics[width=3.7510in,keepaspectratio]{./imagenes/prueba-4-sin-atenuadores.png}
 
-\includegraphics[width=3.7510in,keepaspectratio]{./imagenes/prueba-4-con-atenuadores.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.7510in,keepaspectratio]{./imagenes/prueba-4-sin-atenuadores.png}
+    \caption{Tramas recibidas sin atenuadores.}
+    \label{fig:prueba-4-sin-atenuadores}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.7510in,keepaspectratio]{./imagenes/prueba-4-con-atenuadores.png}
+    \caption{Tramas recibidas con atenuadores.}
+    \label{fig:prueba-4-con-atenuadores}
+\end{figure}
+
 
 Para el enlace de video, se tenían 112.58 dB de atenuación de espacio libre. Se logró recibir video, agregando 20 dB de atenuación, es decir, simulando una distancia de 82 kilómetros. Solo se tenian atenuadores de 10 y 20 dB, no se logro recibir video con mas atenuacion.
 
-\includegraphics[width=3.7510in,keepaspectratio]{./imagenes/prueba-4-video-con-atenuadores.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=3.7510in,keepaspectratio]{./imagenes/prueba-4-video-con-atenuadores.png}
+    \caption{Video recibido con atenuadores.}
+    \label{fig:prueba-4-video-con-atenuadores}
+\end{figure}
+
+
+
 
 
 \section{Vuelo y resultados}\label{vuelo-resultados}
@@ -2504,42 +3155,113 @@ Para el enlace de video, se tenían 112.58 dB de atenuación de espacio libre. S
       $>$ 20 km  & 595 & $-19{,}4$ \\
       \hline
     \end{tabular}
+    \captionof{table}{Pendiente de RSSI en función de la distancia}
   \end{center}
+  \item Los tres huecos en las graficas de vuelo 3D son producto de dos veces que se apago la Raspberry Pi del payload y una vez que se apago la estacion terrena por falta de energía en la batería que la estaba alimentando. Que el payload se haya apagado y vuelto a prender indica el correcto funcionamiento del cirtcuito NE555N. En las graficas generadas a partir de los datos capturados por el payload, se puede ver como se apaha la Rasberry Pi justo antes de tocar tierra.
 \end{itemize}
 
 \subsection{Vuelo en Google Earth}\label{vuelo-en-google-earth}
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-arriba.png}
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-costado.png}
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-3d-1.png}
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-3d.png}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-arriba.png}
+    \caption{Vista superior del vuelo en Google Earth con distancia lineal recorrida y perfil de terreno.}
+    \label{fig:vuelo-arriba}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-costado.png}
+    \caption{Vista lateral del vuelo en Google Earth.}
+    \label{fig:vuelo-costado}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-3d-1.png}
+    \caption{Vuelo en 3D en Google Earth.}
+    \label{fig:vuelo-3d-1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-3d.png}
+    \caption{Vuelo en 3D en Google Earth.}
+    \label{fig:vuelo-3d-2}
+\end{figure}
+
 
 \subsection{Graficas RSSI LoRa}\label{graficas-RSSI-lora}
 
-\begin{center}
-  \includegraphics[width=0.8\linewidth]{./imagenes/grafica-RSSI.png}
-\end{center}
-\begin{center}
-  \includegraphics[width=0.8\linewidth]{./imagenes/grafica-RSSI-distancia.png}
-\end{center}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-RSSI.png}
+    \caption{Grafica RSSI LoRa en función del tiempo.}
+    \label{fig:grafica-RSSI}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-RSSI-distancia.png}
+    \caption{Grafica RSSI LoRa en función de la distancia.}
+    \label{fig:grafica-RSSI-distancia}
+\end{figure}
+
+
+\subsection{Estadisticas tramas recibidas}\label{estadisticas-tramas-recibidas}
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{p{4.2cm}cccc}
+    \toprule
+    \textbf{Fase} & \textbf{\shortstack{Paquetes transmitidos}} & \textbf{Recibidos} & \textbf{\% recibido} & \textbf{Perdidos} \\
+    \midrule
+    \textbf{Ascenso}& 674 & 621 & \textbf{92,1\,\%} & 53 \\
+    \midrule
+    \textbf{Descenso} & 176 & 172 & \textbf{97,7\,\%} & 4 \\
+    \midrule
+    \textbf{Total} & \textbf{850} & \textbf{793} & 93,3\,\% & \textbf{57} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Paquetes recibidos por fase del vuelo}
+\end{table}
 
 \subsection{Graficas con datos capturados por el payload}\label{graficas-con-datos-capturados-por-el-payload}
 
-\begin{center}
-  \includegraphics[width=0.8\linewidth]{./imagenes/grafica-altura.png}
-\end{center}
-\begin{center}
-  \includegraphics[width=0.8\linewidth]{./imagenes/grafica-temperatura.png}
-\end{center}
-\begin{center}
-  \includegraphics[width=0.8\linewidth]{./imagenes/grafica-presion.png}
-\end{center}
-\begin{center}
-  \includegraphics[width=0.8\linewidth]{./imagenes/grafica-consumo.png}
-\end{center}
-\begin{center}
-  \includegraphics[width=0.8\linewidth]{./imagenes/grafica-voltaje.png}
-\end{center}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-altura.png}
+    \caption{Grafica de la altura en función del tiempo.}
+    \label{fig:grafica-altura}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-temperatura.png}
+    \caption{Grafica de la temperatura en función del tiempo.}
+    \label{fig:grafica-temperatura}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-presion.png}
+    \caption{Grafica de la presión en función del tiempo.}
+    \label{fig:grafica-presion}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-consumo.png}
+    \caption{Grafica del consumo en función del tiempo.}
+    \label{fig:grafica-consumo}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-voltaje.png}
+    \caption{Grafica del voltaje en función del tiempo.}
+    \label{fig:grafica-voltaje}
+\end{figure}
+
+
 
 \subsection{Trámites}\label{tramites}
 
