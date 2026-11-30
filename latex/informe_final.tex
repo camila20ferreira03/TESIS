@@ -273,13 +273,7 @@ Por último, agradecemos a nuestras familias, amigos y  personas que colaboraron
 \newpage
 \section*{Resumen}
 
-Los globos estratosféricos permiten ensayar sistemas en condiciones similares a las del espacio a un costo mucho menor que una misión satelital. Además, plantean desafíos de comunicación comparables a los de los satélites de órbita baja: enlaces de largo alcance, energía limitada y temperaturas extremas. En este proyecto se diseñó, construyó y lanzó StratoVision, un sistema para transmitir telemetría y video en tiempo real desde un globo sonda en la estratosfera hasta una estación terrena, con un presupuesto menor a USD 2.500.
-
-El payload, controlado por una Raspberry Pi, mide datos como la posición, temperatura, presión y estado de la batería. La telemetría se transmite con LoRa en la banda de 433~MHz, y el video se transmite con DVB-S2 mediante un ADALM-PLUTO SDR en la banda de radioaficionados de 1240~MHz. Para el seguimiento se incorporó además una radiosonda que transmite APRS, y para localizar el payload después del aterrizaje, un módulo NB-IoT. La estación terrena utiliza antenas Yagi, amplificadores de bajo ruido y receptores SDR, y envía los datos a un dashboard en Google Cloud que los muestra en vivo. El diseño se basó en un link budget y se validó con pruebas de larga distancia con atenuadores, en las que se recibió video simulando una distancia de 82~km.
-
-El globo se lanzó desde el Campo Militar La Calera, en Lavalleja, con autorización de la DINACIA, y alcanzó 30.433~m de altura antes de estallar. Se recibió telemetría hasta perder la línea de vista, con una atenuación de la señal coherente con el modelo de espacio libre, y se grabó video del horizonte. La aislación térmica mantuvo el interior del payload por encima de $-3{,}3$~°C, y el payload se recuperó después del aterrizaje.
-
-Los resultados muestran que es posible desarrollar, con componentes comerciales de bajo costo, un sistema de comunicación confiable desde la estratosfera.
+Este documento describe el trabajo realizado en el proyecto StratoVision, en el contexto del proyecto de fin de carrera de Ingeniería Telemática. El proyecto consistió en diseñar, construir y lanzar un globo estratosférico capaz de transmitir telemetría y video en tiempo real hasta una estación terrena. Para ello se desarrolló el segmento del vuelo, que incluye los sensores, la computadora de a bordo, los enlaces de telemetría y video, los sistemas de energía, control térmico, descenso y localización del payload. Por otro lado, se desarrolló el segmento terrestre compuesto por la estación terrena y un dashboard para visualizar los datos en vivo. Los enlaces se validaron con pruebas de larga distancia y, una vez obtenidos los permisos necesarios, el globo se lanzó desde el Campo Militar La Calera, en Lavalleja.  Alcanzó 30.433~m de altura y el payload se recuperó después del aterrizaje. Los capítulos siguientes detallan el trabajo realizado y los resultados obtenidos.
 
 
 \textbf{Palabras clave:} 
@@ -380,6 +374,26 @@ El diseño y desarrollo del sistema se encuentra principalmente condicionado por
 
 
 \section{Solución propuesta}\label{solucion-propuesta}
+
+Para cumplir con los objetivos dentro de las restricciones planteadas, se propuso un sistema dividido en dos segmentos: el de vuelo, que asciende con el globo, y el terrestre, que recibe, procesa y publica la información. El diseño prioriza componentes de bajo costo, livianos y de bajo consumo, y una arquitectura que siga funcionando ante fallas parciales.
+
+\subsection*{Segmento de vuelo}
+
+El segmento de vuelo está formado por un globo de látex inflado con helio, un sistema de descenso y el payload. El payload es una caja de aluminio con una capa interior de poliestireno expandido, que le da rigidez y aísla los componentes del frío de la estratosfera (Sección~\ref{diseno-termico}).
+
+La computadora es una Raspberry Pi, que ejecuta un software organizado en hilos independientes para la adquisición de telemetría, la transmisión de telemetría, la captura y transmisión de video, y el control del vuelo (Sección~\ref{arquitectura-de-software}). Todos los datos se guardan además localmente, para recuperarlos cuando se encuentre el payload. Un circuito watchdog basado en un NE555 reinicia la Raspberry Pi si deja de responder.
+
+La telemetría incluye la posición (GPS NEO-6M), la temperatura exterior (PT100 con conversor MAX31865), la temperatura interior, la presión atmosférica (MS5611) y el estado de la batería (INA226). Se transmite cada 10 segundos con un módulo LoRa E22-400T22S en la banda de 433~MHz. El video se captura con una cámara Raspberry Pi, se comprime en H.264 a 720x480 píxeles y 30~fps, y se transmite con el estándar DVB-S2 mediante un ADALM-PLUTO SDR y un amplificador de potencia, en la banda de radioaficionados de 1240~MHz. Ambos enlaces usan antenas monopolo, que mantienen la cobertura aunque el payload gire.
+
+Para el seguimiento y la recuperación se agregaron dos sistemas independientes del enlace principal. Una radiosonda Vaisala RS41-SG transmite su posición por APRS, que reciben las estaciones de radioaficionados y publican en aprs.fi (Sección~\ref{aprs-radiosonda}). Un módulo NB-IoT Quectel BC660K-GL envía la posición GPS a través de la red de Antel durante el final del descenso y después del aterrizaje (Sección~\ref{sistema-de-comunicaciuxf3n-post-aterrizaje}).
+
+El descenso comienza cuando el globo estalla o cuando actúa el sistema de liberación, y se frena con un paracaídas de 4~ft dimensionado para tocar tierra a unos 5~m/s (Sección~\ref{paracaidas}). La energía la provee un banco de baterías en configuración 5S3P, dimensionado para cubrir el vuelo y la búsqueda posterior.
+
+\subsection*{Segmento terrestre}
+
+La estación terrena tiene una estructura de PVC que permite orientar manualmente el azimut y la elevación de dos antenas Yagi, una para cada enlace. La señal de telemetría se recibe con un módulo LoRa y la de video, después de un amplificador de bajo ruido y un filtro pasa banda, con un RTL-SDR que demodula el flujo DVB-S2 mediante la librería gr-dvbs2rx (Sección~\ref{arquitectura-recepciuxf3n-de-telemetruxeda-y-video}).
+
+La estación terrena envía los datos a un dashboard alojado en Google Cloud, que muestra en vivo la posición del globo, la telemetría y el video, y que almacena toda la información de la misión (Sección~\ref{dashboard}).
 
 \newpage
 \parte{Parte II: Fundamentos}
@@ -1542,7 +1556,7 @@ Cuando se adquirió el módulo \hl{E22-400T22S, al no tener} pines para conectar
     \label{fig:pcb-sop16}
 \end{figure}
 
-\subsection{APRS}\label{aprs}
+\subsection{APRS}\label{aprs-radiosonda}
 
 Reutilizamos una radiosonda Vaisala RS41-SG que nos prestaron para hacer seguimiento del globo. Reemplazamos el firmware original por RS41ng, un firmware de código abierto que la hace transmitir APRS. Lo grabamos con un programador ST-Link conectado por SWD, después de desbloquear la memoria del microcontrolador. La configuramos para transmitir en 439.000~MHz, dentro de la banda de radioaficionados, con modulación APRS a 1200~baud, el indicativo CX1DPH-11 y la potencia máxima del transmisor.
 
