@@ -273,9 +273,17 @@ Por último, agradecemos a nuestras familias, amigos y  personas que colaboraron
 \newpage
 \section*{Resumen}
 
-\pendiente{Incluya el resumen del TFC.}
+Los globos estratosféricos permiten ensayar sistemas en condiciones similares a las del espacio a un costo mucho menor que una misión satelital. Además, plantean desafíos de comunicación comparables a los de los satélites de órbita baja: enlaces de largo alcance, energía limitada y temperaturas extremas. En este proyecto se diseñó, construyó y lanzó StratoVision, un sistema para transmitir telemetría y video en tiempo real desde un globo sonda en la estratosfera hasta una estación terrena, con un presupuesto menor a USD 2.500.
 
-\textbf{Palabras clave:} \pendiente{ingrese las palabras clave separadas por punto y coma (;)}
+El payload, controlado por una Raspberry Pi, mide datos como la posición, temperatura, presión y estado de la batería. La telemetría se transmite con LoRa en la banda de 433~MHz, y el video se transmite con DVB-S2 mediante un ADALM-PLUTO SDR en la banda de radioaficionados de 1240~MHz. Para el seguimiento se incorporó además una radiosonda que transmite APRS, y para localizar el payload después del aterrizaje, un módulo NB-IoT. La estación terrena utiliza antenas Yagi, amplificadores de bajo ruido y receptores SDR, y envía los datos a un dashboard en Google Cloud que los muestra en vivo. El diseño se basó en un link budget y se validó con pruebas de larga distancia con atenuadores, en las que se recibió video simulando una distancia de 82~km.
+
+El globo se lanzó desde el Campo Militar La Calera, en Lavalleja, con autorización de la DINACIA, y alcanzó 30.433~m de altura antes de estallar. Se recibió telemetría hasta perder la línea de vista, con una atenuación de la señal coherente con el modelo de espacio libre, y se grabó video del horizonte. La aislación térmica mantuvo el interior del payload por encima de $-3{,}3$~°C, y el payload se recuperó después del aterrizaje.
+
+Los resultados muestran que es posible desarrollar, con componentes comerciales de bajo costo, un sistema de comunicación confiable desde la estratosfera.
+
+
+\textbf{Palabras clave:} 
+globo estratosférico; telemetría; transmisión de video en tiempo real; LoRa; DVB-S2; SDR; APRS; estratosfera
 
 \newpage
 \pagenumbering{arabic}
