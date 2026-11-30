@@ -250,28 +250,15 @@ El/Los autor/autores de este trabajo final de carrera declara(n) que es/son el/l
 % ================= Agradecimientos =================
 \newpage
 \section*{Agradecimientos}
-\begingroup\raggedright
-\begin{itemize}
-\item Juan Pechiar
-\item Marcelo Abreu
-\item Fernando Angeloro
-\item Ricardo Pereyra
-\item Pablo Vidal 
-\item Fernando Manacorda 
-\item Charlie Pechiar
-\item Radio Club Uruguay
-\item Gustavo Compagnone
-\item Linde 
-\item Marcelo Barglavaz 
-\item Diego Belotti 
-\item Equipos de Optimizacion e IoT de Antel
-\item Carlos Marx
-\item Fernando Hernandez 
-\item Richard Corbo 
-\item Elvis Ramos
-\item Thomas Hobbins
-\item Gustavo Compagnone
-\end{itemize}\endgroup
+En primer lugar, queremos agradecer a nuestros tutores, Marcelo Abreu y Juan Pechiar, por su guía y acompañamiento a lo largo de todo el proyecto.
+
+Este trabajo no habría sido posible sin el apoyo técnico de muchas personas que compartieron con nosotros su tiempo y su experiencia. Agradecemos especialmente a Fernando Angeloro por su enorme ayuda en el laboratorio, tanto en el uso de las herramientas como, sobre todo, en el desarrollo de la electrónica. Por otro lado, a Fernando Manacorda, por su invaluable apoyo en todo lo relacionado con la transmisión de RF, por su rol como profesor durante el proceso de obtención del permiso de radioaficionado y por prestarnos la antena Yagi de 1240~MHz.
+
+También a Diego Belotti y a los equipos de Optimización e IoT de Antel, por su ayuda con la comunicación NB-IoT. A Richard Corbo, por su asesoramiento sobre el funcionamiento de los equipos a temperaturas bajo cero. A Elvis Ramos, por acompañarnos en las pruebas de transmisión a larga distancia en el Faro de Punta Carretas. A Charlie Pechiar, por compartir con nosotros su experiencia en el inflado de globos y en APRS. Agradecemos además a Carlos Marx y a Fernando Hernández por su ayuda en el proceso de obtención del permiso de radioaficionado ante la URSEC. Al Radio Club Uruguay, por difundir el lanzamiento entre la comunidad de radioaficionados. A Linde, por facilitarnos la compra del helio y prestarnos el regulador de presión, y a Marcelo Barglavaz, por ponernos en contacto con la empresa.
+
+Queremos agradecer especialmente a Ricardo Pereyra y a Pablo Vidal, cuya ayuda el día del lanzamiento fue fundamental, tanto para liberar el globo como para localizar y recuperar el payload. Agradecemos también a Ricardo Pereyra y a Gustavo Compagnone por analizar con nosotros el primer intento fallido de lanzamiento y proponer las mejoras que permitieron que el segundo intento fuera exitoso.
+
+Por último, agradecemos a nuestras familias, amigos y  personas que colaboraron con este proyecto.
 
 % ================= Tabla de contenido =================
 \newpage
@@ -2579,7 +2566,7 @@ En \cite{ref32} utilizaron aluminio para el exterior y poliestireno expandido pa
 
 En \cite{ref3} utilizaron poliestireno expandido para la capa interna de la estructura para proporcionar aislación térmica. Para el prototipo no utilizaron aluminio, pero igualmente construyeron una estructura de aluminio como los establece el estándar del CubeSat para hacer pruebas en el laboratorio. Aclararon que las opciones más comunes para CubeSats son los tipos 5005, 5052, 6061, 7075 de aluminio. Terminaron usando PLA para la capa externa.
 
-Para la estructura se implementará un sistema de gestión térmica pasivo y activo. El pasivo no implica el uso de energía, es de bajo costo, volumen y riesgo. En Uruguay no es posible conseguir aluminios de los tipos que establece el estándar CubeSat sin invertir más de lo que se está dispuesto, por lo que se va a resolver con aluminio que se venden en joyerías. Se utilizará aluminio para la capa externa con el objetivo de darle rigidez, absorber y retener el calor generado por componentes, y reducir el calor incidente. Para mantener la temperatura interior dentro de los valores operativos de los componentes, se utilizará una capa de Poliestireno Expandido. Los componentes que más generan calor (amplificadores, transmisores, etc) y que sobrevivan temperaturas bajas, se colocarán contra el aluminio para disipar el calor por conducción. Para el sistema activo, se utilizará el calor que genera el transmisor LoRa E22-400T22S. Se implementará un disipador para aumentar/mantener la temperatura de las baterías. Además, se rodearán con una capa de Poliestireno adicional para asegurar que se contenga la temperatura.
+Para la estructura se implementará un sistema de gestión térmica pasivo. Este no implica el uso de energía, es de bajo costo, volumen y riesgo. En Uruguay no es posible conseguir aluminios de los tipos que establece el estándar CubeSat sin invertir más de lo que se está dispuesto, por lo que se va a resolver con aluminio que se venden en joyerías. Se utilizará aluminio para la capa externa con el objetivo de darle rigidez, absorber y retener el calor generado por componentes, y reducir el calor incidente.
 
 \begin{figure}[H]
     \centering
@@ -2590,7 +2577,15 @@ Para la estructura se implementará un sistema de gestión térmica pasivo y act
 
 \subsection{Diseño térmico}\label{diseno-termico}
 
-\pendiente{Diseño térmico.}
+Como se describió en la Sección~\ref{condiciones-ambientales}, durante el ascenso el payload atraviesa temperaturas muy por debajo del límite inferior de operación de muchos componentes electrónicos, que ronda los $-40$~°C. Los componentes tenían que seguir funcionando durante todo el vuelo, por lo que el diseño del payload se pensó no solo para optimizar el espacio y el peso, sino también para mantener el interior dentro de los rangos de operación. Para definir el diseño se consultó a especialistas en el funcionamiento de equipos a temperaturas bajo cero.
+
+Se optó por un control térmico pasivo, basado en aislar el interior y aprovechar el calor que generan los propios componentes. Para la capa interior de la estructura se utilizó poliestireno expandido de tipo III, de mayor densidad que el de uso común. Si bien fue difícil de conseguir, se priorizó por su capacidad de aislar el interior del frío exterior (Sección~\ref{eps}). El banco de baterías, que es el componente más sensible a las bajas temperaturas porque pierde capacidad con el frío, se separó del resto de los componentes con una capa adicional del mismo material.
+
+Para los componentes que más calor generan se tomaron decisiones específicas. La Raspberry Pi tenía un disipador para distribuir el calor dentro de la caja. También se consideró aprovechar el calor que genera el transmisor LoRa E22-400T22S para mantener la temperatura de las baterías, mediante un disipador conectado a la carcasa de aluminio. Sin embargo, el aluminio está en contacto directo con el exterior, por lo que en altura podía enfriarse lo suficiente como para congelar los componentes conectados a él. Por eso se decidió no implementarlo y dejar que el calor del transmisor se aproveche dentro de la caja aislada.
+
+La carcasa tenía algunas aberturas para pasar las antenas y el cable del sensor de temperatura exterior. Estas aberturas no comprometieron el diseño, ya que el calor generado en el interior compensaba las pérdidas. Además, a medida que el globo asciende, el aire es cada vez menos denso y la pérdida de calor por convección se reduce (Sección~\ref{control-termico}).
+
+El diseño cumplió su objetivo: durante el vuelo, la temperatura mínima registrada dentro del payload fue de $-3{,}3$~°C, mientras que en el exterior se registraron temperaturas de hasta $-36{,}1$~°C (Sección~\ref{observaciones-basados-en-la-informaciuxf3n-obtenida}).
 
 \subsection{Transición de protoboard a placa soldada}\label{transiciuxf3n-de-protoboard-a-placa-para-soldar}
 
