@@ -1071,23 +1071,7 @@ DVB-S2 es compatible con servicios de televisión codificados MPEG-2 y MPEG-4 \c
 \label{fig:dvb-s2-transmision}
 \end{figure}
 
-\parte{Parte III: Diseño general del sistema}
-
-\section{Requerimientos y arquitectura}\label{requerimientos-arquitectura}
-
-\pendiente{Requerimientos y arquitectura.}
-
-\subsection{Requerimientos del sistema}\label{requerimientos-sistema}
-
-\pendiente{Requerimientos del sistema.}
-
-\subsection{Arquitectura general: segmento de vuelo y segmento terrestre}\label{arquitectura-general}
-
-\pendiente{Arquitectura general: segmento de vuelo y segmento terrestre.}
-
-\subsection{Fases de la misión}\label{fases-mision}
-
-\pendiente{Fases de la misión.}
+\parte{Parte III: Diseño e implementación del sistema de vuelo}
 
 \section{Diseño del enlace}\label{transmisiuxf3n}
 
@@ -1323,8 +1307,6 @@ SNR Margin & dB & \cellcolor{green!40}$\mathbf{28{,}11306346}$ \\
 
 
 
-\parte{Parte IV: Segmento de vuelo}
-
 \section{Sistema de telemetría}\label{telemetruxeda}
 
 A la superficie terrestre se van a transmitir dos flujos de datos de distinta naturaleza: Telemetría y Video. La función principal de la telemetría es informar el estado en el que se encuentra el globo sonda. Es importante para monitorear la sonda y, en caso de falla, poder determinar el motivo. Se tomarán medidas y transmitirán los siguientes datos:
@@ -1556,7 +1538,7 @@ Cuando se adquirió el módulo \hl{E22-400T22S, al no tener} pines para conectar
     \label{fig:pcb-sop16}
 \end{figure}
 
-\subsection{APRS}\label{aprs-radiosonda}
+\subsection{APRS}\label{aprs-telemetria}
 
 Reutilizamos una radiosonda Vaisala RS41-SG que nos prestaron para hacer seguimiento del globo. Reemplazamos el firmware original por RS41ng, un firmware de código abierto que la hace transmitir APRS. Lo grabamos con un programador ST-Link conectado por SWD, después de desbloquear la memoria del microcontrolador. La configuramos para transmitir en 439.000~MHz, dentro de la banda de radioaficionados, con modulación APRS a 1200~baud, el indicativo CX1DPH-11 y la potencia máxima del transmisor.
 
@@ -1931,7 +1913,7 @@ El payload está compuesto por dos placas: la placa principal y la placa de alim
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=2.1719in,keepaspectratio]{./imagenes/image94.png}
+    \includegraphics[width=0.6\linewidth,keepaspectratio]{./imagenes/image94.png}
     \caption{Placa principal del payload.}
     \label{fig:placa-principal}
 \end{figure}
@@ -2095,7 +2077,7 @@ El circuito está compuesto por un filamento de nicrom NiCr en una cantidad de 8
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/image55.png}
+\includegraphics[width=0.6\linewidth,keepaspectratio]{./imagenes/image55.png}
 \caption{Circuito del sistema de liberación del globo (quematanza).}
 \label{fig:quematanza-circuito}
 \end{figure}
@@ -2112,7 +2094,7 @@ Está hecho con un NE555 \cite{ref121,ref122} en modo astable, con $R_1 = 1~\tex
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/watchdog-circuito.png}
+\includegraphics[width=0.6\linewidth,keepaspectratio]{./imagenes/watchdog-circuito.png}
 \caption{Circuito del watchdog.}
 \label{fig:watchdog-circuito}
 \end{figure}
@@ -2140,21 +2122,11 @@ Si en cambio la Raspberry Pi arranca y manda aunque sea un latido, $C_1$ vuelve 
 
 \subsection{Software}\label{software-a-bordo}
 
-\subsubsection{Configuración Raspberry Pi}\label{configuraciuxf3n-raspberry-pi}
-
-Para habilitar el uso de las interfaces UART, SPI e I2C se debe cambiar el archivo de configuración de la Raspi ``/boot/firmware/config.txt''.
-
-dtparam=i2c\_arm=on
-
-dtparam=spi=on
-
-dtparam=uart0=on
-
-\subsubsection{Arquitectura de software}\label{arquitectura-de-software}
+\subsubsection{Arquitectura general}\label{arquitectura-de-software}
 
 El firmware engloba los subsistemas de adquisición de telemetría, transmisión de telemetría a la estación terrena, transmisión de video a la estación terrena, control del mecanismo de liberación de globo (paracaídas/corte), lógica de modos de operación, almacenamiento local de telemetría, información de vuelo y video, y gestión de energía y batería. Todo esto siendo lo más tolerante a fallos posible.
 
-\paragraph{Esquema General}\label{esquema-general}
+\phantomsection\label{esquema-general}
 
 El software de payload corre en Python 3 y se ejecuta como un único proceso en la Raspberry Pi. Al arrancar crea una sesión de almacenamiento, inicializa los sensores y los transmisores, y lanza distintos hilos de la clase Thread de la librería threading que corren en paralelo dentro del proceso.
 
@@ -2186,19 +2158,19 @@ Dichos hilos se comunican a través de colas y de variables. La colas de la libr
 \item
   Cola de Paquete: Sensor Thread lee los datos de los sensores y los deja disponibles para que Telemetry Thread los consuma.
 \item
-  Cola de Estado: Sensor Thread pública la altitud, latitud y la longitud del payload para que el Control Thread tome las decisiones de vuelo.
+  Cola de Estado: Sensor Thread publica la lectura completa de los sensores (altitud, latitud, longitud y la carga consumida en el ciclo, entre otros) para que el Control Thread tome las decisiones de vuelo.
 \end{itemize}
 
 Variables compartidas:
 
 \begin{itemize}
 \item
-  Control Thread es dueño de las variables que guardan el estado actual del payload (fase de vuelo o si se está transmitiendo video). Esta variable la lee Sensor Thread para incluirla en el paquete que luego se envía a la Estación Terrena. Se implementa con mecanismo de Lock para evitar que Sensor Thread lea el valor mientras Control Thread lo está actualizando, lo que podría dar una lectura inconsistente o a medio escribir.
+  Control Thread es dueño de las variables que guardan el estado actual del payload (fase de vuelo, si se está transmitiendo video y la carga acumulada de la batería). Esta variable la lee Sensor Thread para incluirla en el paquete que luego se envía a la Estación Terrena. Se implementa con mecanismo de Lock para evitar que Sensor Thread lea el valor mientras Control Thread lo está actualizando, lo que podría dar una lectura inconsistente o a medio escribir.
 \item
   Control Thread modifica el flag que indica que se debe transmitir video. Esta se lee por Video Thread, que comienza o detiene la transmisión de video.
 \end{itemize}
 
-Además, un hilo auxiliar de GPS, lanzado por el Sensor Thread, lee las tramas NMEA por UART en background y guarda la última posición válida calculada por el receptor (fix), de forma que el Sensor Thread pueda consultarla sin quedar bloqueado esperando al módulo GPS en cada ciclo.
+Además, un hilo auxiliar de GPS, lanzado por el Sensor Thread, lee las tramas NMEA por UART en background y guarda la última posición válida calculada por el receptor (fix), de forma que el Sensor Thread pueda consultarla sin quedar bloqueado esperando al módulo GPS en cada ciclo. Al iniciar, este hilo configura el receptor en el modelo dinámico \textit{Airborne <2g}, ya que con el modelo que trae por defecto (\textit{Portable}) el receptor deja de entregar posición por encima de los 12 km de altura.
 
 Después hay dos subprocesos externos, que los lanza el Video Thread con la librería subprocess:
 
@@ -2208,6 +2180,8 @@ Después hay dos subprocesos externos, que los lanza el Video Thread con la libr
 \item
   dvbs2-tx: alimenta el ADALM-Pluto SDR para el downlink DVB-S2.
 \end{itemize}
+
+\subsubsection{Hilos}\label{hilos}
 
 \paragraph{Sensor Thread - Adquisición de Telemetría}\label{sensor-thread---adquisiciuxf3n-de-telemetruxeda}
 
@@ -2223,23 +2197,18 @@ Los datos adquiridos en cada ciclo son:
 \item
   Presión atmosférica: Lectura del barómetro (rango 0,5 hPa a 1100 hPa) cada 5 s con precisión ±0,5 hPa.
 \item
-  GPS: Adquirir Latitud, Longitud, Altitud, Hora UTC, Fecha, Velocidad sobre el suelo, Rumbo de movimiento, Número de satélites, HDOP, Estado de fix GPS.
+  GPS: Latitud, longitud y altitud de la última posición válida (fix) del receptor.
 \item
-  Corriente Consumida: Leer consumo de corriente de la batería.
+  Batería: Voltaje y carga consumida, medidos por el INA226.
+\item
+  Temperatura de la CPU: Lectura de la temperatura del procesador de la Raspberry Pi.
 \end{itemize}
 
-A partir de los datos de los sensores se calculan las siguientes magnitudes.
-
-\begin{itemize}
-\item
-  Altitud barométrica: Calcular la altitud barométrica a partir de la presión atmosférica medida por el barómetro
-\item
-  Potencia consumida: Calcular la potencia consumida del sistema a partir del voltaje y la corriente medidos en la batería
-\end{itemize}
+La altitud que usa el Control Thread para las decisiones de vuelo es la del GPS. La carga consumida se calcula a partir de la corriente, como se detalla en el Hilo INA226.
 
 Una vez armado el paquete, el Sensor Thread lo deja disponible para el resto del sistema en dos colas de tamaño 1: una que consume el Telemetry Thread, con el paquete completo para transmitir por LoRa, y otra que consume el Control Thread, con los valores de los sensores para tomar las decisiones de vuelo. Al ser de tamaño 1, si el consumidor correspondiente no llegó a leer el dato anterior, este se descarta y se deja el más reciente en su lugar. De esta forma, el Sensor Thread nunca queda bloqueado esperando a que el Telemetry Thread o el Control Thread procesen la información.
 
-Ante fallos tanto en la inicialización de los sensores como en el vuelo se reinician los sensores a nivel de software. Si después de reiterados intentos no se logra su funcionamiento correcto se catalogan como no disponibles ya que se asume una desconexión o daño físico de estos.
+Cada sensor se inicializa por separado. Si uno falla al iniciar, queda marcado como no disponible y los demás siguen funcionando, ya que se asume una desconexión o daño físico. Si falla la lectura de un sensor durante el vuelo, el error se registra en el log, ese campo queda vacío en el paquete y en el ciclo siguiente se vuelve a intentar.
 
 \textbf{Hilo INA226}
 
@@ -2253,15 +2222,40 @@ donde \(I\) se expresa en amperios y \(\Delta t\) en segundos. El último voltaj
 
 El Sensor Thread obtiene los datos del INA226 a través de dos métodos: get\_voltage(): devuelve el último voltaje medido y take\_mah() que devuelve la carga acumulada desde la consulta anterior y reinicia el acumulador a cero.
 
-Con estos valores se construye el paquete de datos. En disco se guarda, cada 5 s, la carga de ese intervalo junto con el acumulado desde el arranque del payload. En el paquete para la transmisión LoRa solo se envia la carga acumulada desde que comenzo el vuelo
+La carga de cada ciclo se envía al Control Thread, que la suma al total acumulado. Ese total se guarda en el estado de vuelo, por lo que no se pierde si la Raspberry Pi se reinicia, y cuenta la carga consumida desde el primer arranque del payload. El paquete incluye el último voltaje medido y la carga total acumulada, y es el mismo que se guarda en disco y se transmite por LoRa.
 
 \paragraph{Telemetry Thread - Transmisión LoRa}\label{telemetry-thread---transmisiuxf3n-lora}
 
-El Telemetry Thread es el responsable de llamar a LoRa Sender, la clase que expone los servicios de inicializar el módulo EBYTE LoRa E22-400T22S, transmitir un paquete y reiniciar el módulo LoRa en caso de que deje de responder. El hilo consume el paquete publicado en la cola por el Sensor Thread y lo transmite por LoRa cada 10 segundos, intervalo al que llamamos frecuencia de transmisión. Para cada envío se arma la trama de telemetría con las últimas lecturas de los sensores disponibles. El armado de la trama se puede ver en la tabla (PONER ARMADO DE LA TRAMA o REFRENCIA A LA TABLA)
+El Telemetry Thread es el responsable de llamar a LoRa Sender, la clase que expone los servicios de inicializar el módulo EBYTE LoRa E22-400T22S, transmitir un paquete y reiniciar el módulo LoRa en caso de que deje de responder. El hilo consume el paquete publicado en la cola por el Sensor Thread y lo transmite por LoRa cada 10 segundos, intervalo al que llamamos frecuencia de transmisión. Para cada envío se arma la trama de telemetría con las últimas lecturas de los sensores disponibles. El armado de la trama se puede ver en la Tabla~\ref{tab:trama-telemetria}. Los 13 campos van separados por punto y coma (\texttt{;}), por lo que la trama ocupa como máximo 89 bytes.
 
-Tanto en la inicialización como durante el vuelo se realiza un chequeo del estado del módulo LoRa, verificando que se pueda acceder a la configuración que proporciona o esperando un timeout en el pin AUX. Si se detecta que el módulo no responde, se reinicia por software hasta 3 veces. Si aún así no se logra reiniciarlo, se utiliza el pin RST (Reset), que lo reinicia físicamente.
+\begin{table}[H]
+\centering
+\caption{Armado de la trama de telemetría.}
+\label{tab:trama-telemetria}
+\begin{tabular}{@{}clcl@{}}
+\toprule
+\textbf{N.º} & \textbf{Campo} & \textbf{Máx. caracteres} & \textbf{Formato} \\
+\midrule
+1 & Indicativo de la estación & 6 & CX1DPH \\
+2 & Timestamp & 10 & Segundos Unix \\
+3 & Temperatura exterior & 5 & °C, 1 decimal \\
+4 & Temperatura interior & 5 & °C, 1 decimal \\
+5 & Presión & 6 & hPa, 1 decimal \\
+6 & Latitud & 10 & Grados, 6 decimales \\
+7 & Longitud & 10 & Grados, 6 decimales \\
+8 & Altitud & 9 & m, 2 decimales \\
+9 & Carga acumulada & 6 & mAh, 1 decimal \\
+10 & Voltaje & 3 & V, 1 decimal \\
+11 & Fase de vuelo & 1 & I, A, D o R \\
+12 & Transmisión de video & 1 & 0 o 2 \\
+13 & Temperatura de la CPU & 5 & °C, 1 decimal \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-(INTEGRIDAD DE DATOS)
+Al arrancar, el módulo se reinicia físicamente con el pin RST (Reset) para que siempre parta de un estado conocido. Tanto en la inicialización como durante el vuelo se realiza un chequeo del estado del módulo LoRa, verificando que se pueda acceder a la configuración que proporciona o esperando un timeout en el pin AUX. Si se detecta que el módulo no responde, se reinicia por software con un intento por ciclo de transmisión. Cada 3 intentos fallidos seguidos se vuelve a usar el pin RST.
+
+Para asegurar la integridad de la trama, cada campo se formatea y se compara con su largo máximo. Si un valor falta, no se puede formatear o no entra en su largo, el campo se envía vacío. Así la trama mantiene siempre los 13 campos en el mismo orden y nunca supera los 89 bytes.
 
 \paragraph{Video Thread - Captura y Transmisión de Video}\label{video-thread---captura-y-transmisiuxf3n-de-video}
 
@@ -2279,7 +2273,24 @@ Se inicializa la cámara en un subproceso, que comienza la captura y compresión
 
 \textbf{Subproceso de transmisión (Pluto SDR)}
 
-El subproceso de transmisión es dvbs2-tx, que recibe el flujo MPEG-TS por stdin (alimentado por el pipe de escritura del Video Thread) y lo envía al Pluto SDR vía USB, con los parámetros especificados para la transmisión. (VERIFICAR QUE ESTEN TODOS)
+El subproceso de transmisión es dvbs2-tx, que recibe el flujo MPEG-TS por stdin (alimentado por el pipe de escritura del Video Thread) y lo envía al Pluto SDR vía USB, con los siguientes parámetros de transmisión:
+
+\begin{itemize}
+\item
+  Frecuencia: 1241 MHz.
+\item
+  Tasa de símbolos: 1,44 Msímbolos/s.
+\item
+  Modulación y codificación: QPSK 1/2.
+\item
+  Tamaño de trama: normal, con pilotos.
+\item
+  Factor de roll-off: 0,35.
+\item
+  Atenuación de salida del Pluto: 3 dB.
+\end{itemize}
+
+Si la cámara falla o corta el stream, el Video Thread la vuelve a abrir a los 5 s y sigue escribiendo a continuación en el mismo archivo, por lo que no se pierde lo ya grabado. Si falla el subproceso de transmisión, se vuelve a lanzar cada 5 s mientras la flag de transmisión siga encendida.
 
 \paragraph{Control Thread}\label{control-thread}
 
@@ -2326,63 +2337,54 @@ Para su diseño, se consideraron los siguientes requerimientos operativos:
   \end{itemize}
 \end{itemize}
 
-Las restricciones mencionadas se pueden ver reflejadas en los diagramas de flujo de toma de decisiones.
-
 \begin{figure}[H]
     \centering
-    \includegraphics[width=4.9493in,keepaspectratio]{./imagenes/image40.png}
-    \caption{Diagrama de flujo de toma de decisiones.}
-    \label{fig:diagrama-flujo}
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/flujo-fase-vuelo.png}
+    \caption{Diagrama de flujo de la fase de vuelo.}
+    \label{fig:flujo-fase-vuelo}
 \end{figure}
 
 
 
 
-El control del payload se organiza mediante dos máquinas de estado que operan en paralelo:
+El control del payload se organiza mediante una única máquina de estados, la fase de vuelo, que define la etapa global en la que se encuentra la misión mediante la secuencia INIT, ASCENT, DESCENT y RECOVERY.
 
-\begin{itemize}
-\item
-  Fase de Vuelo: Define la etapa global en la que se encuentra la misión mediante la secuencia
-\item
-  Transmisión de Video: Define de manera independiente si el payload se encuentra transmitiendo video
-\end{itemize}
-
-Ambas máquinas de estado, la fase de vuelo y el estado de la transmisión de video, pueden variar de forma independiente. Por ejemplo, es posible que la transmisión de video se active cuando el globo ya haya iniciado su descenso tras la explosión, o que continúe operando durante dicha etapa.
+A partir de la fase y del tiempo de vuelo, el Control Thread toma además tres decisiones más simples: cuándo transmitir video, cuándo accionar la liberación del globo y cuándo activar el NB-IoT. Cada una se describe después de la fase de vuelo.
 
 \textbf{Fase de vuelo}
 
-En cada ciclo, el sistema toma la altitud (GPS) y el timestamp de la última lectura, y evalúa la transición correspondiente según el estado actual. Los estados posibles y sus transiciones son:
+En cada ciclo, que se ejecuta cada 1 s, el sistema toma la altitud (GPS) y el timestamp de la última lectura, y evalúa la transición correspondiente según el estado actual. Si durante 10 s no llega una lectura nueva de los sensores, el ciclo se evalúa igual con la última disponible, para que las transiciones por tiempo no dependan del Sensor Thread. Los estados posibles y sus transiciones son:
 
 \begin{itemize}
 \item
-  \textbf{INIT (I):} si la altitud y el timestamp recibidos son válidos, se considera que el vuelo ha comenzado. Se registra el timestamp y la altitud de lanzamiento, se transiciona a ASCENT
+  \textbf{INIT (I):} se registra la altitud de lanzamiento. Se transiciona a ASCENT cuando la altitud supera los 500 m y está subiendo durante 2 lecturas seguidas, o cuando pasan 30 minutos en este estado. Estos 30 minutos se miden con un reloj monotónico, para que no los afecte el ajuste de hora que hace la Raspberry Pi al sincronizarse por NTP. En ese momento se registra el timestamp de lanzamiento, desde el que se cuenta el tiempo de vuelo.
 \item
-  \textbf{ASCENT (A):} En cada ciclo de control, se calcula la altura del payload y se registra la maxima altura alcanzada. Si la altura es 1000 metros menor que la altura maxima, se asume que el payload ya comenzó su ascenso y se transiciona a DESCENT
+  \textbf{ASCENT (A):} En cada ciclo de control se registra la máxima altura alcanzada. Si la altura queda 3000 metros por debajo de la máxima durante 3 lecturas seguidas, se asume que el payload ya comenzó su descenso y se transiciona a DESCENT. También se transiciona si el tiempo de vuelo supera las 2 horas. Para que un error del GPS no provoque un cambio de fase, tanto en INIT como en ASCENT se descartan las lecturas cuya altitud varía más de 100 m/s respecto de la anterior.
 \item
-  \textbf{DESCENT (D):} se verifica si la altitud actual está por debajo 100 m. De ser así, se transiciona a \textbf{RECOVERY}
+  \textbf{DESCENT (D):} se verifica si la altitud actual está en 1000 m o menos. De ser así, o si pasan 2 horas en descenso, se transiciona a \textbf{RECOVERY}.
 \item
   \textbf{RECOVERY (R):} Se permanece en este estado hasta encontrar el payload en el fin de la mision.
 \end{itemize}
 
 \textbf{Transmisión de video}
 
-De forma independiente a la fase de vuelo, el sistema gestiona un ciclo propio para la transmisión de video, compuesto por tres estados: sin transmisión, pre-transmisión y transmisión activa.
+De forma independiente a la fase de vuelo, el sistema gestiona un ciclo propio para la transmisión de video, compuesto por dos estados: sin transmisión (0) y transmisión activa (2).
 
-Mientras no se haya completado la transmisión, el sistema evalúa dos condiciones para iniciar el proceso: que el payload se encuentre en ascenso y haya superado los 13.500 metros de altitud aproximadamente, o bien que hayan transcurrido 40 minutos desde el inicio del vuelo sin haber alcanzado dicha altura. Al cumplirse cualquiera de estas condiciones, se pasa al estado de pre-transmisión. Este estado de pre-transmisión permite avisarle a la estación terrena que se está próximo a trasmitir video.
+En un principio la transmisión de video iba a iniciarse a partir de los 15 km de altura, pero luego se decidió transmitir desde el principio. Por eso la transmisión se inicia en tierra, durante la fase INIT, cuando el Control Thread le indica al Video Thread que comience a transmitir. Así la estación terrena puede verificar el enlace de video antes del lanzamiento.
 
-Transcurridos 5 minutos desde ese instante, el Control Thread le indica al Video Thread que comience a transmitir.
-
-Una vez cumplidos 30 minutos de transmisión continua, el Control Thread le indica al Video Thread que detenga la transmisión, marca la transmisión como finalizada y pasa al estado IDLE ya no se vuelve a evaluar el reinicio de la transmisión.
+Una vez cumplidos 90 minutos desde el pasaje a ASCENT, el Control Thread le indica al Video Thread que detenga la transmisión, marca la transmisión como finalizada y pasa al estado sin transmisión. A partir de ese momento ya no se vuelve a evaluar el reinicio de la transmisión.
 
 \textbf{Liberación del globo}
 
-Mientras el payload se encuentre en fase de ascenso, se verifica en cada ciclo si la posición geográfica actual del payload se encuentra fuera del área de vuelo permitida, o si el tiempo total de vuelo ha superado las 3 horas. Ante cualquiera de estas dos condiciones, se acciona el mecanismo de liberación del globo y se registra el evento, para que no se siga evaluando estas condiciones.
+Mientras el payload se encuentre en fase de ascenso o de descenso, se verifica en cada ciclo si la posición geográfica actual del payload se encuentra fuera del área de vuelo permitida, definida como un polígono en un archivo GeoJSON, o si el tiempo total de vuelo ha superado las 3 horas. Para la posición se exigen 5 lecturas seguidas fuera del área, y el conteo vuelve a cero si pasan 60 s sin una posición válida. Ante cualquiera de estas dos condiciones, se acciona el mecanismo de liberación del globo poniendo en alto el GPIO 24 durante 10 minutos, y se registra el evento para que no se sigan evaluando estas condiciones.
 
-\textbf{Activación de telemetría de respaldo}
+\textbf{Activación de NarrowBand IoT}
 
-Durante la fase de descenso, se verifica en cada ciclo si la altitud del payload se encuentra en 1000 metros o menos sobre la superficie. Al cumplirse esta condición, se activa el NarrowBand IoT con el objetivo de transmitir por la Red IoT la localización del payload tras el aterrizaje, ya que se pierde la línea de vista para la transmisión de telemetría por LoRa
+Durante la fase de descenso, se verifica en cada ciclo si la altitud del payload se encuentra en 3000 metros o menos, o si pasaron 80 minutos desde el inicio del descenso. Al cumplirse cualquiera de estas condiciones, se activa el NarrowBand IoT con el objetivo de transmitir por la Red IoT la localización del payload tras el aterrizaje, ya que se pierde la línea de vista para la transmisión de telemetría por LoRa. También se activa si la Raspberry Pi se reinicia estando en RECOVERY.
 
-\paragraph{Almacenamiento Local}\label{almacenamiento-local}
+Una vez activo, publica por MQTT la última posición del GPS (timestamp, latitud, longitud, altitud y si hay fix) cada 5 s durante el descenso y cada 90 s en RECOVERY.
+
+\subsubsection{Almacenamiento Local}\label{almacenamiento-local}
 
 El payload guarda en disco dos tipos de información, según si cambian o no entre reinicios: los datos de sesión (uno por arranque) y el estado de vuelo (persistente, único para todo el vuelo).
 
@@ -2392,7 +2394,7 @@ Cada arranque del sistema genera un conjunto nuevo de tres archivos, todos ident
 
 \begin{itemize}
 \item
-  \textbf{Logs}: Guarda el registro de eventos del sistema escrito por todos los hilos del sistema a medida que ocurren sus propios eventos..
+  \textbf{Logs}: Guarda el registro de eventos del sistema escrito por todos los hilos del sistema a medida que ocurren sus propios eventos.
 \item
   \textbf{Telemetría}: Guarda un paquete por cada ciclo de muestreo.
 \item
@@ -2403,15 +2405,24 @@ Cada arranque del sistema genera un conjunto nuevo de tres archivos, todos ident
 
 A diferencia de los tres anteriores, este archivo es único y persiste entre reinicios: no se crea uno nuevo por sesión, sino que se actualiza sobre el mismo archivo durante todo el vuelo. La escritura es atómica, se escribe primero una copia temporal, se fuerza su escritura física a disco, y recién entonces se reemplaza el archivo definitivo. Esto garantiza que un corte de energía a mitad de la escritura nunca deja un archivo corrupto.
 
-\paragraph{Gestión de Energía y Apagado de Componentes}\label{gestiuxf3n-de-energuxeda-y-apagado-de-componentes}
+El archivo guarda la fase de vuelo, el estado de la transmisión de video, los timestamps de lanzamiento, de inicio del descenso y de inicio del video, las altitudes de lanzamiento y máxima, si ya se accionó la liberación del globo, si ya terminó la transmisión de video y la carga acumulada de la batería. Al arrancar, el Control Thread lo lee y continúa desde ese estado. Si la Raspberry Pi se reinició mientras transmitía video, la transmisión se retoma y su duración se sigue contando desde el inicio original.
 
-Gestion de Energia: Apagar SDR: Desactivar la conexion a ADALM-Pluto SDR cuando sea necesario reducir consumo (en el descenso)
+\subsubsection{Gestión de Energía y Apagado de Componentes}\label{gestiuxf3n-de-energuxeda-y-apagado-de-componentes}
 
-\textbf{Otros Requerimientos}
+Para reducir el consumo durante el descenso se planteó apagar el ADALM-Pluto SDR. En un principio se utilizó la herramienta \texttt{uhubctl} para cortar su alimentación a través del puerto USB de la Raspberry Pi, pero luego se aisló la alimentación del Pluto de la Raspberry Pi, por lo que esta función se deshabilitó.
+
+\subsubsection{Arranque automático}\label{arranque-automatico}
+
+Al encender la Raspberry Pi, el programa se lanza con un servicio de systemd, que lo vuelve a lanzar a los 5 s si termina por cualquier motivo. Antes de arrancar espera hasta 10 s a que el reloj se sincronice por NTP. Una vez en marcha, el Control Thread retoma el estado de vuelo guardado en disco.
+
+\subsubsection{Configuración Raspberry Pi}\label{configuraciuxf3n-raspberry-pi}
+
+Para habilitar el uso de las interfaces UART, SPI e I2C se debe cambiar el archivo de configuración de la Raspi ``/boot/firmware/config.txt''.
 
 \begin{itemize}
-\item
-  Arranque el sistema cuando se enciende la Raspi, retomando el estado en el que estaba antes de prenderse
+\item \texttt{dtparam=i2c\_arm=on}
+\item \texttt{dtparam=spi=on}
+\item \texttt{dtparam=uart0=on}
 \end{itemize}
 
 \section{Sistema de energía}\label{sistema-de-energuxeda}
@@ -2569,7 +2580,7 @@ Adicionalmente, las caras de mayor superficie que no fueron esqueletizadas prese
     \centering
     \includegraphics[width=3.3741in,keepaspectratio]{./imagenes/image77.png}
     \caption{ZEPHYRUS X CubeSat Test Platform.\cite{ref44} }
-    \label{fig:zephyrus-x-cubesat-test-platform}
+    \label{fig:zephyrus-x-cubesat-test-platform-estructura}
 \end{figure}
 
 
@@ -2658,7 +2669,7 @@ Para facilitar el armado y desarmado de la carcasa de aluminio, se construyó un
 
 
 
-\subsection{Cambios después del primer intento de liberacion}\label{cambios-despues-del-primer-intento-de-liberacion}
+\subsection{Cambios después del primer intento de liberacion}\label{cambios-despues-del-primer-intento-de-liberacion-estructura}
 En el diseño del primer intento, el interruptor utilizado para encender todo el sistema se colocó en la parte de adentro. Al ser el componente que corta y permite la circulación de energía, no se quiso tener expuesto al frío. Cuando surgió el problema de que se apagaba la Raspi, se tenía que armar y desarmar constantemente. Lo que consumía mucho tiempo. Además, el armado y desarmado produjo que se rompiera uno de los puertos micro USB del PLUTO SDR, debido a que era la tapa de espuma plast que se ponía y sacaba constantemente. En base a esto, se decidió lo siguiente:
 \begin{enumerate}
   \item Colocar el interruptor mecánico en la parte de afuera para así poder llegar al lugar de lanzamiento y no desperdiciar tiempo armando. Lo que también minimiza los posibles errores. Solo la palanca sale para afuera, el resto del switch se colocó en la pared de adentro para protegerlos del frío.
@@ -2828,7 +2839,7 @@ Después de varias veces frenando y avanzando, se logró decodificar la señal y
     \label{fig:recuperacion}
 \end{figure}
 
-\parte{Parte V: Segmento terrestre}
+\parte{Parte IV: Diseño e implementación del sistema terrestre}
 
 \section{Estación terrena}\label{arquitectura-recepciuxf3n-de-telemetruxeda-y-video}
 
@@ -3038,7 +3049,7 @@ La transmisión de video en vivo se hace a través de YouTube y se muestra en el
 
 El video del payload se va guardando en la ground station en archivos .ts, y un programa en Python lo retransmite a YouTube por RTMP. Para conectarse usa la clave de transmisión del canal.
 
-\parte{Parte VI: Validación y cierre}
+\parte{Parte V: Validación y cierre}
 
 \section{Pruebas del sistema}\label{pruebas-de-transmisiuxf3n-de-video-y-telemetruxeda}
 
