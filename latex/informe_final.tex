@@ -2184,7 +2184,7 @@ La placa cuenta con dos terminales borne que conectan la placa de alimentación 
 
 \textbf{Otras conexiones}
 
-Además de los módulos anteriores, el payload incorpora un Pluto SDR, utilizado como radio para la transmisión de video. Este dispositivo se conecta a la Raspberry Pi mediante USB. La Raspberry Pi Camera se conecta por el puerto CSI, sin usar pines GPIO del header.
+Además de los módulos anteriores, el payload incorpora un Pluto SDR, utilizado como radio para la transmisión de video. Este dispositivo se conecta a la Raspberry Pi mediante USB. En una primera instancia, el USB se usaba tanto para alimentar al Pluto como para transmitir los datos. Luego se pasó a usar solo para datos, alimentando al Pluto desde su propio banco de baterías (Sección~\ref{cambios-despues-del-primer-intento-de-liberacion}). La Raspberry Pi Camera se conecta por el puerto CSI, sin usar pines GPIO del header.
 
 \subsubsection{Evolución}\label{transiciuxf3n-de-protoboard-a-placa-para-soldar}
 
@@ -2550,15 +2550,17 @@ Para habilitar el uso de las interfaces UART, SPI e I2C se debe cambiar el archi
 
 \section{Sistema de energía}\label{sistema-de-energuxeda}
 
+El sistema de energía debe alimentar a todos los componentes del payload durante el vuelo y durante la búsqueda posterior al aterrizaje, en un entorno con temperaturas muy bajas que reducen la capacidad de las baterías. 
+
 \subsection{Energy Budget}\label{energy-budget}
+
+Primero se estimó el consumo de cada componente mediante un energy budget para luego definir las baterias necesarias que se muestra en la Tabla 11. 
 
 \begin{table}[H]
   \centering
   \small
   \setlength{\tabcolsep}{3.5pt}
   \renewcommand{\arraystretch}{1.15}
-  \caption{Presupuesto energético del payload durante el vuelo. $V$: tensión, $I$: corriente, $P$: potencia, $t$: duración de uso, $E$: energía.}
-  \label{tab:presupuesto-energetico}
   \begin{tabular}{>{\raggedright\arraybackslash}p{3.8cm}
                   >{\raggedright\arraybackslash}p{3.0cm}
                   rrrrr}
@@ -2567,17 +2569,19 @@ Para habilitar el uso de las interfaces UART, SPI e I2C se debe cambiar el archi
     \midrule
     Raspberry Pi 5                  & Codificación + firmware & 5   & 600  & 3        & 3   & 9       \\
     ADALM-PLUTO SDR                 & Transmitiendo           & 5   & 340  & 1,7      & 1,5 & 2,55     \\
-    EBYTE LoRa E22-400T22S (SX1262) & Transmitiendo a 22 dBm  & 5   & 133  & 0,665    & 0,3 & 0,1995   \\
+    EBYTE LoRa E22-400T22S (SX1262) \cite{ref60} & Transmitiendo a 22 dBm  & 5   & 133  & 0,665    & 0,3 & 0,1995   \\
                                     & Idle                    & 5   & 11   & 0,055    & 2,7 & 0,1485   \\
-    Conversor MAX31865              & Activo                  & 3,3 & 3,5  & 0,01155  & 3   & 0,03465  \\
-    Sensor MS5611                   & Activo                  & 3,3 & 1,5  & 0,00495  & 3   & 0,01485  \\
-    Medidor INA226                  & Activo                  & 5   & 0,42 & 0,0021   & 3   & 0,0063   \\
-    GPS u-blox NEO-6M               & Activo                  & 3,3 & 67   & 0,2211   & 3   & 0,6633   \\
+    Conversor MAX31865 \cite{ref116}              & Activo                  & 3,3 & 3,5  & 0,01155  & 3   & 0,03465  \\
+    Sensor MS5611 \cite{ref117}                   & Activo                  & 3,3 & 1,5  & 0,00495  & 3   & 0,01485  \\
+    Medidor INA226 \cite{ref118}                  & Activo                  & 5   & 0,42 & 0,0021   & 3   & 0,0063   \\
+    GPS u-blox NEO-6M \cite{ref119}               & Activo                  & 3,3 & 67   & 0,2211   & 3   & 0,6633   \\
     Camera Module 3                 & Activo                  & 5   & 200  & 1        & 3   & 3        \\
-    Quectel BC660K-GL (NB-IoT)      & Idle                    & 3,3 & 0,11 & 0,000363 & 3   & 0,001089 \\
-    Amplificador ZX60-V63+          & Activo                  & 5   & 78   & 0,39     & 1,5 & 0,585    \\
+    Quectel BC660K-GL (NB-IoT) \cite{ref140}      & Idle                    & 3,3 & 0,11 & 0,000363 & 3   & 0,001089 \\
+    Amplificador ZX60-V63+ \cite{ref141}          & Activo                  & 5   & 78   & 0,39     & 1,5 & 0,585    \\
     \bottomrule
   \end{tabular}
+  \caption{Presupuesto energético del payload durante el vuelo. $V$: tensión, $I$: corriente, $P$: potencia, $t$: duración de uso, $E$: energía.}
+  \label{tab:presupuesto-energetico}
 \end{table}
 
 \begin{table}[H]
@@ -2585,8 +2589,6 @@ Para habilitar el uso de las interfaces UART, SPI e I2C se debe cambiar el archi
   \small
   \setlength{\tabcolsep}{3.5pt}
   \renewcommand{\arraystretch}{1.15}
-  \caption{Presupuesto energético del payload despues de aterrizar. $V$: tensión, $I$: corriente, $P$: potencia, $t$: duración de uso, $E$: energía.}
-  \label{tab:presupuesto-energetico-2}
   \begin{tabular}{>{\raggedright\arraybackslash}p{3.8cm}
                   >{\raggedright\arraybackslash}p{3.0cm}
                   rrrrr}
@@ -2594,22 +2596,23 @@ Para habilitar el uso de las interfaces UART, SPI e I2C se debe cambiar el archi
     \textbf{Dispositivo} & \textbf{Modo} & \textbf{$V$ [V]} & \textbf{$I$ [mA]} & \textbf{$P$ [W]} & \textbf{$t$ [h]} & \textbf{$E$ [Wh]} \\
     \midrule
     Raspberry Pi 5                  & Codificación + firmware & 5   & 600  & 3        & 5   & 15        \\
-    EBYTE LoRa E22-400T22S (SX1262) & Transmitiendo a 22 dBm  & 5   & 133  & 0,665    & 0,5 & 0,3325    \\
+    EBYTE LoRa E22-400T22S (SX1262) \cite{ref60} & Transmitiendo a 22 dBm  & 5   & 133  & 0,665    & 0,5 & 0,3325    \\
                                     & Idle                    & 5   & 11   & 0,055    & 4,5 & 0,2475    \\
-    Conversor MAX31865              & Activo                  & 3,3 & 3,5  & 0,01155  & 5   & 0,05775   \\
-    Sensor MS5611                   & Activo                  & 3,3 & 1,5  & 0,00495  & 5   & 0,02475   \\
-    Medidor INA226                  & Activo                  & 5   & 0,42 & 0,0021   & 5   & 0,0105    \\
-    GPS u-blox NEO-6M               & Activo                  & 3,3 & 67   & 0,2211   & 5   & 1,1055    \\
+    Conversor MAX31865 \cite{ref116}              & Activo                  & 3,3 & 3,5  & 0,01155  & 5   & 0,05775   \\
+    Sensor MS5611 \cite{ref117}                   & Activo                  & 3,3 & 1,5  & 0,00495  & 5   & 0,02475   \\
+    Medidor INA226 \cite{ref118}                  & Activo                  & 5   & 0,42 & 0,0021   & 5   & 0,0105    \\
+    GPS u-blox NEO-6M \cite{ref119}               & Activo                  & 3,3 & 67   & 0,2211   & 5   & 1,1055    \\
     Camera Module 3                 & Activo                  & 5   & 200  & 1        & 5   & 5         \\
-    Quectel BC660K-GL (NB-IoT)      & Transmitiendo a 23 dBm  & 3,3 & 330  & 1,089    & 0,5 & 0,5445    \\
+    Quectel BC660K-GL (NB-IoT) \cite{ref140}      & Transmitiendo a 23 dBm  & 3,3 & 330  & 1,089    & 0,5 & 0,5445    \\
                                     & Idle                    & 3,3 & 0,11 & 0,000363 & 4,5 & 0,0016335 \\
-    \bottomrule      
-    \cite{ref60}\cite{ref116}\cite{ref117}\cite{ref118}\cite{ref119}\cite{ref140}\cite{ref141}                          
+    \bottomrule
   \end{tabular}
+  \caption{Presupuesto energético del payload después de aterrizar. $V$: tensión, $I$: corriente, $P$: potencia, $t$: duración de uso, $E$: energía.}
+  \label{tab:presupuesto-energetico-2}
 \end{table}
 
 
-Capacidad total requerida durante el vuelo: 38,52~Wh.
+Sumando la energía de las Tablas~\ref{tab:presupuesto-energetico} y~\ref{tab:presupuesto-energetico-2}, 16,2~Wh durante el vuelo y 22,3~Wh después del aterrizaje, la capacidad total requerida es de aproximadamente 38,5~Wh.
 
 
 \subsection{Baterias}\label{baterias-1}
@@ -2639,9 +2642,9 @@ Por otro lado, si bien las baterías de cloruro de tionilo-litio (LiSOCl₂) ofr
 
 
 
-Hablando con Richard Corbo, quien tuvo varias expediciones a Antártida, nos comentó que la capacidad de la batería se reduce drásticamente a temperaturas muy bajas. Contó que su celular se quedaba sin batería mucho antes de lo normal, principalmente porque las temperaturas eran muy bajas. Viendo el datasheet de las baterías L91, se puede observar este comportamiento, a medida que baja la temperatura, baja la capacidad. Este fenómeno ocurre en las baterías en general porque, a temperaturas bajas, la actividad química disminuye \cite{ref104}.
+Hablando con Richard Corbo, quien tuvo varias expediciones a Antártida, nos comentó que la capacidad de la batería se reduce drásticamente a temperaturas muy bajas. Viendo el datasheet de las baterías L91, se puede observar este comportamiento, a medida que baja la temperatura, baja la capacidad. Este fenómeno ocurre en las baterías en general porque, a temperaturas bajas, la actividad química disminuye \cite{ref104}.
 
-Se seleccionaron las baterías Energizer Lithium AA porque presentan un desempeño adecuado y cuentan con antecedentes de uso exitoso en proyectos amateur de globos estratosféricos. Además, se va a emplear un mecanismo para que la temperatura de las baterías no baje significativamente con respecto a la temperatura ambiente en la superficie.
+Se seleccionaron las baterías Energizer Lithium AA porque presentan un desempeño adecuado y cuentan con antecedentes de uso exitoso en proyectos amateur de globos estratosféricos. Además, para que la temperatura de las baterías no baje significativamente con respecto a la temperatura ambiente en la superficie, se buscó una disposición de los componentes que las mantenga cerca de las fuentes de calor dentro del payload y se las recubrió con material aislante.
 
 \subsection{Banco de baterias}\label{banco-de-baterias}
 
@@ -2654,13 +2657,18 @@ Con un banco de 6V, se prevé una caída de hasta 5.1 - 5.4V. Estos voltajes no 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=2.8698in,keepaspectratio]{./imagenes/image21.png}
+    \includegraphics[width=2.0in,keepaspectratio]{./imagenes/image21.png}
     \caption{Coversor XL4015 \cite{ref146}}
     \label{fig:}
 \end{figure}
 
 
-El conversor HiLetgo XL4015 (5A) tiene una eficiencia de hasta 96\% (Dependiendo del voltaje de entrada/salida, corriente y presión atmosférica) \cite{ref106}. Suponiendo una eficiencia de aproximadamente 93\%, la potencia que entrega el banco de baterías se calcula haciendo \(P_{Salida} = \ P_{entrada}\ .\ 0.93\). Para la salida se requieren 15W (5V, 3000mA como máximo). Entonces, la potencia de entrada son aproximadamente \(16.1W\). Con un banco de 7.5V, las baterías van a descargar aproximadamente 2.15A.
+El conversor HiLetgo XL4015 (5A) tiene una eficiencia de hasta 96\% (Dependiendo del voltaje de entrada/salida, corriente y presión atmosférica) \cite{ref106}. Suponiendo una eficiencia $\eta$ de aproximadamente 93\%, la potencia de salida del conversor se relaciona con la potencia que entrega el banco de baterías según
+\begin{equation}
+  P_{\text{salida}} = \eta \cdot P_{\text{entrada}}, \qquad \eta = 0{,}93.
+  \label{eq:eficiencia-conversor}
+\end{equation}
+Para la salida se requieren 15~W (5~V y 3000~mA como máximo). Entonces, la potencia de entrada es de aproximadamente $15~\text{W} / 0{,}93 \approx 16{,}1~\text{W}$. Con un banco de 7,5~V, las baterías van a descargar aproximadamente 2,15~A.
 
 Para aumentar la capacidad, se conectan sub bancos (conjunto de baterías en serie) de baterías en paralelo. Además, ayuda a repartir la carga entre todos los sub bancos. Para complir con los requerimientos, se utilizara un banco de 5S3P. Esta configuración permite distribuir la carga y tener margen por caídas de voltaje.
 
@@ -2668,16 +2676,28 @@ En el laboratorio se verificó el correcto funcionamiento del reductor utilizand
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=2.8899in,keepaspectratio]{./imagenes/image72.png}\includegraphics[width=2.8975in,keepaspectratio]{./imagenes/image8.png}
-    \caption{Prueba del reductor XL4015}
+    \begin{subfigure}[b]{0.50\linewidth}
+    \centering
+    \includegraphics[height=5.5cm]{./imagenes/image72.png}
+    \caption{}
+    \label{fig:prueba-reductor-montaje}
+    \end{subfigure}
+    \hspace{0.3cm}
+    \begin{subfigure}[b]{0.30\linewidth}
+    \centering
+    \includegraphics[angle=90,height=5.5cm]{./imagenes/image8.png}
+    \caption{}
+    \label{fig:prueba-reductor-detalle}
+    \end{subfigure}
+    \caption{Prueba del reductor XL4015. (a) Montaje con la fuente de alimentación, que simula los 7,5~V del banco de baterías, y el multímetro y (b) reductor entregando 5,2~V, el valor esperado para alimentar al resto del sistema.}
     \label{fig:prueba-reductor}
 \end{figure}
 
 
 
 
-\subsection{Cambios despues del primer intento de liberación}\label{cambios-despues-del-primer-intento-de-liberacion}
-Durante el primer intento de liberación del payload, se apagaba la Raspberry un tiempo después de prender todo el sistema. En el momento se diagnosticó que el ADALM-PLUTO SDR, usado para transmitir el video, produce caídas de tensión suficientes para apagar la Raspberry. Para solucionar este problema, se decidió dividir el banco de baterías. Un sub banco para alimentar solo el PLUTO con su amplificador y los otros dos sub bancos para alimentar la Raspi, los sensores y la cámara. Para conectar el PLUTO a la Raspi sin que se entregue energía a través del cable USB, se cortó su 5V y se conectó al banco del PLUTO para que al SDR le sigan llegando 5V del USB. Con esta nueva configuración, se logró separar las alimentaciones para evitar que el SDR apague la Raspi. La única conexión restante es que la Raspi la manda solo datos al PLUTO.
+\subsection{Cambios después del primer intento de liberación}\label{cambios-despues-del-primer-intento-de-liberacion}
+Durante el primer intento de liberación del payload, la Raspberry Pi se apagaba un tiempo después de prender todo el sistema y quedaba en modo standby. En el momento se diagnosticó que el ADALM-PLUTO SDR, utilizado para transmitir el video, producía caídas de tensión suficientes para apagar la Raspberry Pi. Para solucionar este problema, se decidió dividir el banco de baterías. Un sub banco, conformado por 5 baterías de 1,5~V en serie, se destinó a alimentar el PLUTO SDR con su amplificador. Los otros dos sub bancos, conectados en paralelo, alimentan la Raspberry Pi, los sensores y la cámara. Cada banco tiene su propio reductor, que entrega los 5~V a sus componentes. Para conectar el PLUTO SDR a la Raspberry Pi sin que se entregue energía a través del cable USB, se cortó el cable de 5~V del USB, de modo que ambos dispositivos solo comparten la tierra (GND) y los dos cables de transmisión de datos. El extremo del cable de 5~V que va al PLUTO SDR se conectó a la salida del reductor de su banco. Además, como el PLUTO SDR tiene otro puerto dedicado solo a la alimentación, este también se conectó a su banco de baterías, para conectar las tierras y que todo el sistema tenga una tierra común. De esta forma, la Raspberry Pi solo le envía datos al PLUTO SDR y no lo alimenta, lo que elimina el problema inicial.
 
 \begin{figure}[H]
     \centering
@@ -2686,11 +2706,7 @@ Durante el primer intento de liberación del payload, se apagaba la Raspberry un
     \label{fig:banco-separado}
 \end{figure}
 
-
-
-
-\subsection{Arquitectura}\label{arquitectura}
-
+\newpage
 \section{Estructura e integración}\label{estructura-integracion}
 
 \subsection{Materiales y estructura}\label{materiales-estructura}
