@@ -2017,18 +2017,11 @@ Finalmente, la antena de video se construyó con radiales en lugar de usar la ta
 \newpage
 \section{Implementación del hardware}\label{payload}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/image59.png}
-    \caption{Primer prototipo de la sonda con los sensores de telemetría.}
-    \label{fig:prototipo-sensor-telemetria}
-\end{figure}
+La implementación del hardware se puede dividir en la placa principal, que une todos los sensores con la Raspberry Pi, el sistema de liberación del globo (quematanza), el watchdog, la placa de alimentación y un switch mecánico de encendido.
 
-\subsection{Arquitectura de comunicación}\label{arquitectura-de-comunicaciuxf3n}
+\subsection{Placa principal}\label{arquitectura-de-comunicaciuxf3n}
 
-El payload está compuesto por dos placas: la placa principal y la placa de alimentación.
-
-\textbf{Placa Principal}
+La placa principal es una placa perforada en la que se soldaron los módulos y el cableado, utilizando cables de 22 AWG con núcleo sólido para que las conexiones sean permanentes y rígidas.
 
 
 \begin{figure}[H]
@@ -2039,9 +2032,13 @@ El payload está compuesto por dos placas: la placa principal y la placa de alim
 \end{figure}
 
 
-Para vincular los distintos periféricos con los pines GPIO de la placa se emplea una GPIO breakout board, lo que permite distribuir de forma ordenada las conexiones hacia los diferentes módulos. Las componentes conectados a la placa principal junto a su funcion y el detalle de conexiones se encuentran a continuacion.
+Para vincular los distintos periféricos con los pines GPIO de la Raspberry Pi se emplea una \textit{GPIO breakout board}, lo que evita soldar directamente sobre la Raspberry Pi y permite distribuir de forma ordenada las conexiones hacia los diferentes módulos.
 
-\subsubsection*{U-Blox NEO-6M}\phantomsection\label{u-blox-neo-6m}
+\subsubsection{Conexiones}\label{conexiones-hardware}
+
+A continuación se detallan los componentes conectados a la placa principal, junto a su función y sus conexiones.
+
+\textbf{U-Blox NEO-6M}\phantomsection\label{u-blox-neo-6m}
 
 El módulo GPS U-Blox NEO-6M se encarga de recibir las coordenadas de posición del payload durante el vuelo. Se comunica con la Raspberry Pi mediante el protocolo UART0, disponible en los pines GPIO 14 y 15 (RXD0/TXD0).
 
@@ -2189,6 +2186,38 @@ La placa cuenta con dos terminales borne que conectan la placa de alimentación 
 
 Además de los módulos anteriores, el payload incorpora un Pluto SDR, utilizado como radio para la transmisión de video. Este dispositivo se conecta a la Raspberry Pi mediante USB. La Raspberry Pi Camera se conecta por el puerto CSI, sin usar pines GPIO del header.
 
+\subsubsection{Evolución}\label{transiciuxf3n-de-protoboard-a-placa-para-soldar}
+
+La placa principal pasó por varias versiones antes de llegar a la final. Las primeras pruebas se hicieron en una protoboard, conectando los sensores de telemetría a la Raspberry Pi, como se ve en la Figura~\ref{fig:prototipo-sensor-telemetria}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/image59.png}
+    \caption{Primer prototipo de la sonda con los sensores de telemetría.}
+    \label{fig:prototipo-sensor-telemetria}
+\end{figure}
+
+Una vez que el sistema de telemetría funcionó en la protoboard, se pasó a una placa soldada para tener conexiones permanentes y rígidas. Para esto se adquirieron placas para soldar, cables con núcleo sólido y una \textit{GPIO breakout board} para la Raspberry Pi, de forma de no tener que soldar sobre ella y mejorar la prolijidad. La \textit{GPIO breakout board} es una placa que se conecta a los pines GPIO de la Raspberry Pi y los lleva a terminales accesibles, donde se pueden conectar los cables hacia los distintos módulos. Una vez finalizadas las soldaduras iniciales, se verificó que la transmisión de telemetría siguiera funcionando. La primera versión de la placa soldada se muestra en la Figura~\ref{fig:placa-payload-v1}. Como en ese momento el sistema todavía seguía en proceso de cambio, esta versión no quedó tan organizada.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=4.2cm]{./imagenes/image24.png}\hfill
+    \includegraphics[height=4.2cm]{./imagenes/image23.png}\hfill
+    \includegraphics[height=4.2cm]{./imagenes/image87.png}
+    \caption{Placa principal, versión 1.}
+    \label{fig:placa-payload-v1}
+\end{figure}
+
+Luego se armó una segunda versión de la placa, que se muestra en la Figura~\ref{fig:placa-payload-v2}. Como ya no se esperaban muchos más cambios, esta versión se armó pensando en su lugar dentro del payload y con conexiones más ordenadas y robustas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=7cm]{./imagenes/image95.jpg}\hspace{0.5cm}
+    \includegraphics[height=7cm]{./imagenes/image74.jpg}
+    \caption{Placa principal, versión 2.}
+    \label{fig:placa-payload-v2}
+\end{figure}
+
 \subsection{Sistema de liberación del globo (quematanza)}\label{sistema-de-liberacion-del-globo}
 
 En caso de que la carga útil detecte que sale de la zona permitida o el vuelo cumplió su tiempo máximo, se implementó un sistema de corte, utilizados en proyectos anteriores como {[}Ur06{]} y {[}CFL09{]}, en donde se usa un filamento de nicrom, que calentándose corta la tanza a la cual está atada el globo estratosférico, liberándolo y comenzando el descenso.
@@ -2240,6 +2269,10 @@ Si el latido se corta, el primer pulso llega a los 2 minutos aproximadamente, po
 
 Si en cambio la Raspberry Pi arranca y manda aunque sea un latido, $C_1$ vuelve a 0~V y, si el latido se corta de nuevo, el siguiente pulso vuelve a tardar unos 2 minutos. Para que el ruido no provoque pulsos falsos, el circuito lleva un capacitor cerámico de 100~nF entre el pin 8 y GND, pegado al chip, y uno de 10~nF en el pin 5.
 
+\subsection{Switch de encendido}\label{switch-encendido}
+
+
+\newpage
 \section{Implementación del software}\label{software-a-bordo}
 
 \subsection{Arquitectura general}\label{arquitectura-de-software}
@@ -2334,10 +2367,11 @@ Cada sensor se inicializa por separado. Si uno falla al iniciar, queda marcado c
 
 El monitoreo de la batería se realiza mediante un sensor INA226 gestionado por un hilo de ejecución dedicado. Al arrancar, el módulo Sensor Reader inicializa el INA226 y lanza un hilo de tipo daemon encargado de su lectura.
 
-El hilo del INA226 muestrea a 100 Hz. En cada iteración lee el voltaje de bus y la corriente, y acumula la carga consumida:
-
-\(Q_{mAh} = \frac{\sum_{}^{}I \cdot \Delta t}{3.6}\)
-
+El hilo del INA226 muestrea a 100 Hz. En cada iteración lee el voltaje de bus y la corriente, y acumula la carga consumida
+\begin{equation}
+  Q_{\text{mAh}} = \frac{\sum I \cdot \Delta t}{3{,}6},
+  \label{eq:carga-consumida}
+\end{equation}
 donde \(I\) se expresa en amperios y \(\Delta t\) en segundos. El último voltaje medido y la carga acumulada se almacenan en variables compartidas con Sensor Thread protegidas por un Lock. De esta forma, el Sensor Thread no interviene en el control del bus I²C y se evitan accesos concurrentes.
 
 El Sensor Thread obtiene los datos del INA226 a través de dos métodos: get\_voltage(): devuelve el último voltaje medido y take\_mah() que devuelve la carga acumulada desde la consulta anterior y reinicia el acumulador a cero.
@@ -2743,31 +2777,6 @@ Para los componentes que más calor generan se tomaron decisiones específicas. 
 La carcasa tenía algunas aberturas para pasar las antenas y el cable del sensor de temperatura exterior. Estas aberturas no comprometieron el diseño, ya que el calor generado en el interior compensaba las pérdidas. Además, a medida que el globo asciende, el aire es cada vez menos denso y la pérdida de calor por convección se reduce (Sección~\ref{control-termico}).
 
 El diseño cumplió su objetivo: durante el vuelo, la temperatura mínima registrada dentro del payload fue de $-3{,}3$~°C, mientras que en el exterior se registraron temperaturas de hasta $-36{,}1$~°C (Sección~\ref{observaciones-basados-en-la-informaciuxf3n-obtenida}).
-
-\subsection{Transición de protoboard a placa soldada}\label{transiciuxf3n-de-protoboard-a-placa-para-soldar}
-
-Una vez teniendo el sistema de telemetría funcionando en una protoboard, se adquirieron placas para soldar y cables con núcleo sólido para tener el sistema con conexiones permanentes y rígidas. Además, se adquirió un adaptador de pines para la RasPi, para así no tener que soldar sobre la misma y mejorar la prolijidad. Una vez finalizadas las soldaduras iniciales, se verificó el funcionamiento de la transmisión de telemetría.
-
-Placa Payload V1:
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1.5413in,keepaspectratio]{./imagenes/image24.png}\includegraphics[width=1.9839in,keepaspectratio]{./imagenes/image23.png}\includegraphics[width=2.2622in,keepaspectratio]{./imagenes/image87.png}
-    \caption{Placa Payload V1.}
-    \label{fig:placa-payload-v1}
-\end{figure}
-
-Placa Payload V2:
-
-
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=2.0807in,keepaspectratio]{./imagenes/image95.jpg}\includegraphics[width=2.0677in,keepaspectratio]{./imagenes/image74.jpg}
-    \caption{Placa Payload V2.}
-    \label{fig:placa-payload-v2}
-\end{figure}
-
 
 \subsection{Armado de payload}\label{armado-de-payload}
 Para facilitar el armado y desarmado de la carcasa de aluminio, se construyó una caja a medida  para que lo de adentro entre justo y se deslice. Incluyendo ranuras para pasar los cables que salen de la Espuma Plast. Una vez puesta la carcasa principal, se pone una tapa inferior para cerrar y fijar las antenas. 
