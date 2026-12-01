@@ -1589,7 +1589,7 @@ Se decidió agregar APRS para aprovechar la infraestructura de receptores que ya
 
 Para enviar la posición del payload durante el final del descenso y después del aterrizaje se decidió utilizar Narrowband-IoT (NB-IoT), mediante el módulo Quectel BC660K-GL. Esta tecnología está pensada para enviar paquetes de datos muy pequeños, y en este caso solo es necesario transmitir las coordenadas GPS para encontrar el payload. Además, el canal angosto permite chips de radio más simples, reduce el consumo energético y permite que la señal recorra distancias más largas o penetre lugares que otros canales no podrían.
 
-Es altamente probable que el payload aterrice en una zona rural, lejos de una ciudad. Aun así, NB-IoT permite tener conectividad a través de la red de Antel. Por eso el módulo se activa durante el descenso, a una altura cercana al suelo, para aprovechar la línea de vista con las torres antes de tocar tierra.
+Es altamente probable que el payload aterrice en una zona rural, lejos de una ciudad. Aun así, NB-IoT permite tener conectividad a través de la red de Antel. Por eso el módulo se activa durante el descenso, al bajar de los 3000~m de altura, para aprovechar la línea de vista con las torres antes de tocar tierra.
 
 
 \newpage
@@ -2425,46 +2425,39 @@ Si la cámara falla o corta el stream, el Video Thread la vuelve a abrir a los 5
 
 Este módulo es el componente responsable de gestionar los cambios de estado y las decisiones operativas en función del tiempo de vuelo y de las variables del payload (posición, altura, velocidad y consumo).
 
-Para su diseño, se consideraron los siguientes requerimientos operativos:
+Para su diseño se consideraron los requerimientos operativos que se listan a continuación.
 
 \begin{itemize}
 \item
-  Por Velocidad:
+  Por Altura
 
   \begin{itemize}
   \item
-    Se deberá detectar si el globo se encuentra en fase de ascenso o descenso a partir de la velocidad vertical del \emph{payload}.
-  \end{itemize}
-\item
-  Por Altura:
-
-  \begin{itemize}
+    Se deberá detectar si el globo se encuentra en fase de ascenso o descenso a partir de la variación de la altitud del \emph{payload}.
   \item
-    La transmisión de video deberá iniciarse al alcanzar aproximadamente los 15 km de altura durante el ascenso. Asimismo, se deberá informar el estado de esta funcionalidad, distinguiendo entre: sin transmisión, transmisión en menos de 5 minutos, y transmisión en curso.
-  \item
-    El módulo NB-IoT deberá activarse al detectarse que el payload se encuentra a menos de 1000 metros de la superficie durante el descenso.
+    El módulo NB-IoT deberá activarse al detectarse que el payload se encuentra a menos de 3000 metros de altura durante el descenso.
   \item
     El sistema deberá detectar de forma fehaciente el momento del aterrizaje.
   \end{itemize}
 \item
-  Por Tiempo:
+  Por Tiempo
 
   \begin{itemize}
-  \item
-    La transmisión de video deberá iniciarse a los 45 minutos de vuelo, en caso de que el payload no haya alcanzado los 15 km de altura para ese momento.
-  \item
-    La transmisión de video deberá mantenerse activa durante un intervalo de 20 a 30 minutos.
   \item
     El mecanismo de liberación del globo deberá accionarse al superarse un tiempo máximo de vuelo configurado.
+  \item
+    El módulo NB-IoT deberá activarse si pasa un tiempo máximo en descenso sin haber bajado de los 3000 metros.
   \end{itemize}
 \item
-  Por Posición (GPS):
+  Por Posición (GPS)
 
   \begin{itemize}
   \item
-    La posición GPS actual deberá verificarse continuamente frente al área geográfica permitida de vuelo durante el ascenso.
+    La posición GPS actual deberá verificarse continuamente frente al área geográfica permitida de vuelo durante el ascenso y el descenso.
   \end{itemize}
 \end{itemize}
+
+En un principio también se consideraron requerimientos relacionados con la transmisión de video. Esta debía iniciarse al alcanzar aproximadamente los 15~km de altura durante el ascenso, o a los 45 minutos de vuelo si para ese momento no se había alcanzado esa altura, y mantenerse activa durante 20 a 30 minutos. Además, se debía informar su estado, distinguiendo entre sin transmisión, transmisión en menos de 5 minutos y transmisión en curso. Finalmente, se decidió transmitir el video desde el inicio, en tierra, hasta 1 hora y 30 minutos después del lanzamiento, por lo que estos requerimientos se eliminaron.
 
 \begin{figure}[H]
     \centering
@@ -2474,15 +2467,11 @@ Para su diseño, se consideraron los siguientes requerimientos operativos:
 \end{figure}
 
 
-
+\textbf{Fase de vuelo}
 
 El control del payload se organiza mediante una única máquina de estados, la fase de vuelo, que define la etapa global en la que se encuentra la misión mediante la secuencia INIT, ASCENT, DESCENT y RECOVERY.
 
-A partir de la fase y del tiempo de vuelo, el Control Thread toma además tres decisiones más simples: cuándo transmitir video, cuándo accionar la liberación del globo y cuándo activar el NB-IoT. Cada una se describe después de la fase de vuelo.
-
-\textbf{Fase de vuelo}
-
-En cada ciclo, que se ejecuta cada 1 s, el sistema toma la altitud (GPS) y el timestamp de la última lectura, y evalúa la transición correspondiente según el estado actual. Si durante 10 s no llega una lectura nueva de los sensores, el ciclo se evalúa igual con la última disponible, para que las transiciones por tiempo no dependan del Sensor Thread. Los estados posibles y sus transiciones son:
+En cada ciclo, que se ejecuta cada 1 s, el sistema toma la altitud (GPS) y el timestamp de la última lectura, y evalúa la transición correspondiente según el estado actual. Si durante 10 s no llega una lectura nueva de los sensores, el ciclo se evalúa igual con la última disponible, para que las transiciones por tiempo no dependan del Sensor Thread. Los estados posibles y sus transiciones se describen a continuación.
 
 \begin{itemize}
 \item
@@ -2492,14 +2481,17 @@ En cada ciclo, que se ejecuta cada 1 s, el sistema toma la altitud (GPS) y el ti
 \item
   \textbf{DESCENT (D):} se verifica si la altitud actual está en 1000 m o menos. De ser así, o si pasan 2 horas en descenso, se transiciona a \textbf{RECOVERY}.
 \item
-  \textbf{RECOVERY (R):} Se permanece en este estado hasta encontrar el payload en el fin de la mision.
+  \textbf{RECOVERY (R):} Se permanece en este estado hasta encontrar el payload en el fin de la misión.
 \end{itemize}
+
+
+A partir de la fase y del tiempo de vuelo, el Control Thread toma además tres decisiones más simples: cuándo transmitir video, cuándo accionar la liberación del globo y cuándo activar el NB-IoT. 
 
 \textbf{Transmisión de video}
 
 De forma independiente a la fase de vuelo, el sistema gestiona un ciclo propio para la transmisión de video, compuesto por dos estados: sin transmisión (0) y transmisión activa (2).
 
-En un principio la transmisión de video iba a iniciarse a partir de los 15 km de altura, pero luego se decidió transmitir desde el principio. Por eso la transmisión se inicia en tierra, durante la fase INIT, cuando el Control Thread le indica al Video Thread que comience a transmitir. Así la estación terrena puede verificar el enlace de video antes del lanzamiento.
+La transmisión se inicia en tierra, durante la fase INIT, cuando el Control Thread le indica al Video Thread que comience a transmitir. Así la estación terrena puede verificar el enlace de video antes del lanzamiento.
 
 Una vez cumplidos 90 minutos desde el pasaje a ASCENT, el Control Thread le indica al Video Thread que detenga la transmisión, marca la transmisión como finalizada y pasa al estado sin transmisión. A partir de ese momento ya no se vuelve a evaluar el reinicio de la transmisión.
 
@@ -2509,38 +2501,11 @@ Mientras el payload se encuentre en fase de ascenso o de descenso, se verifica e
 
 \textbf{Activación de NarrowBand IoT}
 
-Durante la fase de descenso, se verifica en cada ciclo si la altitud del payload se encuentra en 3000 metros o menos, o si pasaron 80 minutos desde el inicio del descenso. Al cumplirse cualquiera de estas condiciones, se activa el NarrowBand IoT con el objetivo de transmitir por la Red IoT la localización del payload tras el aterrizaje, ya que se pierde la línea de vista para la transmisión de telemetría por LoRa. También se activa si la Raspberry Pi se reinicia estando en RECOVERY.
+Durante la fase de descenso, se verifica en cada ciclo si la altitud del payload, medida por el GPS, es de 3000~m o menos, o si pasaron 80 minutos desde el inicio del descenso. Al cumplirse cualquiera de estas condiciones, se activa el NB-IoT con el objetivo de transmitir la localización del payload por la red IoT de Antel, ya que tras el aterrizaje se pierde la línea de vista para la transmisión de telemetría por LoRa. También se activa si la Raspberry Pi se reinicia estando en RECOVERY, para que el payload siga enviando su posición después del aterrizaje.
 
-Una vez activo, publica por MQTT la última posición del GPS (timestamp, latitud, longitud, altitud y si hay fix) cada 5 s durante el descenso y cada 90 s en RECOVERY.
+La altura de 3000~m está sobreestimada. El proceso de conexión a la red puede demorar entre 5 y 30 segundos según la cobertura, y conviene que el módulo intente conectarse mientras todavía está en el aire, donde la línea de vista con las torres de Antel es mejor que en tierra. De esta forma, el módulo empieza a enviar datos en cuanto logra conectarse y, si la primera torre no responde, tiene tiempo de reintentar antes de tocar el suelo. El límite de 80 minutos cubre el caso en que se pierde el GPS o el descenso es más lento de lo esperado.
 
-% TEXTO MOVIDO DESDE Narrowband-IoT (Sistema de telemetría), PENDIENTE DE REVISAR
-Vamos a aprovechar la altura que va a tener el dispositivo e intentar conectarse a la red antes de tocar la superficie. La línea de vista es mejor en el aire que ya estando en la tierra. Por eso la idea es que cuando esté descendiendo y alcance una altura de alrededor de los 500 metros ya esté mandando datos. A esa altura hay línea de vista directa con varias torres de Antel, sin montes, valles, ni obstáculos. También va a tener tiempo suficiente para enviar varios mensajes antes de tocar el suelo.
-
-\textbf{Fase 1: Descenso (\textgreater1000 m)}
-
-Durante el descenso, el dispositivo va a seguir en modo silencio total para conservar la batería. El GPS va a estar corriendo para ir calculando la posición, pero no transmite nada el módulo de NB-IoT. Solo se transmite la telemetría a través de LoRa.
-
-\textbf{Fase 2: Trigger de altitud (1000 m)}
-
-El altímetro detecta que se cruza el umbral de 1000 m sobre el nivel del suelo. En ese momento:
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\item
-  Se activa el módulo NB-IoT Quectel BC660K-GL
-\item
-  El GPS toma un fix de posición
-\item
-  Se envían ráfagas repetidas de mensajes con coordenadas GPS, altitud y estado de batería cada 2 minutos.
-\item
-  El dispositivo tiene visión despejada de las antenas celulares.
-\end{enumerate}
-
-Decidimos activar el módulo NB-IoT a los 1000 metros, ya que demora tiempo (entre 5 y 30 segundos dependiendo de la cobertura) el proceso de conexión. Por lo tanto, va a tener tiempo de conectarse a la red mientras todavía tiene buena visibilidad, y ya estará listo y conectado cuando pase por los 500 m enviando datos. La ventaja de empezar la conexión antes es que si la primera torre no responde, va a tener tiempo de reintentar con otra antes de quedar en el suelo.
-
-\textbf{Fase 3: Post-aterrizaje (superficie)}
-
-Después de llegar a tierra, el dispositivo continúa enviando cada 10 minutos hasta recuperarlo o se agote la batería. Puede llegar a pasar que continúe cambiando su ubicación si alguien o algo lo mueve. Por lo tanto es necesario seguir recibiendo la ubicación hasta encontrarlo. Gracias al buen link budget de NB-IoT, aunque quede en un monte o en un valle, hay muchas chances de obtener señal.
+La activación se hace una sola vez y lanza un hilo propio para el módulo, de forma que los comandos AT y la conexión MQTT no bloqueen la máquina de estados. En cada ciclo, el Control Thread le pasa al módulo la última posición del GPS. Una vez conectado, el módulo publica por MQTT esa posición (timestamp, latitud, longitud, altitud y si hay fix) cada 5~s durante el descenso y cada 90~s en RECOVERY. Si falla la conexión o una publicación, espera 5~s y vuelve a intentar.
 
 \subsection{Almacenamiento Local}\label{almacenamiento-local}
 
