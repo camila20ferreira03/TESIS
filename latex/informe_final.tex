@@ -377,6 +377,8 @@ El diseño y desarrollo del sistema se encuentra principalmente condicionado por
 
 Para cumplir con los objetivos dentro de las restricciones planteadas, se propuso una solución dividida en dos partes, el sistema de vuelo y el sistema terrestre. El diseño prioriza componentes de bajo costo, livianos y de bajo consumo, y una arquitectura que siga funcionando ante fallas parciales.
 
+
+\newpage
 \subsection*{Sistema de vuelo}
 
 El sistema de vuelo está formado por un globo de látex inflado con helio, un paracaídas y el payload. El payload es una caja de aluminio con una capa interior de poliestireno expandido, que le da rigidez y aísla los componentes del frío de la estratosfera (Sección~\ref{estructura-integracion}).
@@ -385,7 +387,7 @@ El procesamiento principal es una Raspberry Pi, que ejecuta un software organiza
 
 La telemetría incluye la posición (GPS NEO-6M), la temperatura exterior (PT100 con conversor MAX31865), la temperatura interior, la presión atmosférica (MS5611) y el estado de la batería (INA226). Se transmite cada 10 segundos con un módulo LoRa E22-400T22S en la banda de 433~MHz. El video se captura con una cámara Raspberry Pi, se comprime en H.264 a 720x480 píxeles y 30~fps, y se transmite con el estándar DVB-S2 mediante un ADALM-PLUTO SDR y un amplificador de potencia, en la banda de radioaficionados de 1240~MHz. Ambos enlaces usan antenas monopolo, que mantienen la cobertura aunque el payload gire (Secciones~\ref{telemetruxeda}, \ref{video} y~\ref{antenas-transmisiuxf3n-de-video-y-telemetruxeda}).
 
-Para el seguimiento y la recuperación se agregaron dos sistemas independientes del enlace principal. Una radiosonda Vaisala RS41-SG transmite su posición por APRS, que reciben las estaciones de radioaficionados y publican en aprs.fi. Un módulo NB-IoT Quectel BC660K-GL envía la posición GPS a través de la red de Antel durante el final del descenso y después del aterrizaje (Sección~\ref{lanzamiento}).
+Para el seguimiento y la recuperación se agregaron dos sistemas independientes del enlace principal. Una radiosonda Vaisala RS41-SG transmite su posición por APRS, que reciben las estaciones de radioaficionados y publican en aprs.fi. Un módulo NB-IoT Quectel BC660K-GL envía la posición GPS a través de la red de Antel durante el final del descenso y después del aterrizaje (Sección~\ref{telemetruxeda}).
 
 El descenso comienza cuando el globo estalla o cuando actúa el sistema de liberación, y se frena con un paracaídas de 4~ft dimensionado para tocar tierra a unos 5~m/s. La energía la provee un banco de baterías en configuración 5S3P, dimensionado para cubrir el vuelo y la búsqueda posterior (Secciones~\ref{lanzamiento} y~\ref{sistema-de-energuxeda}).
 
@@ -1077,7 +1079,7 @@ DVB-S2 es compatible con servicios de televisión codificados MPEG-2 y MPEG-4 \c
 
 \section{Diseño del enlace}\label{transmisiuxf3n}
 
-ESCRIBIR UNA INTRO
+Antes de elegir los elementos de la transmisión, fue necesario definir los requerimientos que debían cumplir los enlaces de telemetría y video. Para ello se estimó la distancia máxima entre el globo y la estación terrena, se eligieron las bandas de frecuencia y se realizaron los trámites para poder transmitir en ellas. Por último, se calculó el link budget de ambos enlaces.
 
 \subsection{Distancia}\label{distancia}
 
@@ -1088,57 +1090,56 @@ Para definir la distancia máxima de transmisión, se investigaron proyectos de 
   GloboSat 01: Partió de la Base Aérea de Santa Bernardina, Durazno, y alcanzó una altura máxima de 34 km. Recuperaron la cápsula en las proximidades de la Quebrada de los Cuervos (Departamento de Treinta y Tres), habiendo recorrido aproximadamente 200 Km. Con una duración de vuelo de aproximadamente 3 horas y 15 minutos.
 \item
   GloboSat 02: Partió de la Base Aérea de Santa Bernardina, Durazno, y alcanzó una altura máxima de 33,1 km. Aterrizó en Molles de Godoy (Lavalleja) habiendo recorrido una distancia horizontal de 130 km. El vuelo duró aproximadamente 2 horas y 55 minutos.
-\end{itemize}
-
-
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=3.7830in,keepaspectratio]{./imagenes/image85.png}
-    \caption{Recorrido vuelo GloboSat 02 \cite{ref36} }
-    \label{fig:recorrido-globosat-02}
-\end{figure}
-
-
-
-\begin{itemize}
 \item
   GloboSat 03: La distancia en línea recta desde el punto de lanzamiento hasta el aterrizaje fue de 40 km. Alcanzó una altura de 31.1 km y el vuelo duró 2 horas y 20 minutos.
 \end{itemize}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=3.0875in,keepaspectratio]{./imagenes/image49.png}
-    \caption{Recorrido vuelo GloboSat 03 \cite{ref36} }
-    \label{fig:recorrido-globosat-03}
+\centering
+\begin{subfigure}[b]{0.60\linewidth}
+\centering
+\includegraphics[trim=6 10 10 7,clip,height=3.7cm]{./imagenes/image85.png}
+\caption{GloboSat 02.}
+\label{fig:recorrido-globosat-02}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.38\linewidth}
+\centering
+\includegraphics[trim=5 5 8 4,clip,height=3.7cm]{./imagenes/image49.png}
+\caption{GloboSat 03.}
+\label{fig:recorrido-globosat-03}
+\end{subfigure}
+\caption{Recorrido de los vuelos GloboSat \cite{ref36}.}
+\label{fig:recorrido-globosat}
 \end{figure}
 
 
-
-
-
-Para la distancia del enlace de comunicación se tomó en cuenta el peor de los casos. Se realizó una predicción de la trayectoria utilizando la herramienta de Strato Flights \cite{ref37}. La herramienta utiliza las condiciones climáticas y del viento de la fecha ingresada para la predicción. Es evidente que no es exacto. En base a los lanzamientos de GloboSat, puede pasar cualquier cosa, porque depende de factores ambientales que no son predecibles. También depende de factores controlables como la velocidad de ascenso y descenso. Sin embargo, la predicción es útil para tomar como referencia el peor caso.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image84.png}
-    \caption{Simulación de trayectoria de vuelo con Strato Flights.}
-    \label{fig:trayectoria-strato-flights}
-\end{figure}
+Para la distancia del enlace de comunicación se tomó en cuenta el peor de los casos. Se realizó una predicción de la trayectoria utilizando la herramienta de Strato Flights \cite{ref37}. La herramienta utiliza las condiciones climáticas y del viento de la fecha ingresada para la predicción. Si bien el resultado no es exacto, la predicción es útil para tomar como referencia el peor caso.
 
 Utilizando la herramienta de SondeHub Predictor \cite{ref38} con los mismo parámetros, se realizó otra predicción, la cual dio muy similar a la anterior.
 
-
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image50.png}
-    \caption{Simulación de trayectoria de vuelo con SondeHub Predictor.}
-    \label{fig:trayectoria-sondehub-predictor}
+\centering
+\begin{subfigure}{\linewidth}
+\centering
+\includegraphics[trim=0 12 14 12,clip,width=0.8\linewidth]{./imagenes/image84_gris.png}
+\caption{Strato Flights.}
+\label{fig:trayectoria-strato-flights}
+\end{subfigure}
+\vspace{0.5em}
+\begin{subfigure}{\linewidth}
+\centering
+\includegraphics[width=0.8\linewidth]{./imagenes/image50.png}
+\caption{SondeHub Predictor.}
+\label{fig:trayectoria-sondehub-predictor}
+\end{subfigure}
+\caption{Simulación de trayectoria de vuelo.}
+\label{fig:trayectoria-simulaciones}
 \end{figure}
 
 
 
-\cite{ref17,ref19,ref20,ref32} también confirman una distancia recorrida posible por arriba de los 100 km. Como la telemetría se debe recibir durante todo el trayecto, en base a las predicciones, se estima una distancia máxima de transmisión de 250 km. Aunque las predicciones establecen más distancia, se va a restringir la distancia recorrida para que no se vaya del país. En el caso del video, idealmente la transmisión solo se da en una ventana dentro de la estratosfera, es decir, aproximadamente a los 12 km de altura debe comenzar a transmitir. Según \cite{ref38} demora aproximadamente 40 minutos en llegar a la estratosfera habiendo recorrido 40 km. Y 1 hora y 20 minutos en llegar a los 25 km de altura habiendo recorrido 100 km. En base a esto, se estimó una máxima distancia de transmisión de video de 150 km.
+Otros proyectos de globos estratosféricos también registraron distancias recorridas de más de 100 km \cite{ref17,ref19,ref20,ref32}. Como la telemetría se debe recibir durante todo el trayecto, en base a las predicciones, se estima una distancia máxima de transmisión de 250 km. Aunque las predicciones establecen más distancia, se va a restringir la distancia recorrida para que no se vaya del país. En el caso del video, idealmente la transmisión solo se da en una ventana dentro de la estratosfera, es decir, aproximadamente a los 12 km de altura debe comenzar a transmitir. Según la predicción de SondeHub, el globo demora aproximadamente 40 minutos en llegar a la estratosfera, habiendo recorrido 40 km, y 1 hora y 20 minutos en llegar a los 25 km de altura, habiendo recorrido 100 km \cite{ref38}. En base a esto, se estimó una máxima distancia de transmisión de video de 150 km.
 
 \subsection{Selección de bandas}\label{banda}
 
@@ -1155,7 +1156,7 @@ Según el Reglamento del Servicio de Radioaficionados \cite{ref41} las bandas de
   1276 MHz a 1282 MHz
 \end{itemize}
 
-En términos de propagación, no hay diferencia significativa entre las bandas, pero se seleccionó la de 1240 mhz.
+En términos de propagación, no hay diferencia significativa entre las bandas, pero se seleccionó la de 1240 MHz.
 
 \subsection{Trámites para el uso de las bandas}\label{truxe1mites-para-el-uso-de-las-bandas}
 
@@ -1172,28 +1173,29 @@ Para ingresar al Servicio de Radioaficionados, se debió cumplir con los siguien
 
 La Práctica Operativa se realizó con un radioaficionado (Fernando Manacorda) de categoría ``Superior'' realizando varias comunicaciones radiotelefónicas con estaciones de radioaficionados ubicados en distintos puntos del país. Se usó la banda de 40 metros. Los contactos se hicieron manejando correctamente los procedimientos operativos, usando el alfabeto fonético internacional y la identificación reglamentaria de las estaciones.
 
-El examen teórico consta de 3 partes. La primera parte es sobre la Reglamentación de las radiocomunicaciones. La segunda es de Metodos de radiocomunicaciones; Métodos para evitar y eliminar interferencias radioeléctricas; y Seguridad de las emisiones radioeléctricas. La tercera parte de Compatibilidad electromagnética y Teoría de los sistemas de radiocomunicaciones. Cada parte estaba compuesta por 15 preguntas seleccionadas al azar de un banco de 100 preguntas por parte. Se debió completar las tres partes en un tiempo máximo de 1 hora.
+El examen teórico consta de 3 partes. La primera parte es sobre la Reglamentación de las radiocomunicaciones. La segunda es de Métodos de radiocomunicaciones, Métodos para evitar y eliminar interferencias radioeléctricas y Seguridad de las emisiones radioeléctricas. La tercera parte de Compatibilidad electromagnética y Teoría de los sistemas de radiocomunicaciones. Cada parte estaba compuesta por 15 preguntas seleccionadas al azar de un banco de 100 preguntas por parte. Se debió completar las tres partes en un tiempo máximo de 1 hora.
 
-Se obtuvo el Permiso de Radioaficionado de Categoría ``General'', con el Distintivo de Llamada ``CX1DPH''. Con este permiso se está habilitado a transmitir en las bandas asignadas a este servicio, entre ellas la banda de 433 mHz utilizada para la telemetría y la banda de ATV 1240 mHz para la transmisión de video.
+Se obtuvo el Permiso de Radioaficionado de Categoría ``General'', con el Distintivo de Llamada ``CX1DPH''. Con este permiso se está habilitado a transmitir en las bandas asignadas a este servicio, entre ellas la banda de 433 MHz utilizada para la telemetría y la banda de ATV 1240 MHz para la transmisión de video.
 
 \subsection{Link budget}\label{link-budget-diseno}
 
-Consideraciones:
+Para calcular el link budget de la telemetría y el video se tuvieron en cuenta las siguientes consideraciones sobre las antenas.
 \begin{itemize}
     \item Mismatch Efficiency: Se tomó en cuenta el SWR de las antenas que se adquirieron y construyeron.
     \item Efficiency: Las antenas, tanto de la sonda como las de la estación terrena, estarán sujetas a tubos de plástico, por lo que las pérdidas de potencia por efecto joule son mínimas.
     \item Polarization Match Efficiency: Se estima que en promedio se perderá aproximadamente la mitad de la potencia debido al movimiento pendular que puede tener el payload.
 \end{itemize}
 
-\subsubsection{Video (100km)}\label{link-budget-video}
+\subsubsection{Video}\label{link-budget-video}
 
-Parametros:
+El link budget del enlace de video se calculó para una distancia de 100~km. La Tabla~\ref{tab:lb-video-parametros} muestra los parámetros del receptor que se usaron para calcular el ruido en la estación terrena.
 
-{\def\LTcaptype{none} % do not increment counter
+{
 \begin{longtable}[]{@{}llll@{}}
 \toprule\noalign{}
 \endhead
 \bottomrule\noalign{}
+\caption{Parámetros del receptor de video.}\label{tab:lb-video-parametros}\\
 \endlastfoot
 Boltzmann's Constant & \(k\) & 1,38 & j/K 10\^{}-23 \\
 Temperature Reference & \(T_{0}\) & 290 & K \\
@@ -1203,23 +1205,24 @@ Ganancia LNA & GLNA & 17 & dB \\
 \end{longtable}
 }
 
-Calculos:
+En la Tabla~\ref{tab:lb-video-calculo} se detalla cada término del link budget del enlace de video. La última columna indica si el término se suma o se resta en el cálculo de $E_b/N_0$.
 
-{\def\LTcaptype{none} % do not increment counter
+{
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2994}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1304}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3251}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1851}}
-  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0290}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2700}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1300}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2100}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0400}}@{}}
 \toprule\noalign{}
 \textbf{Parameter} & \textbf{Unit} & \textbf{Calculation} & & \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
+\caption{Link budget del enlace de video a 100~km.}\label{tab:lb-video-calculo}\\
 \endlastfoot
 Reference Noise & dB (mW/Hz) & $10\log_{10} kT_0$ & $-173{,}9772292$ & $-$ \\
-Total Receiver Noise & dB & $10\log_{10}\left(F_{LNA} + \frac{F_{RX}-1}{G} - 1\right)$ & $-7{,}488006223$ & $-$ \\
+Total Receiver Noise & dB & $10\log_{10}\!\left(F_{LNA} + \tfrac{F_{RX}-1}{G} - 1\right)$ & $-7{,}488006223$ & $-$ \\
 Transmit Power SDR & dBm (W) & $10\log_{10} P_T$  & $-2{,}4$ & $+$ \\
 Amplifier Gain & dB & $10\log_{10} G$ & $20{,}9$ & $+$ \\
 Transmit Mismatch Efficiency & dB & $10\log_{10} \eta_T$ & $-0{,}1322826573$ & $+$ \\
@@ -1234,9 +1237,9 @@ Bit Rate & dB(b/s) & $10\log_{10} r_b$ & $61{,}70261715$ & $-$ \\
 \end{longtable}
 }
 
-Resultados:
+Como se ve en la Tabla~\ref{tab:lb-video-resultados}, la $E_b/N_0$ obtenida supera en unos 5,3~dB a la requerida para una BER de $10^{-6}$ con QPSK, por lo que el enlace de video funciona con margen.
 
-{\def\LTcaptype{none} % do not increment counter
+{
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1000}}
@@ -1247,6 +1250,7 @@ Resultados:
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
+\caption{Margen del enlace de video.}\label{tab:lb-video-resultados}\\
 \endlastfoot
 $E_b/N_0$ & dB & (sum) & $15{,}82476255$ \\
 Required $E_b/N_0$ (BER $=10^{-6}$, QPSK) & dB & & $10{,}5$ \\
@@ -1254,10 +1258,11 @@ Margin & dB & $E_b/N_0 - (E_b/N_0)_{\text{req}}$ & \cellcolor{green!40}$\mathbf{
 \end{longtable}
 }
 
-\subsubsection{Telemetría (250 km)}\label{link-budget-telemetria}
+\subsubsection{Telemetría}\label{link-budget-telemetria}
 
-Calculos:
-{\def\LTcaptype{none} % do not increment counter
+El link budget del enlace de telemetría se calculó para una distancia de 250~km, que es la distancia máxima de transmisión estimada anteriormente. La Tabla~\ref{tab:lb-telemetria-calculo} muestra el cálculo de la potencia recibida y del piso de ruido.
+
+{
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2000}}
@@ -1267,6 +1272,7 @@ Calculos:
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
+\caption{Link budget del enlace de telemetría a 250~km \cite{ref108,ref109}.}\label{tab:lb-telemetria-calculo}\\
 \endlastfoot
 Transmit Power & dBm (W) & $22$ \\
 Transmit Mismatch Efficiency & dB & $-0{,}08773924308$ \\
@@ -1286,11 +1292,11 @@ Bandwidth & dB-Hz & $50{,}97$ \\
 \midrule\noalign{}
 Noise Floor & dBm & $-117{,}0072292$ \\
 \end{longtable}
-}\cite{ref108}\cite{ref109}
+}
 
-Resultados:
+En la Tabla~\ref{tab:lb-telemetria-resultados} se compara la SNR recibida con la mínima que necesita LoRa con SF9. El margen de unos 28~dB indica que la telemetría se puede recibir aunque las pérdidas sean bastante mayores a las previstas.
 
-{\def\LTcaptype{none} % do not increment counter
+{
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2000}}
@@ -1300,6 +1306,7 @@ Resultados:
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
+\caption{Margen del enlace de telemetría.}\label{tab:lb-telemetria-resultados}\\
 \endlastfoot
 Received SNR & dB & $15{,}61306346$ \\
 Required SNR (SF9) & dB & $-12{,}5$ \\
@@ -1307,6 +1314,7 @@ SNR Margin & dB & \cellcolor{green!40}$\mathbf{28{,}11306346}$ \\
 \end{longtable}
 }
 
+\newpage
 
 
 \section{Sistema de telemetría}\label{telemetruxeda}
@@ -1385,50 +1393,36 @@ Se consideraron varios tipos de sensores, teniendo en cuenta el rango operativo 
   \end{itemize}
 \end{itemize}
 
-Para la temperatura externa, se decidió usar el PT100 debido a su rango operativo de -200 a 850 °C. Se va a acompañar de un conversor RTD a Digital MAX31865. El PT100 es el único sensor que va a estar afuera de la estructura. No se espera que la temperatura interior alcance temperaturas extremas. Para evitar problemas por diferencias de presión, la presión interior va a ser igual a la exterior en todo momento. Esto también permite medir la presión atmosférica correctamente. Para medir la presión se decidió usar el MS5611 por su rango operativo de 10 a 1200 hPa y su resolución de altura superior al MS5607. El MS5611 también se va a aprovechar para medir la temperatura interior. Su rango de −40 a +85 °C es suficiente. Para el posicionamiento se utilizará el GPS U-Blox NEO-6M. La altura máxima que llega a registrar es más que suficiente, permite el modo que no se desactiva a los 18 km y es muy utilizado mundialmente. Para medir la corriente y voltaje se utilizará el INA226.
-
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/image59.png}
-    \caption{Primer prototipo de la sonda con los sensores de telemetría.}
-    \label{fig:prototipo-sensor-telemetria}
-\end{figure}
-
-
+Para la temperatura externa, se decidió usar el PT100 debido a su rango operativo de -200 a 850 °C. Se va a acompañar de un conversor RTD a Digital MAX31865. El PT100 es el único sensor que va a estar afuera de la estructura. No se espera que la temperatura interior alcance temperaturas extremas. La presión interior va a ser igual a la exterior en todo momento, lo cual permite medir la presión atmosférica correctamente. Para medir la presión se decidió usar el MS5611 por su rango operativo de 10 a 1200 hPa y su resolución de altura superior al MS5607. El MS5611 también se va a aprovechar para medir la temperatura interior. Su rango de −40 a +85 °C es suficiente. Para el posicionamiento se utilizará el GPS U-Blox NEO-6M. Registra la altura hasta bastante más de lo que alcanza el globo y tiene un modo de vuelo que evita que deje de funcionar por encima de los 18~km. Además, es un módulo muy utilizado en proyectos de globos estratosféricos. Para medir la corriente y voltaje se utilizará el INA226.
 
 \subsection{Cantidad de bytes de telemetría a transmitir}\label{cantidad-de-bytes-de-telemetruxeda-a-transmitir}
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2926}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2572}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1801}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2379}}@{}}
-\toprule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-\textbf{Campo} & \textbf{Cantidad Caracteres} & \textbf{Bytes (UTF-8)} & \textbf{Ejemplo} \\
-ID Radioaficionado & 6 & 6 & CX1DPH \\
-Timestamp & 10 & 10 & 1780696364 \\
-Temperatura Externa (°C) & 5 & 5 & -13.6 \\
-Temperatura Interna (°C) & 5 & 5 & 25.2 \\
-Presión (hPa) & 6 & 6 & 328.2 \\
-Latitud & 10 & 10 & -34.883308 \\
-Longitud & 10 & 10 & -56.098877 \\
-Altura (m) & 9 & 9 & 23,024.50 \\
-Capacidad de batería consumida (mAh) desde arranque del vuelo & 9 & 9 & 1232.1 \\
-Voltaje (V) & 4 & 4 & 5.21 \\
-Estado de Control & 1 & 1 & S \\
-Transmisión de video & 1 & 1 & 0 \\
-Delimitador & 11 & 11 & ; \\
-\end{longtable}
-}
+El tamaño de la trama de telemetría depende de la cantidad de campos y del largo de cada uno. Cada trama se arma como una cadena de texto con 13 campos, que incluyen la identificación de la estación, la hora, las lecturas de los sensores y el estado del vuelo. La Tabla~\ref{tab:trama-telemetria} muestra cada campo con su largo máximo y su formato. Los campos van separados por punto y coma (\texttt{;}), por lo que la trama ocupa como máximo 89 bytes.
 
-Ejemplo: CX1DPH;1780696364;-13.6;25.2;1028.2;-34.883308;-56.098877;23,024.50;1232.1;5.2;S;0
-
-Total = 78 bytes
+\begin{table}[H]
+\centering
+\caption{Armado de la trama de telemetría.}
+\label{tab:trama-telemetria}
+\begin{tabular}{@{}clcl@{}}
+\toprule
+\textbf{N.º} & \textbf{Campo} & \textbf{Máx. caracteres} & \textbf{Formato} \\
+\midrule
+1 & Indicativo de la estación & 6 & CX1DPH \\
+2 & Timestamp & 10 & Segundos Unix \\
+3 & Temperatura exterior & 5 & °C, 1 decimal \\
+4 & Temperatura interior & 5 & °C, 1 decimal \\
+5 & Presión & 6 & hPa, 1 decimal \\
+6 & Latitud & 10 & Grados, 6 decimales \\
+7 & Longitud & 10 & Grados, 6 decimales \\
+8 & Altitud & 9 & m, 2 decimales \\
+9 & Carga acumulada & 6 & mAh, 1 decimal \\
+10 & Voltaje & 3 & V, 1 decimal \\
+11 & Fase de vuelo & 1 & I, A, D o R \\
+12 & Transmisión de video & 1 & 0 o 2 \\
+13 & Temperatura de la CPU & 5 & °C, 1 decimal \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Los estados de transmisión de video son:
 
@@ -1441,7 +1435,17 @@ Los estados de transmisión de video son:
   2 - Se está transmitiendo video
 \end{itemize}
 
-\subsection{Arquitectura Transmisión de Telemetría}\label{arquitectura-transmisiuxf3n-de-telemetruxeda}
+La siguiente trama corresponde a un ejemplo de paquete enviado durante el ascenso (A), a unos 23~km de altura y con el video en transmisión (2).
+\begin{center}
+\footnotesize
+\texttt{CX1DPH;1780696364;-13.6;25.2;328.2;-34.883308;-56.098877;23024.50;1232.1;5.2;A;2;45.3}
+\end{center}
+
+
+
+\subsection{Arquitectura de transmisión}\label{arquitectura-transmision-telemetria}
+
+La Figura~\ref{fig:arquitectura-transmision-telemetria} muestra el camino que siguen los datos de telemetría dentro del payload. La Raspberry Pi 5 lee los sensores, arma la trama y la envía a un módulo LoRa, que la transmite a través de una antena monopolo de $\lambda/4$.
 
 \begin{figure}[H]
     \centering
@@ -1450,9 +1454,11 @@ Los estados de transmisión de video son:
     \label{fig:arquitectura-transmision-telemetria}
 \end{figure}
 
+\subsubsection{Módulos LoRa}\label{modulos-lora}
 
-Los módulos LoRa se destacan por ser extremadamente baratos. Debido a la gran diversidad de aplicaciones IoT, existen varios tipos de módulos. Samtech desarrolló distintos chips, el más simple es el transceptor SX1262. También tienen un chip más avanzado que, además de ser un transceptor LoRa, incluye scanner de GPS y WiFi. Estos chips también se combinan con otros módulos tales como microcontroladores y bluetooth para distintas aplicaciones. Para determinar el módulo LoRa, se tomó en cuenta el rango de frecuencia de operación, la potencia de transmisión, la sensibilidad mínima, la temperatura de operación y su consumo cuando transmite. La siguiente tabla incluye los más prometedores:
+Los módulos LoRa se destacan por ser extremadamente baratos. Debido a la gran diversidad de aplicaciones IoT, existen varios tipos de módulos. Samtech desarrolló distintos chips, el más simple es el transceptor SX1262. También tienen un chip más avanzado que, además de ser un transceptor LoRa, incluye scanner de GPS y WiFi. Estos chips también se combinan con otros módulos tales como microcontroladores y bluetooth para distintas aplicaciones. Para determinar el módulo LoRa, se tomó en cuenta el rango de frecuencia de operación, la potencia de transmisión, la sensibilidad mínima, la temperatura de operación y su consumo cuando transmite. La Tabla~\ref{tab:modulos-lora} incluye los más prometedores.
 
+\begin{table}[H]
 {\scriptsize
 \setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.15}
@@ -1491,16 +1497,21 @@ EBYTE LoRa\newline E22-400T33S & SX1262 & 410.125--\newline 493.125 MHz & +33 dB
 \hline
 \end{tabular}
 \par}
+\caption{Comparación de módulos LoRa.}
+\label{tab:modulos-lora}
+\end{table}
 
 El módulo EBYTE LoRa E77-400M22S fue utilizado por el equipo SF-HAB \cite{ref19} en su cuarto lanzamiento para rastrear su globo. Transmitieron LoRa a +22 dBm (\textasciitilde150 mW) en 433.775 MHz a una antena ¼ de onda. Tenían 5 estaciones terrenas y el paquete más lejano que recibieron fue a aproximadamente 500 km, con el globo a 27km de altura \cite{ref19}. Tiene integrado el microcontrolador STM32WLE5 para ser programable.
 
-\hl{El equipo del Horus Project} \cite{ref44}\hl{utilizó RAK5205 WisTrio LPWAN para transmitir la ubicación del globo a cada 3 minutos. Transmitieron en la banda 915 MHz - 928 MHz con una potencia de 50 mW. El hardware incluye GPS, sensor BME680 incorporado (presión, humedad, temperatura) y un sensor acelerómetro LIS3DH de 3 ejes. Sin embargo, es la que tiene menor potencia de transmisión.}
+El equipo del Horus Project \cite{ref44} utilizó RAK5205 WisTrio LPWAN para transmitir la ubicación del globo a cada 3 minutos. Transmitieron en la banda 915 MHz - 928 MHz con una potencia de 50 mW. El hardware incluye GPS, sensor BME680 incorporado (presión, humedad, temperatura) y un sensor acelerómetro LIS3DH de 3 ejes. Sin embargo, es la que tiene menor potencia de transmisión.
 
-\hl{Se prefirió el EBYTE LoRa E22-400T22S sobre el E22-400T33S por su menor consumo energético a la hora de transmitir. Se optó por tener menos potencia de transmisión, ahorrando energía, y tener mejor sensibilidad en el receptor para compensar por la pérdida de potencia. Además, se prefirió por sobre el RAK5205 ya que tiene menor consumo energético y mayor potencia de transmisión.}
+Entre todos los módulos comparados, se decidió utilizar el EBYTE LoRa E22-400T22S. Comparándolo con el E22-400T33S, se prefirió este por su menor consumo energético a la hora de transmitir. Se optó por tener menos potencia de transmisión, ahorrando energía, y tener mejor sensibilidad en el receptor para compensar por la pérdida de potencia. Además, comparándolo con el RAK5205, tiene menor consumo energético y mayor potencia de transmisión.
 
 Otras tecnologías para transmitir telemetría, como APRS \cite{ref3,ref32,ref34} RTTY \cite{ref2,ref22} Sigfox \cite{ref35} son muy utilizadas en globos estratosféricos. Seleccionamos LoRa por ser una tecnología nueva y muy relevante en el mundo creciente de IoT. Además, fue muy utilizada en los proyectos estratosféricos Zephyrus \cite{ref2,ref33} respaldado por el programa Innovation to Flight del Laboratorio de Propulsión de la NASA. APRS se decidió usar como enlace complementario para aprovechar la infraestructura de radioaficionados que ya existe en Uruguay.
 
-\subsection{E22-400T22S}\label{e22-400t22s}
+\subsubsection{Módulo E22-400T22S}\label{e22-400t22s}
+
+El módulo E22-400T22S solo permite modificar el Air Data Rate y con esto automáticamente ajusta los parámetros de transmisión, como el Spreading Factor, para lograr la tasa determinada. Además, tiene tamaños de paquetes configurables 32/64/128/240 y un buffer de 1000 bytes que, en caso que los datos superen el largo configurado, parte la información en distintos paquetes y usa el buffer para almacenarlos momentáneamente \cite{ref60}.
 
 \begin{figure}[H]
     \centering
@@ -1511,41 +1522,77 @@ Otras tecnologías para transmitir telemetría, como APRS \cite{ref3,ref32,ref34
 \end{figure}
 
 
+\paragraph{Adaptador PCB}\label{pcb-adaptador}
 
+Cuando se adquirió el módulo E22-400T22S, al no tener pines para conectarlo fácilmente con la Raspberry Pi, se compró un adaptador PCB de SOP16 para soldar y poder conectarle pines, aprovechando el paso de 1.27 mm entre pines que tiene el módulo. 
 
-El módulo E22-400T22S solo permite modificar el Air Data Rate y con esto automáticamente ajusta los parámetros de transmisión, como el Spreading Factor, para lograr la tasa determinada. Además, tiene tamaños de paquetes configurables 32/64/128/240 y un buffer de 1000 bytes que, en caso que los datos superen el largo configurado, parte la información en distintos paquetes y usa el buffer para almacenarlos momentáneamente \cite{ref60}.
-
-\subsubsection{PCB Adaptador}\label{pcb-adaptador}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=3.6145in,keepaspectratio]{./imagenes/image51.jpg}\includegraphics[width=1.7500in,keepaspectratio]{./imagenes/image80.png}
-    \caption{PCB Adaptador para el módulo E22-400T22S.}
+    \begin{subfigure}[b]{0.43\linewidth}
+    \centering
+    \includegraphics[trim=90 10 90 6,clip,height=3.2cm]{./imagenes/image45.png}
+    \caption{}
+    \label{fig:cad-modulo}
+    \end{subfigure}
+    \hspace{0.8cm}
+    \begin{subfigure}[b]{0.35\linewidth}
+    \centering
+    \includegraphics[trim=8 2 7 5,clip,height=3.2cm]{./imagenes/image38.png}
+    \caption{}
+    \label{fig:pcb-sop16}
+    \end{subfigure}
+    \caption{Módulo E22-400T22S y adaptador PCB SOP16. (a) CAD del módulo \cite{ref60} y (b) adaptador PCB SOP16.}
+    \label{fig:cad-sop16}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.33\linewidth}
+    \centering
+    \includegraphics[height=5.3cm]{./imagenes/image80.png}
+    \caption{}
+    \label{fig:pcb-adaptador-taller}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.64\linewidth}
+    \centering
+    \includegraphics[height=5.3cm]{./imagenes/image81.png}
+    \caption{}
+    \label{fig:pcb-soldadura}
+    \end{subfigure}
+    \caption{Preparación del adaptador PCB. (a) Corte del PCB a la mitad y (b) soldadura del módulo.}
     \label{fig:pcb-adaptador}
 \end{figure}
 
-Cuando se adquirió el módulo \hl{E22-400T22S, al no tener} pines para conectarlo fácilmente con la Raspberry, se compró un PCB adaptador de SOP16 para soldar y poder conectarle pines, aprovechando el paso de 1.27 mm entre pines que tiene el módulo.
+Salvo el pin RST, todos los pines que se usan están de un mismo lado del módulo, por lo que en principio alcanzaba con soldar el adaptador de ese lado. Sin embargo, el pin RST resultó necesario para inicializar correctamente el módulo, por lo que también se soldó un adaptador del otro lado.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image45.png}
-    \caption{CAD del modulo E22-400T22S.\cite{ref60}}
-    \label{fig:cad-modulo}
+    \includegraphics[width=0.7\linewidth,keepaspectratio]{./imagenes/image51.jpg}
+    \caption{Módulo E22-400T22S montado en el adaptador PCB.}
+    \label{fig:pcb-adaptador-modulo}
 \end{figure}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=3.2161in,keepaspectratio]{./imagenes/image81.png}\includegraphics[width=2.5177in,keepaspectratio]{./imagenes/image38.png}
-    \caption{PCB SOP16 para el módulo E22-400T22S.}
-    \label{fig:pcb-sop16}
-\end{figure}
+\subsection{Sistemas alternativos de comunicación}\label{sistemas-alternativos-comunicacion}
 
-\subsection{APRS}\label{aprs-telemetria}
+Uno de los objetivos del proyecto es volver a encontrar el dispositivo para lograr obtener todos los datos guardados localmente además de en un futuro poder reutilizarlo. Para esto, además del enlace LoRa, se incorporaron dos sistemas de comunicación independientes que permiten localizar el globo. El primero es una radiosonda que transmite su posición por APRS durante todo el vuelo. El segundo es un módulo NB-IoT que envía la posición a través de la red celular durante el final del descenso y después del aterrizaje.
 
-Reutilizamos una radiosonda Vaisala RS41-SG que nos prestaron para hacer seguimiento del globo. Reemplazamos el firmware original por RS41ng, un firmware de código abierto que la hace transmitir APRS. Lo grabamos con un programador ST-Link conectado por SWD, después de desbloquear la memoria del microcontrolador. La configuramos para transmitir en 439.000~MHz, dentro de la banda de radioaficionados, con modulación APRS a 1200~baud, el indicativo CX1DPH-11 y la potencia máxima del transmisor.
+\subsubsection{APRS}\label{aprs-telemetria}
 
-Se decidió agregar APRS para aprovechar la infraestructura de receptores que ya tienen los radioaficionados en Uruguay. Las estaciones que actúan como iGate reciben la señal y suben la posición a aprs.fi. Por lo tanto se reciben datos del globo a través de esa red además del enlace LoRa.
+Con el objetivo de contar con un mecanismo de respaldo para la localización del globo, se consiguió una radiosonda Vaisala RS41-SG. Reemplazamos el firmware original por RS41ng, un firmware de código abierto que la hace transmitir APRS. Lo grabamos con un programador ST-Link conectado por SWD, después de desbloquear la memoria del microcontrolador. La configuramos para transmitir en 439.000~MHz, dentro de la banda de radioaficionados, con modulación APRS a 1200~baud, el indicativo CX1DPH-11 y la potencia máxima del transmisor. 
 
+Se decidió agregar APRS para aprovechar la infraestructura de receptores que ya tienen los radioaficionados en Uruguay. Las estaciones que actúan como iGate reciben la señal y suben la posición a aprs.fi. Por lo tanto se reciben datos del globo a través de esa red además del enlace LoRa. 
+
+
+\subsubsection{Narrowband-IoT}\label{sistema-de-comunicaciuxf3n-post-aterrizaje}
+
+Para enviar la posición del payload durante el final del descenso y después del aterrizaje se decidió utilizar Narrowband-IoT (NB-IoT), mediante el módulo Quectel BC660K-GL. Esta tecnología está pensada para enviar paquetes de datos muy pequeños, y en este caso solo es necesario transmitir las coordenadas GPS para encontrar el payload. Además, el canal angosto permite chips de radio más simples, reduce el consumo energético y permite que la señal recorra distancias más largas o penetre lugares que otros canales no podrían.
+
+Es altamente probable que el payload aterrice en una zona rural, lejos de una ciudad. Aun así, NB-IoT permite tener conectividad a través de la red de Antel. Por eso el módulo se activa durante el descenso, a una altura cercana al suelo, para aprovechar la línea de vista con las torres antes de tocar tierra.
+
+
+\newpage
 \section{Sistema de video}\label{video}
 
 
@@ -1906,6 +1953,13 @@ Por último, se acercó la estructura de aluminio al costado de la antena de tel
 
 \subsection{Hardware}\label{hardware-a-bordo}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/image59.png}
+    \caption{Primer prototipo de la sonda con los sensores de telemetría.}
+    \label{fig:prototipo-sensor-telemetria}
+\end{figure}
+
 \subsubsection{Arquitectura de comunicación}\label{arquitectura-de-comunicaciuxf3n}
 
 El payload está compuesto por dos placas: la placa principal y la placa de alimentación.
@@ -2228,32 +2282,7 @@ La carga de cada ciclo se envía al Control Thread, que la suma al total acumula
 
 \paragraph{Telemetry Thread - Transmisión LoRa}\label{telemetry-thread---transmisiuxf3n-lora}
 
-El Telemetry Thread es el responsable de llamar a LoRa Sender, la clase que expone los servicios de inicializar el módulo EBYTE LoRa E22-400T22S, transmitir un paquete y reiniciar el módulo LoRa en caso de que deje de responder. El hilo consume el paquete publicado en la cola por el Sensor Thread y lo transmite por LoRa cada 10 segundos, intervalo al que llamamos frecuencia de transmisión. Para cada envío se arma la trama de telemetría con las últimas lecturas de los sensores disponibles. El armado de la trama se puede ver en la Tabla~\ref{tab:trama-telemetria}. Los 13 campos van separados por punto y coma (\texttt{;}), por lo que la trama ocupa como máximo 89 bytes.
-
-\begin{table}[H]
-\centering
-\caption{Armado de la trama de telemetría.}
-\label{tab:trama-telemetria}
-\begin{tabular}{@{}clcl@{}}
-\toprule
-\textbf{N.º} & \textbf{Campo} & \textbf{Máx. caracteres} & \textbf{Formato} \\
-\midrule
-1 & Indicativo de la estación & 6 & CX1DPH \\
-2 & Timestamp & 10 & Segundos Unix \\
-3 & Temperatura exterior & 5 & °C, 1 decimal \\
-4 & Temperatura interior & 5 & °C, 1 decimal \\
-5 & Presión & 6 & hPa, 1 decimal \\
-6 & Latitud & 10 & Grados, 6 decimales \\
-7 & Longitud & 10 & Grados, 6 decimales \\
-8 & Altitud & 9 & m, 2 decimales \\
-9 & Carga acumulada & 6 & mAh, 1 decimal \\
-10 & Voltaje & 3 & V, 1 decimal \\
-11 & Fase de vuelo & 1 & I, A, D o R \\
-12 & Transmisión de video & 1 & 0 o 2 \\
-13 & Temperatura de la CPU & 5 & °C, 1 decimal \\
-\bottomrule
-\end{tabular}
-\end{table}
+El Telemetry Thread es el responsable de llamar a LoRa Sender, la clase que expone los servicios de inicializar el módulo EBYTE LoRa E22-400T22S, transmitir un paquete y reiniciar el módulo LoRa en caso de que deje de responder. El hilo consume el paquete publicado en la cola por el Sensor Thread y lo transmite por LoRa cada 10 segundos, intervalo al que llamamos frecuencia de transmisión. Para cada envío se arma la trama de telemetría con las últimas lecturas de los sensores disponibles. El armado de la trama se describe en la Tabla~\ref{tab:trama-telemetria}.
 
 Al arrancar, el módulo se reinicia físicamente con el pin RST (Reset) para que siempre parta de un estado conocido. Tanto en la inicialización como durante el vuelo se realiza un chequeo del estado del módulo LoRa, verificando que se pueda acceder a la configuración que proporciona o esperando un timeout en el pin AUX. Si se detecta que el módulo no responde, se reinicia por software con un intento por ciclo de transmisión. Cada 3 intentos fallidos seguidos se vuelve a usar el pin RST.
 
@@ -2385,6 +2414,35 @@ Mientras el payload se encuentre en fase de ascenso o de descenso, se verifica e
 Durante la fase de descenso, se verifica en cada ciclo si la altitud del payload se encuentra en 3000 metros o menos, o si pasaron 80 minutos desde el inicio del descenso. Al cumplirse cualquiera de estas condiciones, se activa el NarrowBand IoT con el objetivo de transmitir por la Red IoT la localización del payload tras el aterrizaje, ya que se pierde la línea de vista para la transmisión de telemetría por LoRa. También se activa si la Raspberry Pi se reinicia estando en RECOVERY.
 
 Una vez activo, publica por MQTT la última posición del GPS (timestamp, latitud, longitud, altitud y si hay fix) cada 5 s durante el descenso y cada 90 s en RECOVERY.
+
+% TEXTO MOVIDO DESDE Narrowband-IoT (Sistema de telemetría), PENDIENTE DE REVISAR
+Vamos a aprovechar la altura que va a tener el dispositivo e intentar conectarse a la red antes de tocar la superficie. La línea de vista es mejor en el aire que ya estando en la tierra. Por eso la idea es que cuando esté descendiendo y alcance una altura de alrededor de los 500 metros ya esté mandando datos. A esa altura hay línea de vista directa con varias torres de Antel, sin montes, valles, ni obstáculos. También va a tener tiempo suficiente para enviar varios mensajes antes de tocar el suelo.
+
+\textbf{Fase 1: Descenso (\textgreater1000 m)}
+
+Durante el descenso, el dispositivo va a seguir en modo silencio total para conservar la batería. El GPS va a estar corriendo para ir calculando la posición, pero no transmite nada el módulo de NB-IoT. Solo se transmite la telemetría a través de LoRa.
+
+\textbf{Fase 2: Trigger de altitud (1000 m)}
+
+El altímetro detecta que se cruza el umbral de 1000 m sobre el nivel del suelo. En ese momento:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Se activa el módulo NB-IoT Quectel BC660K-GL
+\item
+  El GPS toma un fix de posición
+\item
+  Se envían ráfagas repetidas de mensajes con coordenadas GPS, altitud y estado de batería cada 2 minutos.
+\item
+  El dispositivo tiene visión despejada de las antenas celulares.
+\end{enumerate}
+
+Decidimos activar el módulo NB-IoT a los 1000 metros, ya que demora tiempo (entre 5 y 30 segundos dependiendo de la cobertura) el proceso de conexión. Por lo tanto, va a tener tiempo de conectarse a la red mientras todavía tiene buena visibilidad, y ya estará listo y conectado cuando pase por los 500 m enviando datos. La ventaja de empezar la conexión antes es que si la primera torre no responde, va a tener tiempo de reintentar con otra antes de quedar en el suelo.
+
+\textbf{Fase 3: Post-aterrizaje (superficie)}
+
+Después de llegar a tierra, el dispositivo continúa enviando cada 10 minutos hasta recuperarlo o se agote la batería. Puede llegar a pasar que continúe cambiando su ubicación si alguien o algo lo mueve. Por lo tanto es necesario seguir recibiendo la ubicación hasta encontrarlo. Gracias al buen link budget de NB-IoT, aunque quede en un monte o en un valle, hay muchas chances de obtener señal.
 
 \subsubsection{Almacenamiento Local}\label{almacenamiento-local}
 
@@ -2786,40 +2844,6 @@ También se consideró fabricar un paracaídas casero con tela, hilo y líneas d
 Se seleccionó el Rocketman High Altitude Balloon Parachute de 4 ft. Cumple con el objetivo de velocidad de aterrizaje. Tiene la mejor relación arrastre/peso de las opciones evaluadas minimizando el peso total del sistema. Su diseño de 4 líneas y material ripstop reduce el riesgo de enredo y garantiza una apertura estable. Además, es una empresa confiable que realizó sistemas de recuperación para empresas reconocidas como NASA o SpaceX \cite{ref98}. Se descartó la opción de High Altitude Science por tener el doble de peso y también por costar el doble de precio.
 
 El descenso comienza cuando revienta el globo o cuando actúa el sistema de liberación descrito en la sección~\ref{sistema-de-liberacion-del-globo}.
-
-\subsection{Comunicación post-aterrizaje}\label{sistema-de-comunicaciuxf3n-post-aterrizaje}
-
-Uno de los objetivos del proyecto es volver a encontrar el dispositivo para lograr obtener todos los datos guardados localmente además de en un futuro poder reutilizarlo. Para ello se decidió utilizar NB-IoT. Se necesita que el dispositivo envíe paquetes de datos muy pequeños. Solo necesitamos que nos envíe las coordenadas GPS para poder encontrarlo. Por eso esta tecnología es la ideal. Además, el canal angosto permite chips de radio más simples, reduce el consumo energético, y permite que la señal recorra distancias más largas o penetre lugares que otros canales no podrían.
-
-Es altamente probable que el dispositivo aterrice en una zona rural muy lejos de una ciudad. Esta tecnología permite igualmente poder tener conectividad a través de la red de Antel. Vamos a aprovechar la altura que va a tener el dispositivo e intentar conectarse a la red antes de tocar la superficie. La línea de vista es mejor en el aire que ya estando en la tierra. Por eso la idea es que cuando esté descendiendo y alcance una altura de alrededor de los 500 metros ya esté mandando datos. A esa altura hay línea de vista directa con varias torres de Antel, sin montes, valles, ni obstáculos. También va a tener tiempo suficiente para enviar varios mensajes antes de tocar el suelo.
-
-\textbf{Fase 1: Descenso (\textgreater1000 m)}
-
-Durante el descenso, el dispositivo va a seguir en modo silencio total para conservar la batería. El GPS va a estar corriendo para ir calculando la posición, pero no transmite nada el módulo de NB-IoT. Solo se transmite la telemetría a través de LoRa.
-
-\textbf{Fase 2: Trigger de altitud (1000 m)}
-
-El altímetro detecta que se cruza el umbral de 1000 m sobre el nivel del suelo. En ese momento:
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\item
-  Se activa el módulo NB-IoT Quectel BC660K-GL
-\item
-  El GPS toma un fix de posición
-\item
-  Se envían ráfagas repetidas de mensajes con coordenadas GPS, altitud y estado de batería cada 2 minutos.
-\item
-  El dispositivo tiene visión despejada de las antenas celulares.
-\item
-  Cuando se confirma la transmisión a través de NB-IoT, se apaga la transmisión por LoRa para consumir menos energía.
-\end{enumerate}
-
-Decidimos activar el módulo NB-IoT a los 1000 metros, ya que demora tiempo (entre 5 y 30 segundos dependiendo de la cobertura) el proceso de conexión. Por lo tanto, va a tener tiempo de conectarse a la red mientras todavía tiene buena visibilidad, y ya estará listo y conectado cuando pase por los 500 m enviando datos. La ventaja de empezar la conexión antes es que si la primera torre no responde, va a tener tiempo de reintentar con otra antes de quedar en el suelo.
-
-\textbf{Fase 3: Post-aterrizaje (superficie)}
-
-Después de llegar a tierra, el dispositivo continúa enviando cada 10 minutos hasta recuperarlo o se agote la batería. Puede llegar a pasar que continúe cambiando su ubicación si alguien o algo lo mueve. Por lo tanto es necesario seguir recibiendo la ubicación hasta encontrarlo. Gracias al buen link budget de NB-IoT, aunque quede en un monte o en un valle, hay muchas chances de obtener señal.
 
 \subsection{Procedimiento de localización y recuperación}\label{localizacion-recuperacion}
 
