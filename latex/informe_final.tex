@@ -2711,38 +2711,50 @@ Durante el primer intento de liberación del payload, la Raspberry Pi se apagaba
 
 \subsection{Materiales y estructura}\label{materiales-estructura}
 
-En \cite{ref2} utilizaron una carcasa de aluminio 6061 para la disipación de calor que genera un transmisor de 5Ghz. Utilizaron el aluminio porque es ligero. Además, esqueletizaron algunas caras para disminuir aún más el peso del sistema. En las caras restantes, se fijaron los componentes utilizando separadores de aluminio. Proporcionando un camino directo de conducción para transferir el calor generado por los componentes hacia el aluminio.
+En el proyecto Zephyrus \cite{ref2} utilizaron una carcasa de aluminio 6061 para la disipación de calor que genera un transmisor de 5Ghz. Utilizaron el aluminio porque es ligero. Además, esqueletizaron algunas caras para disminuir aún más el peso del sistema. En las caras restantes, se fijaron los componentes utilizando separadores de aluminio. Proporcionando un camino directo de conducción para transferir el calor generado por los componentes hacia el aluminio.
 
 Adicionalmente, las caras de mayor superficie que no fueron esqueletizadas presentaban una superficie altamente reflectiva. De este modo, la carcasa no sólo disipa el calor generado internamente, sino que también reduce la absorción del calor incidente en forma de luz.
 
+En el proyecto BalloonSat de la Universidad de Colorado Boulder \cite{ref32} utilizaron aluminio para el exterior y poliestireno expandido para el interior de la estructura. El aluminio les permitió tener un diseño fuerte y robusto, pero a costo sobre el presupuesto de peso. Por otro lado, les fue conveniente por lo liviano que es. Además, porque es barato y proporciona cierto aislamiento térmico que el aluminio no ofrece. El proyecto Zephyrus \cite{ref2} no explica específicamente porque combina las dos, pero se supone que redujeron la cantidad de aluminio y adicionaron poliestireno para mantener la durabilidad y mejorar el aislamiento térmico que es importante para componentes como las baterías.
+
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=3.3741in,keepaspectratio]{./imagenes/image77.png}
-    \caption{ZEPHYRUS X CubeSat Test Platform.\cite{ref44} }
+    \begin{subfigure}[b]{0.52\linewidth}
+    \centering
+    \includegraphics[height=5cm]{./imagenes/image77.png}
+    \caption{}
     \label{fig:zephyrus-x-cubesat-test-platform-estructura}
-\end{figure}
-
-
-
-
-En \cite{ref32} utilizaron aluminio para el exterior y poliestireno expandido para el interior de la estructura. El aluminio les permitió tener un diseño fuerte y robusto, pero a costo sobre el presupuesto de peso. Por otro lado, les fue conveniente por lo liviano que es. Además, porque es barato y proporciona cierto aislamiento térmico que el aluminio no ofrece. \cite{ref2} no explica específicamente porque combina las dos, pero se supone que redujeron la cantidad de aluminio y adicionaron poliestireno para mantener la durabilidad y mejorar el aislamiento térmico que es importante para componentes como las baterías.
-
-
-\begin{figure}[H]
+    \end{subfigure}
+    \hspace{0.3cm}
+    \begin{subfigure}[b]{0.38\linewidth}
     \centering
-    \includegraphics[width=2.7284in,keepaspectratio]{./imagenes/image63.png}
-    \caption{University of Colorado Boulder BalloonSat Payload Structure with Aluminum and Polystyrene. \cite{ref32}}
+    \includegraphics[height=5cm]{./imagenes/image63.png}
+    \caption{}
     \label{fig:university-of-colorado-boulder-balloonsat-payload-structure-with-aluminum-and-polystyrene}
+    \end{subfigure}
+    \caption{Estructuras de otros proyectos. (a) ZEPHYRUS X CubeSat Test Platform \cite{ref44} y (b) estructura de aluminio y poliestireno del BalloonSat de la Universidad de Colorado Boulder \cite{ref32}.}
+    \label{fig:estructuras-otros-proyectos}
 \end{figure}
 
 
-En \cite{ref3} utilizaron poliestireno expandido para la capa interna de la estructura para proporcionar aislación térmica. Para el prototipo no utilizaron aluminio, pero igualmente construyeron una estructura de aluminio como los establece el estándar del CubeSat para hacer pruebas en el laboratorio. Aclararon que las opciones más comunes para CubeSats son los tipos 5005, 5052, 6061, 7075 de aluminio. Terminaron usando PLA para la capa externa.
+En el trabajo de Lay et al. \cite{ref3} utilizaron poliestireno expandido para la capa interna de la estructura para proporcionar aislación térmica. Para el prototipo no utilizaron aluminio, pero igualmente construyeron una estructura de aluminio como los establece el estándar del CubeSat para hacer pruebas en el laboratorio. Aclararon que las opciones más comunes para CubeSats son los tipos 5005, 5052, 6061, 7075 de aluminio. Terminaron usando PLA para la capa externa.
 
 Para la estructura se implementará un sistema de gestión térmica pasivo. Este no implica el uso de energía, es de bajo costo, volumen y riesgo. En Uruguay no es posible conseguir aluminios de los tipos que establece el estándar CubeSat sin invertir más de lo que se está dispuesto, por lo que se va a resolver con aluminio que se venden en joyerías. Se utilizará aluminio para la capa externa con el objetivo de darle rigidez, absorber y retener el calor generado por componentes, y reducir el calor incidente.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=2.8482in,keepaspectratio]{./imagenes/image56.png}\includegraphics[width=2.8329in,keepaspectratio]{./imagenes/image75.png}
+    \begin{subfigure}[b]{0.33\linewidth}
+    \centering
+    \includegraphics[height=6cm]{./imagenes/image56.png}
+    \caption{}
+    \end{subfigure}
+    \hspace{0.5cm}
+    \begin{subfigure}[b]{0.33\linewidth}
+    \centering
+    \includegraphics[height=6cm]{./imagenes/image75.png}
+    \caption{}
+    \end{subfigure}
     \caption{Cortado de aluminio para la carcasa.}
     \label{fig:cortado-de-aluminio-para-la-carcasa}
 \end{figure}
@@ -2753,7 +2765,7 @@ Como se describió en la Sección~\ref{condiciones-ambientales}, durante el asce
 
 Se optó por un control térmico pasivo, basado en aislar el interior y aprovechar el calor que generan los propios componentes. Para la capa interior de la estructura se utilizó poliestireno expandido de tipo III, de mayor densidad que el de uso común. Si bien fue difícil de conseguir, se priorizó por su capacidad de aislar el interior del frío exterior (Sección~\ref{eps}). El banco de baterías, que es el componente más sensible a las bajas temperaturas porque pierde capacidad con el frío, se separó del resto de los componentes con una capa adicional del mismo material.
 
-Para los componentes que más calor generan se tomaron decisiones específicas. La Raspberry Pi tenía un disipador para distribuir el calor dentro de la caja. También se consideró aprovechar el calor que genera el transmisor LoRa E22-400T22S para mantener la temperatura de las baterías, mediante un disipador conectado a la carcasa de aluminio. Sin embargo, el aluminio está en contacto directo con el exterior, por lo que en altura podía enfriarse lo suficiente como para congelar los componentes conectados a él. Por eso se decidió no implementarlo y dejar que el calor del transmisor se aproveche dentro de la caja aislada.
+Para los componentes que más calor generan se tomaron decisiones específicas. La Raspberry Pi tenía un disipador para distribuir el calor dentro de la caja. También se consideró aprovechar el calor que generan el PLUTO SDR y el amplificador para mantener la temperatura de las baterías, mediante un disipador conectado a la carcasa de aluminio. Sin embargo, el aluminio está en contacto directo con el exterior, por lo que en altura podía enfriarse lo suficiente como para congelar los componentes conectados a él. Por eso se decidió no implementarlo y dejar que el calor del PLUTO SDR y el amplificador se aproveche dentro de la caja aislada.
 
 La carcasa tenía algunas aberturas para pasar las antenas y el cable del sensor de temperatura exterior. Estas aberturas no comprometieron el diseño, ya que el calor generado en el interior compensaba las pérdidas. Además, a medida que el globo asciende, el aire es cada vez menos denso y la pérdida de calor por convección se reduce (Sección~\ref{control-termico}).
 
@@ -2767,27 +2779,38 @@ Para facilitar el armado y desarmado de la carcasa de aluminio, se construyó un
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.49\linewidth]{./imagenes/carcasa-arriba.jpeg}\hfill\includegraphics[width=0.49\linewidth]{./imagenes/carcasa.jpg}
-    \caption{Carcasa de aluminio.}
-    \label{fig:carcasa-aluminio}
-\end{figure}
-
-
-\begin{figure}[H]
+    \begin{subfigure}[b]{0.40\linewidth}
     \centering
-    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/tapa.jpg}
-    \caption{Tapa inferior de la carcasa.}
+    \includegraphics[height=4.5cm]{./imagenes/carcasa-arriba.jpeg}
+    \caption{}
+    \end{subfigure}
+    \hspace{0.5cm}
+    \begin{subfigure}[b]{0.40\linewidth}
+    \centering
+    \includegraphics[height=4.5cm]{./imagenes/carcasa.jpg}
+    \caption{}
+    \end{subfigure}
+
+    \vspace{0.5em}
+
+    \begin{subfigure}[b]{0.8\linewidth}
+    \centering
+    \includegraphics[height=4.5cm]{./imagenes/tapa.jpg}
+    \caption{}
     \label{fig:tapa-inferior}
+    \end{subfigure}
+    \caption{Carcasa de aluminio. (a) y (b) carcasa armada y (c) tapa inferior de la carcasa.}
+    \label{fig:carcasa-aluminio}
 \end{figure}
 
 
 
 
 \subsection{Cambios después del primer intento de liberacion}\label{cambios-despues-del-primer-intento-de-liberacion-estructura}
-En el diseño del primer intento, el interruptor utilizado para encender todo el sistema se colocó en la parte de adentro. Al ser el componente que corta y permite la circulación de energía, no se quiso tener expuesto al frío. Cuando surgió el problema de que se apagaba la Raspi, se tenía que armar y desarmar constantemente. Lo que consumía mucho tiempo. Además, el armado y desarmado produjo que se rompiera uno de los puertos micro USB del PLUTO SDR, debido a que era la tapa de espuma plast que se ponía y sacaba constantemente. En base a esto, se decidió lo siguiente:
+En el diseño del primer intento, el interruptor utilizado para encender todo el sistema se colocó en la parte de adentro. Al ser el componente que corta y permite la circulación de energía, no se quiso tener expuesto al frío. Cuando surgió el problema de que se apagaba la Raspberry Pi, se tenía que armar y desarmar constantemente. Lo que consumía mucho tiempo. Además, el armado y desarmado produjo que se rompiera uno de los puertos micro USB del PLUTO SDR, debido a que estaba montado en la tapa de espuma plast que se ponía y sacaba constantemente. En base a esto, se decidió lo siguiente:
 \begin{enumerate}
-  \item Colocar el interruptor mecánico en la parte de afuera para así poder llegar al lugar de lanzamiento y no desperdiciar tiempo armando. Lo que también minimiza los posibles errores. Solo la palanca sale para afuera, el resto del switch se colocó en la pared de adentro para protegerlos del frío.
-  \item Se cambió la pared de espuma plast que funciona como tapa para poder acceder adentro. Se cambió a una tapa con componentes menos críticos. La tapa inicial tenía el PLUTO, se eligió esa porque era la más cómoda para acceder al interruptor. En caso que se tenga que abrir, no se están moviendo componentes críticos constantemente.  
+  \item Colocar el interruptor mecánico en la parte de afuera para así poder llegar al lugar de lanzamiento y no desperdiciar tiempo armando. Lo que también minimiza los posibles errores. Solo la palanca mecánica del interruptor queda en el exterior y el resto del switch se colocó en la pared de adentro, dejando las conexiones hacia el interior para protegerlas del frío.
+  \item Se cambió la pared de espuma plast que funciona como tapa para poder acceder adentro. Se cambió a una tapa con componentes menos críticos. La tapa inicial tenía el PLUTO SDR, se eligió esa porque era la más cómoda para acceder al interruptor. En caso que se tenga que abrir, no se están moviendo componentes críticos constantemente.  
 \end{enumerate}
 
 \begin{figure}[H]
@@ -2798,9 +2821,9 @@ En el diseño del primer intento, el interruptor utilizado para encender todo el
 \end{figure}
 
 
+\newpage
 
-
-\section{Globo, descenso y recuperación}\label{lanzamiento}
+\section{Globo y paracaídas}\label{lanzamiento}
 
 \subsection{Weight budget}\label{weight-budget}
 
