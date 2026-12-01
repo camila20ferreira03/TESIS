@@ -1598,13 +1598,13 @@ Es altamente probable que el payload aterrice en una zona rural, lejos de una ci
 
 Transmitir video en tiempo real desde un globo estratosférico presenta varias dificultades teniendo en cuenta las restricciones de peso, costo, energía y ancho de banda. Además, la naturaleza del tráfico es completamente distinta a la de la telemetría.
 
-Una de las principales restricciones que tiene el proyecto es el consumo de energía, que influye directamente en el peso del sistema. La cámara es uno de los componentes que más energía consume. Además, cuanto mayor es la calidad de video, mayor es el consumo de energía porque cada fotograma requiere de mayor procesamiento. Para este proyecto no es necesario tener una calidad de video tan alta. Transmitir video durante todo el vuelo tampoco es necesario, implica mayor consumo de energía, mayor peso y por ende mayor costo. Por lo tanto, se va a transmitir el video durante 20 - 30 minutos cuando el globo entre en la estratosfera. El objetivo principal es lograr la comunicación necesaria para uno de los tráficos de información más demandantes y poder observar la estratosfera en tiempo real.
+Una de las principales restricciones que tiene el proyecto es el consumo de energía, que influye directamente en el peso del sistema. La cámara es uno de los componentes que más energía consume. Además, cuanto mayor es la calidad de video, mayor es el consumo de energía porque cada fotograma requiere de mayor procesamiento. Para este proyecto no es necesario tener una calidad de video tan alta. Transmitir video durante todo el vuelo tampoco es necesario, implica mayor consumo de energía, mayor peso y por ende mayor costo. Por lo tanto, en un principio se pensó transmitir el video durante 20 a 30 minutos, cuando el globo entrara en la estratosfera. Sin embargo, finalmente se decidió transmitir desde el lanzamiento. El objetivo principal es lograr la comunicación necesaria para uno de los tráficos de información más demandantes y poder observar la estratosfera en tiempo real.
 
 \subsection{Cámaras}\label{cuxe1maras}
 
-La mayoría de los proyectos similares en estos últimos años, utilizaron cámaras GoPro o cámaras RasPi. Las cámaras GoPro son reconocidas por tener un tamaño chico, son livianas y resistentes frente a golpes \cite{ref14}. Varios proyectos, como \cite{ref16,ref18,ref19,ref20,ref33} utilizaron una GoPro. Se encontraron varias opciones: GoPro Hero 5, Hero 7, Hero 8, la Insta360 One R. Todos tienen un mismo rango de operación de temperatura entre -10 °C y 35 °C \cite{ref14}. No fueron diseñadas para condiciones tan extremas, pero con algo de insolación se logra usar. De todas estas GoPro, se destacó la Hero 7 por ser la más liviana, pesando unos 116 gramos, y la más barata. La cámara también tiene una tecnología llamada HyperSmooth, que minimiza el efecto de movimientos bruscos \cite{ref15}.
+La mayoría de los proyectos similares en estos últimos años, utilizaron cámaras GoPro o cámaras RasPi. Las cámaras GoPro son reconocidas por tener un tamaño chico, son livianas y resistentes frente a golpes \cite{ref14}. Varios proyectos \cite{ref16,ref18,ref19,ref20,ref33} utilizaron una GoPro. Se encontraron varias opciones como la GoPro Hero 5, Hero 7, Hero 8, y la Insta360 One R. Todos tienen un mismo rango de operación de temperatura entre -10 °C y 35 °C \cite{ref14}. No fueron diseñadas para condiciones tan extremas, pero con algo de insolación se logra usar. De todas estas GoPro, se destacó la Hero 7 por ser la más liviana, pesando unos 116 gramos, y la más barata. La cámara también tiene una tecnología llamada HyperSmooth, que minimiza el efecto de movimientos bruscos \cite{ref15}.
 
-Por otro lado están las cámaras RasPi. También son muy utilizadas porque son muy ligeras, compactas, baratas y graban con buena calidad. Además, son muy compatibles y fáciles de usar con las micro computadoras Raspberry Pi. Proyectos exitosos como \cite{ref2,ref17,ref21,ref22}, usaron cámaras RasPi. Se encontraron las siguientes opciones: Raspberry Pi Module 1, 2, 3, Camera Module 3 Wide, High Qualit.
+Por otro lado están las cámaras RasPi. También son muy utilizadas porque son muy ligeras, compactas, baratas y graban con buena calidad. Además, son muy compatibles y fáciles de usar con las micro computadoras Raspberry Pi. Proyectos exitosos como \cite{ref2,ref17,ref21,ref22}, usaron cámaras RasPi. Se encontraron varias opciones como la Raspberry Pi Camera Module 1, 2 y 3, la Camera Module 3 Wide y la High Quality Camera.
 
 Se adquirió la RasPi Module 3 por ser barata, moderna y, lo más importante, es compacta y ligera, pesando solo 4 gramos \cite{ref23}. Se descartaron las GoPro porque, a diferencia con las cámaras RasPi, son más costosas y suman más peso y complejidad al sistema. Algo que se tomó en cuenta, como menciona \cite{ref24} es que las cámaras RasPi en general pierden el foco cuando se exponen a temperaturas muy bajas.
 
@@ -1616,36 +1616,48 @@ Observando proyectos pasados, se ve que las cámaras tienen mucho movimiento. La
 
 El CODEC es uno de los componentes que mayor procesamiento requiere por tener que disminuir el tamaño del video en tiempo real. Cuanto mayor sea la calidad del video, mayor es el procesamiento. Esto se traduce en major consumo energético, en peso y costo. El objetivo es poder observar el entorno con suficiente claridad. Después de pruebas con la cámara y observando videos con distintas calidades, se determinó la calidad de 720x480 pixeles a 30 fps cumple con nuestras necesidades.
 
-El bitrate del video en tiempo real se calcula con la siguiente fórmula \cite{ref45}:
+El bitrate del video en tiempo real se calcula como \cite{ref45}
+\begin{equation}
+  R_{\text{video}} = \text{width} \times \text{height} \times \text{fps} \times \text{bpp}.
+  \label{eq:bitrate-video}
+\end{equation}
 
-\(R_{video}\  = width \times \ height\  \times \ fps \times \ bpp\)
+Un valor de \emph{Bits Per Pixel} típicamente varía entre 0.05 y 0.15, dependiendo de la cantidad de movimiento entre las capturas. Cuando más movimiento hay, mayor es el BPP \cite{ref45}. La cámara va a tener un movimiento considerable. La estructura tiende a girar y oscilar en forma de péndulo. Como el peor de los casos, se toma un BPP de 0.15.
+\begin{equation}
+  R_{\text{video}} = 720 \times 480 \times 30 \times 0{,}15 = 1\,555\,200~\text{bps}.
+  \label{eq:bitrate-video-valor}
+\end{equation}
 
-Según \cite{ref45} un valor de \emph{Bits Per Pixel} típicamente varía entre 0.05 y 0.15, dependiendo de la cantidad de movimiento entre las capturas. Cuando más movimiento hay, mayor es el BPP. La cámara va a tener un movimiento considerable. La estructura tiende a girar y oscilar en forma de péndulo. Como el peor de los casos, se toma un BPP de 0.15.
-
-\(R_{video}\  = 720\  \times \ 480\  \times \ 30\  \times \ 0.15\  = 1.555.200\ bps\ \)
-
-Tomando en cuenta el overhead que tienen los paquetes de Transport Stream, el cual es un 10\% adicional en promedio \cite{ref46}:
-
-\(R_{video + TS}\  = 1.555.200\  \times \ 1.1\  = 1.710.720\ bps\)
+Tomando en cuenta el overhead que tienen los paquetes de Transport Stream, el cual es un 10\% adicional en promedio \cite{ref46}, se obtiene
+\begin{equation}
+  R_{\text{video+TS}} = 1\,555\,200 \times 1{,}1 = 1\,710\,720~\text{bps}.
+  \label{eq:bitrate-ts}
+\end{equation}
 
 La modulación más robusta que tiene DVB-S2 es QPSK. Permite transmitir 2 bits por símbolo y presenta una buena inmunidad al ruido. Las cuatro fases posibles se encuentran suficientemente separadas en el diagrama de constelación, reduciendo la probabilidad de error en la detección de símbolos. En comparación con modulaciones QAM de mayor orden, como 16-QAM o 64-QAM, QPSK transmite menos bits por símbolo, pero es más robusta frente al ruido y a las interferencias. Para el sistema, es importante un enlace robusto frente a interferencias debido a la distancia que se quiere alcanzar con potencia limitada.
 
 Para calcular la tasa de símbolos, se debe tomar en cuenta los 2 bits por símbolo de QPSK y la corrección de errores \cite{ref48}. El parámetro FEC representa la relación entre bits útiles y bits totales transmitidos. Para maximizar la robustez del enlace frente a interferencia, sin sacrificar la tasa de datos del video, se toma ½ como FEC.
 
-\(R_{S} = R_{b}/(m \times FEC\ )\  = 1.710.720/(2 \times 0.5)\  = \ 1.710.720\ sym/s\ \)
+\begin{equation}
+  R_{S} = \frac{R_{b}}{m \times \text{FEC}} = \frac{1\,710\,720}{2 \times 0{,}5} = 1\,710\,720~\text{sym/s}.
+  \label{eq:tasa-simbolos}
+\end{equation}
 
-Por último, el ancho de canal se calcula con lo siguiente \cite{ref42}:
+Por último, el ancho de canal se calcula como \cite{ref42}
+\begin{equation}
+  B = R_{S} \times (1 + \alpha).
+  \label{eq:ancho-canal}
+\end{equation}
 
-\(B\  = \ \ \)\(R_{S}\  \times \ (1\  + \ \alpha)\)
-
-Alpha es el \emph{Roll-off Factor.} DVB-S2 permite los valores de 0.35, 0.25 y 0.2. Un valor bajo mejora la eficiencia espectral, mientras que un roll-off alto ofrece mayor robustez frente a ruidos de fase y distorsiones \cite{ref42}. Suponiendo que se tome 0.35, usando los resultados anteriores, se obtiene el máximo ancho de canal necesario:
-
-\(B\  = \ \ \)\(1.710.720\  \times \ (1\  + \ 0.35)\  = \ 2.31\ Mhz\)
+Alpha es el \emph{Roll-off Factor.} DVB-S2 permite los valores de 0.35, 0.25 y 0.2. Un valor bajo mejora la eficiencia espectral, mientras que un roll-off alto ofrece mayor robustez frente a ruidos de fase y distorsiones \cite{ref42}. Suponiendo que se tome 0.35, usando los resultados anteriores, se obtiene el máximo ancho de canal necesario
+\begin{equation}
+  B = 1\,710\,720 \times (1 + 0{,}35) \approx 2{,}31~\text{MHz}.
+  \label{eq:ancho-canal-valor}
+\end{equation}
 
 \subsection{Arquitectura de transmisión de video}\label{arquitectura-transmisiuxf3n-de-video}
 
-Según \cite{ref40} el sistema de transmisión se compone de un transmisor, seguido de un filtro pasabanda, seguido de otros componentes como amplificadores, splitters, entre otros, y finalizado con la antena.
-
+El sistema de transmisión se compone de un transmisor, seguido de un filtro pasabanda, de otros componentes como amplificadores y splitters, y finalmente de la antena \cite{ref40}.
 
 
 \begin{figure}[H]
@@ -1656,7 +1668,7 @@ Según \cite{ref40} el sistema de transmisión se compone de un transmisor, segu
 \end{figure}
 
 
- La arquitectura inicial es la siguiente:
+La arquitectura inicial que se diseñó para la transmisión de video se muestra en la Figura~\ref{fig:arquitectura-inicial-transmision-video}.
 
 \begin{figure}[H]
     \centering
@@ -1667,111 +1679,86 @@ Según \cite{ref40} el sistema de transmisión se compone de un transmisor, segu
 
 \subsubsection{Transmisor}\label{transmisor}
 
-Debido a restricciones de tiempo, costo y conocimiento se decidió investigar Radios Definidos por Software para resolver la transmisión de video.
+Para la transmisión de video se evaluó si convenía diseñar un transmisor propio o adquirir uno. Por una cuestión de tiempo, costo y conocimiento, se concluyó que lo mejor era adquirir un Radio Definido por Software (SDR).
 
-\cite{ref43} \hl{destaca dos plataformas de hardware SDR populares con capacidad TX:}
+Se destaca dos plataformas de hardware SDR populares con capacidad TX \cite{ref43}:
 
 \begin{itemize}
 \item
-  \hl{PlutoSDR: Un transceptor autónomo capaz de transmitir y recibir simultáneamente (full duplex), muy utilizado en entornos académicos y de desarrollo.}
+  PlutoSDR: Un transceptor autónomo capaz de transmitir y recibir simultáneamente (full duplex), muy utilizado en entornos académicos y de desarrollo.
 \end{itemize}
 
 \begin{itemize}
 \item
-  \hl{HackRF One: Un dispositivo de half duplex conocido por su amplio rango de frecuencia (de 1 MHz a 6 GHz) y su robusto soporte comunitario.}
+  HackRF One: Un dispositivo de half duplex conocido por su amplio rango de frecuencia (de 1 MHz a 6 GHz) y su robusto soporte comunitario.
 \end{itemize}
 
-\hl{El equipo del Horus Project} \cite{ref44} \hl{construyó un Globo de Gran Altitud basado en el estándar DVB-S1. Utilizaron un Raspberry Pi Zero W para capturar y comprimir el video, seguidamente modulada y transmitida por un LimeSDR Mini y potenciada con un amplificador LDMOS. Logrando recibir video a casi 190 km.}
+El equipo del Horus Project \cite{ref44} construyó un Globo de Gran Altitud basado en el estándar DVB-S1. Utilizaron un Raspberry Pi Zero W para capturar y comprimir el video, seguidamente modulada y transmitida por un LimeSDR Mini y potenciada con un amplificador LDMOS. Logrando recibir video a casi 190 km.
 
-Para transmitir el video, se adquirió un ADALM-PLUTO SDR\hl{. De los tres SDR, era el más económico y disponible para comprar.} 
-
+Para transmitir el video, se adquirió un ADALM-PLUTO SDR ya que todas las opciones era el más económico y disponible para comprar.
 
 
 \subsubsection{Amplificador de Potencia}\label{amplificador-de-potencia-1}
 
+En principio se decidió poner dos RF2126 en serie con 6 dBm de potencia de entrada para que salgan aproximadamente 30 dBm. Se utilizó un medidor de potencia para verificar la ganancia y resultó que para 1240 mhz, solo sumaba 10 dB de ganancia. Además, uno de los que recibió estaba roto. A partir de esto, se decidió invertir en un amplificador con una ganancia de aproximadamente 20 dB y P1dB de 20 dBm, de un proveedor confiable, para ponerlo antes del RF2126. Así llegar a transmitir con aproximadamente 30 dBm. Entonces, se adquirió el amplificador de potencia ZX60-V63+. La Figura~\ref{fig:amplificadores-potencia} muestra ambos amplificadores y la Tabla~\ref{tab:amplificadores-potencia} compara sus especificaciones.
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=2.0469in,keepaspectratio]{./imagenes/image26.jpg}
-    \caption{Amplificador de potencia RF2126.}
+    \begin{subfigure}[b]{0.33\linewidth}
+    \centering
+    \includegraphics[height=4.5cm]{./imagenes/image26.jpg}
+    \caption{}
     \label{fig:amplificador-potencia}
-\end{figure}
-
-
-Se adquirió el amplificador de potencia RF2126:
-
-\begin{itemize}
-\item
-  Ganancia: 12 dB
-\item
-  Eficiencia: 45\%
-\item
-  Lineal
-\item
-  Frecuencia de Operación: 400 - 2700 mhz
-\item
-  IM3: 24 dBm
-\item
-  Máxima Potencia de Entrada: 20 dBm
-\item
-  Voltaje de Alimentación: 3 - 6 V
-\item
-  Temperatura de Operación: -40 a +125 °C
-\item
-  Corriente de Alimentación: 450 mA
-\item
-  Corriente de Alimentación Inactivo: 180 mA
-\item
-  Potencia Máxima de Salida: 29 dBm (VCC=4.8V, PIN=+19dBm, Freq=2450MHz)
-\item
-  Impedancia: 50 ohm
-\end{itemize}
-
-En principio se decidió poner dos RF2126 en serie con 6 dBm de potencia de entrada para que salgan aproximadamente 30 dBm. Se utilizó un medidor de potencia para verificar la ganancia y resultó que para 1240 mhz, solo sumaba 10 dB de ganancia. Además, uno de los que recibió estaba roto. A partir de esto, se decidió invertir en un amplificador con una ganancia de aproximadamente 20 dB y P1dB de 20 dBm, de un proveedor confiable, para ponerlo antes del RF2126. Así llegar a transmitir con aproximadamente 30 dBm.
-
-Entonces, se adquirió el amplificador de potencia ZX60-V63+. En 1240 mhz:
-
-
-\begin{figure}[H]
+    \end{subfigure}
+    \hspace{1cm}
+    \begin{subfigure}[b]{0.42\linewidth}
     \centering
-    \includegraphics[width=2.2708in,keepaspectratio]{./imagenes/image78.png}
-    \caption{Amplificador de potencia ZX60-V63+.}
+    \includegraphics[trim=15 33 23 54,clip,height=4.5cm]{./imagenes/image78.png}
+    \caption{}
     \label{fig:amplificador-potencia-zx60-v63}
+    \end{subfigure}
+    \caption{Amplificadores de potencia. (a) RF2126 y (b) ZX60-V63+.}
+    \label{fig:amplificadores-potencia}
 \end{figure}
 
+\begin{table}[H]
+\centering
+\caption{Especificaciones de los amplificadores de potencia. Los valores del ZX60-V63+ corresponden a 1240~MHz \cite{ref141}.}
+\label{tab:amplificadores-potencia}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Parámetro} & \textbf{RF2126} & \textbf{ZX60-V63+} \\
+\midrule
+Ganancia & 12 dB & 20,9 dB \\
+Frecuencia de operación & 400--2700 MHz & 50--6000 MHz \\
+Máxima potencia de entrada & 20 dBm & 13 dBm \\
+Potencia máxima de salida & 29 dBm\textsuperscript{*} & --- \\
+P1dB & --- & 18,5 dBm \\
+IM3 & 24 dBm & --- \\
+IP3 & --- & 32,3 dBm \\
+Eficiencia & 45\,\% & --- \\
+Linealidad & Lineal & --- \\
+Voltaje de alimentación & 3--6 V & 5 V \\
+Corriente de alimentación & 450 mA & 78 mA \\
+Corriente en inactivo & 180 mA & --- \\
+Temperatura de operación & $-40$ a $+125$ °C & $-40$ a $+85$ °C \\
+Impedancia & 50 $\Omega$ & 50 $\Omega$ \\
+\bottomrule
+\multicolumn{3}{@{}l@{}}{\footnotesize \textsuperscript{*}Con $V_{CC}=4{,}8$ V, $P_{in}=+19$ dBm y 2450 MHz.}
+\end{tabular}
+\end{table}
 
-\begin{itemize}
-\item
-  Ganancia: 20.9 dB
-\item
-  IP3: 32.3 dBm
-\item
-  Frecuencia de Operación: 50 - 6000 mhz
-\item
-  Máxima Potencia de Entrada: 13 dBm
-\item
-  Voltaje de Alimentación: 5V
-\item
-  Temperatura de Operación: -40 a +85 °C
-\item
-  Corriente de Alimentación: 78 mA
-\item
-  P1dB: 18.5 dBm
-\item
-  Impedancia: 50 ohm
-\end{itemize}
-\cite{ref141}
-
-Quedando la arquictura de la figura \ref{fig:segunda-arquitectura}.
+Con este cambio, la arquitectura de transmisión de video quedó como se muestra en la Figura~\ref{fig:segunda-arquitectura}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image31.png}
-    \caption{Segunda arquitectura de transmisión de video.}
+    \caption{Segunda arquitectura de transmisión de video del proyecto.}
     \label{fig:segunda-arquitectura}
 \end{figure}
 
 
-Después de pruebas con el medidor de potencia, se descubrió que el amplificador RF2126 saturaba en 20 dBm, por lo que se terminó descartando.
+Después de pruebas con el medidor de potencia, se descubrió que el amplificador RF2126 saturaba en 20 dBm, por lo que se terminó descartando, dando lugar a la arquitectura final de la Figura~\ref{fig:arquitectura-final}.
 
 \begin{figure}[H]
     \centering
@@ -1780,6 +1767,8 @@ Después de pruebas con el medidor de potencia, se descubrió que el amplificado
     \label{fig:arquitectura-final}
 \end{figure}
 
+
+\newpage
 
 \section{Antenas de transmisión}\label{antenas-transmisiuxf3n-de-video-y-telemetruxeda}
 
