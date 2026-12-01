@@ -186,7 +186,7 @@
 {\fontsize{14}{17}\selectfont Trabajo final de carrera presentado para optar al título de\par
 \tesiscarrera\par}
 \vspace{0.8cm}
-{\fontsize{14}{17}\selectfont Director de tesis\par
+{\fontsize{14}{17}\selectfont Directores de tesis\par
 \tesisdirector\par}
 \vfill
 Montevideo, Uruguay\par
@@ -252,13 +252,13 @@ El/Los autor/autores de este trabajo final de carrera declara(n) que es/son el/l
 \section*{Agradecimientos}
 En primer lugar, queremos agradecer a nuestros tutores, Marcelo Abreu y Juan Pechiar, por su guía y acompañamiento a lo largo de todo el proyecto.
 
-Este trabajo no habría sido posible sin el apoyo técnico de muchas personas que compartieron con nosotros su tiempo y su experiencia. Agradecemos especialmente a Fernando Angeloro por su enorme ayuda en el laboratorio, tanto en el uso de las herramientas como, sobre todo, en el desarrollo de la electrónica. Por otro lado, a Fernando Manacorda, por su invaluable apoyo en todo lo relacionado con la transmisión de RF, por su rol como profesor durante el proceso de obtención del permiso de radioaficionado y por prestarnos la antena Yagi de 1240~MHz.
+A su vez, este trabajo no habría sido posible sin el apoyo técnico de muchas personas que compartieron con nosotros su tiempo y su experiencia. Agradecemos especialmente a Fernando Angeloro por su enorme ayuda en el laboratorio, tanto en el uso de las herramientas como en el desarrollo de la electrónica. Por otro lado, a Fernando Manacorda, por su gran apoyo en todo lo relacionado con la transmisión de RF, por su rol como profesor en el proceso para obtener el permiso de radioaficionado y por prestarnos la antena Yagi de 1240~MHz.
 
 También a Diego Belotti y a los equipos de Optimización e IoT de Antel, por su ayuda con la comunicación NB-IoT. A Richard Corbo, por su asesoramiento sobre el funcionamiento de los equipos a temperaturas bajo cero. A Elvis Ramos, por acompañarnos en las pruebas de transmisión a larga distancia en el Faro de Punta Carretas. A Charlie Pechiar, por compartir con nosotros su experiencia en el inflado de globos y en APRS. Agradecemos además a Carlos Marx y a Fernando Hernández por su ayuda en el proceso de obtención del permiso de radioaficionado ante la URSEC. Al Radio Club Uruguay, por difundir el lanzamiento entre la comunidad de radioaficionados. A Linde, por facilitarnos la compra del helio y prestarnos el regulador de presión, y a Marcelo Barglavaz, por ponernos en contacto con la empresa.
 
 Queremos agradecer especialmente a Ricardo Pereyra y a Pablo Vidal, cuya ayuda el día del lanzamiento fue fundamental, tanto para liberar el globo como para localizar y recuperar el payload. Agradecemos también a Ricardo Pereyra y a Gustavo Compagnone por analizar con nosotros el primer intento fallido de lanzamiento y proponer las mejoras que permitieron que el segundo intento fuera exitoso.
 
-Por último, agradecemos a nuestras familias, amigos y  personas que colaboraron con este proyecto.
+Por último, agradecemos a nuestras familias, amigos y a todas las personas que nos acompañaron y colaboraron con este proyecto, tanto a lo largo del año como en el lanzamiento.
 
 % ================= Tabla de contenido =================
 \newpage
@@ -273,7 +273,7 @@ Por último, agradecemos a nuestras familias, amigos y  personas que colaboraron
 \newpage
 \section*{Resumen}
 
-Este documento describe el trabajo realizado en el proyecto StratoVision, en el contexto del proyecto de fin de carrera de Ingeniería Telemática. El proyecto consistió en diseñar, construir y lanzar un globo estratosférico capaz de transmitir telemetría y video en tiempo real hasta una estación terrena. Para ello se desarrolló el segmento del vuelo, que incluye los sensores, la computadora de a bordo, los enlaces de telemetría y video, los sistemas de energía, control térmico, descenso y localización del payload. Por otro lado, se desarrolló el segmento terrestre compuesto por la estación terrena y un dashboard para visualizar los datos en vivo. Los enlaces se validaron con pruebas de larga distancia y, una vez obtenidos los permisos necesarios, el globo se lanzó desde el Campo Militar La Calera, en Lavalleja.  Alcanzó 30.433~m de altura y el payload se recuperó después del aterrizaje. Los capítulos siguientes detallan el trabajo realizado y los resultados obtenidos.
+Este documento describe el trabajo realizado en el proyecto StratoVision, en el contexto del proyecto de fin de carrera de Ingeniería Telemática. El proyecto consistió en diseñar, construir y lanzar un globo estratosférico capaz de transmitir telemetría y video en tiempo real hasta una estación terrena. Para ello se desarrolló el sistema de vuelo, compuesto por un globo de helio, un paracaídas y un payload que incluye los sensores, el procesamiento principal, los enlaces de telemetría y video, la energía y el control térmico. Por otro lado, se desarrolló la estación terrena, que incluye un dashboard para visualizar los datos en vivo. Los enlaces se validaron con pruebas de larga distancia y, una vez obtenidos los permisos necesarios, el globo se lanzó desde el Campo Militar La Calera, en Lavalleja.  Alcanzó 30.433~m de altura y el payload se recuperó después del aterrizaje. Los capítulos siguientes detallan el trabajo realizado y los resultados obtenidos.
 
 
 \textbf{Palabras clave:} 
@@ -1070,6 +1070,8 @@ DVB-S2 es compatible con servicios de televisión codificados MPEG-2 y MPEG-4 \c
 \caption{Arquitectura del subsistema de transmisión DVB-S2 \cite{ref27}.}
 \label{fig:dvb-s2-transmision}
 \end{figure}
+
+\newpage
 
 \parte{Parte III: Diseño e implementación del sistema de vuelo}
 
@@ -2756,11 +2758,12 @@ El lift es la fuerza total hacia arriba que aporta el helio. Parte de ese lift s
 
 Si se carga solo el helio justo para sostener el peso, el lift positivo queda en cero. Entonces el globo se queda flotando en equilibrio sin subir o bajar. Por eso hay que poner más helio que el mínimo.
 
-Las calculadoras de vuelo determinan que la carga del helio se hace con esta cuenta \cite{ref74}:
-
-\((peso\ del\ globo\  + \ peso\ del\ payload\  + \ lift\ positivo\ deseado)\  \div \ capacidad\ de\ \text{elevación}\)
-
-\(\ del\ helio\  = \ helio\ a\ cargar\ (en\ pies\ \text{cúbicos})\ \)
+Las calculadoras de vuelo determinan que la carga del helio se hace con esta cuenta \cite{ref74}
+\begin{equation}
+  V_{\text{He}} = \frac{m_{\text{globo}} + m_{\text{payload}} + L_{\text{pos}}}{C_{\text{He}}},
+  \label{eq:helio-a-cargar}
+\end{equation}
+donde $V_{\text{He}}$ es el helio a cargar en pies cúbicos, $m_{\text{globo}}$ y $m_{\text{payload}}$ son los pesos del globo y del payload, $L_{\text{pos}}$ es el lift positivo deseado y $C_{\text{He}}$ es la capacidad de elevación del helio.
 
 Para la capacidad de elevación del helio se usan 27.82 g por pie cúbico a nivel del mar. El lift positivo es el que controla la velocidad de ascenso. Cuanto más lift positivo, el ascenso es más rápido, pero como implica más helio, también lleva a que explote más bajo. Por eso el helio se ajusta para lograr una velocidad de ascenso objetivo.
 
@@ -3300,6 +3303,36 @@ Para el lanzamiento se necesitaron permisos de la DINACIA. En Uruguay, el lanzam
 \subsubsection{Trámites Fuerza Aérea}\label{tramites-fuerza-aerea}
 
 El lanzamiento se hizo en el Campo Militar La Calera, cercano a Minas, Lavalleja. Es una zona en la que no hay mucho tráfico aéreo y la DINACIA permite el lanzamiento. Como el Campo depende de la Brigada Aérea I de la Fuerza Aérea Uruguaya, fue necesario gestionar una autorización ante su Comandante. Para ello, se presentó una nota formal en la que se describía el proyecto y se solicitaba el uso del predio en las fechas previstas. Se adjuntó la documentación del expediente de DINACIA como respaldo de la autorización aeronáutica. La Brigada autorizó el uso del campo exclusivamente para los fines académicos descritos. Se tuvo que enviar previamente la lista de todas las personas que concurrirían al predio, con sus datos, para coordinar su acceso. Esto implicó que, cada vez que se reprogramó el lanzamiento, hubo que notificar a la Brigada y solicitar nuevamente el uso del predio para la nueva fecha.
+
+\subsection{Método de inflado del helio}\label{metodo-de-inflado}
+
+Para cargar la cantidad correcta de helio no se mide el volumen directamente. Se ata una botella de agua al cuello del globo como contrapeso y se carga helio hasta que el globo sostiene la botella en el aire, sin que suba ni baje. En ese punto la fuerza neta del globo es igual al peso de la botella.
+
+La fuerza neta sobre el sistema es la diferencia entre el empuje y el peso
+\begin{equation}
+  \vec{F}_N = \vec{E} - \vec{P}.
+\end{equation}
+El empuje se puede aproximar al empuje del aire sobre el globo con helio, debido a que el volumen del payload ($10 \times 10 \times 30$~cm, unos $0{,}003~\text{m}^3$) es muy chico respecto al del globo. Entonces
+\begin{equation}
+  \vec{E} = \rho_{\text{aire},0}\,(V_g + V_{\text{pld}} + V_p)\,\vec{g} \approx \rho_{\text{aire},0}\, V_g\, \vec{g},
+\end{equation}
+donde $V_g$ es el volumen del globo con helio. El peso es
+\begin{equation}
+  \vec{P} = (m_g + m_{\text{pld}} + m_p)\,\vec{g}, \qquad m_g = m_{\text{He}} + m_{\text{látex}},
+\end{equation}
+donde $m_{\text{pld}}$ es la masa del payload y $m_p$ la del paracaídas.
+
+Para un ascenso de 5~m/s se calculó que se necesitan $V_g = 4~\text{m}^3$ de helio. Con $\rho_{\text{aire},0} = 1{,}225~\text{kg/m}^3$ y $\rho_{\text{He}} = 0{,}169~\text{kg/m}^3$ (a 15~°C) resulta $m_{\text{He}} = 0{,}676$~kg. Las demás masas son $m_{\text{látex}} = 1$~kg, $m_{\text{pld}} = 1{,}6$~kg y $m_p = 0{,}1$~kg. Con $g = 9{,}81~\text{m/s}^2$ se obtiene
+\begin{equation}
+  E = 48{,}07~\text{N}, \qquad P = 33{,}12~\text{N}, \qquad F_N = 48{,}07 - 33{,}12 = 14{,}95~\text{N}.
+\end{equation}
+
+Durante el inflado el payload y el paracaídas no están atados al globo. Por eso la botella tiene que pesar lo mismo que ellos más la fuerza neta
+\begin{equation}
+  m_{\text{botella}}\, g = (m_{\text{pld}} + m_p)\, g + F_N \;\Rightarrow\; m_{\text{botella}} = 3{,}22~\text{kg}.
+\end{equation}
+
+A la masa de la botella se le restó la masa del cilindro para inflar el globo, que queda colgado del cuello durante el llenado y también lo sostiene el globo. La masa final de la botella fue de 2,925~kg.
 
 \section{Presupuesto final}\label{presupuesto-final}
 
