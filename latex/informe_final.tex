@@ -1492,9 +1492,9 @@ EBYTE LoRa\newline E22-400T33S & SX1262 & 410.125--\newline 493.125 MHz & +33 dB
 
 El módulo EBYTE LoRa E77-400M22S fue utilizado por el equipo SF-HAB \cite{ref19} en su cuarto lanzamiento para rastrear su globo. Transmitieron LoRa a +22 dBm (\textasciitilde150 mW) en 433.775 MHz a una antena ¼ de onda. Tenían 5 estaciones terrenas y el paquete más lejano que recibieron fue a aproximadamente 500 km, con el globo a 27km de altura \cite{ref19}. Tiene integrado el microcontrolador STM32WLE5 para ser programable.
 
-\hl{El equipo del Horus Project} \cite{ref44}\hl{utilizó RAK5205 WisTrio LPWAN para transmitir la ubicación del globo a cada 3 minutos. Transmitieron en la banda 915 MHz - 928 MHz con una potencia de 50 mW. El hardware incluye GPS, sensor BME680 incorporado (presión, humedad, temperatura) y un sensor acelerómetro LIS3DH de 3 ejes. Sin embargo, es la que tiene menor potencia de transmisión.}
+El equipo del Horus Project \cite{ref44} utilizó RAK5205 WisTrio LPWAN para transmitir la ubicación del globo a cada 3 minutos. Transmitieron en la banda 915 MHz - 928 MHz con una potencia de 50 mW. El hardware incluye GPS, sensor BME680 incorporado (presión, humedad, temperatura) y un sensor acelerómetro LIS3DH de 3 ejes. Sin embargo, es la que tiene menor potencia de transmisión.
 
-\hl{Se prefirió el EBYTE LoRa E22-400T22S sobre el E22-400T33S por su menor consumo energético a la hora de transmitir. Se optó por tener menos potencia de transmisión, ahorrando energía, y tener mejor sensibilidad en el receptor para compensar por la pérdida de potencia. Además, se prefirió por sobre el RAK5205 ya que tiene menor consumo energético y mayor potencia de transmisión.}
+Se prefirió el EBYTE LoRa E22-400T22S sobre el E22-400T33S por su menor consumo energético a la hora de transmitir. Se optó por tener menos potencia de transmisión, ahorrando energía, y tener mejor sensibilidad en el receptor para compensar por la pérdida de potencia. Además, se prefirió por sobre el RAK5205 ya que tiene menor consumo energético y mayor potencia de transmisión.
 
 Otras tecnologías para transmitir telemetría, como APRS \cite{ref3,ref32,ref34} RTTY \cite{ref2,ref22} Sigfox \cite{ref35} son muy utilizadas en globos estratosféricos. Seleccionamos LoRa por ser una tecnología nueva y muy relevante en el mundo creciente de IoT. Además, fue muy utilizada en los proyectos estratosféricos Zephyrus \cite{ref2,ref33} respaldado por el programa Innovation to Flight del Laboratorio de Propulsión de la NASA. APRS se decidió usar como enlace complementario para aprovechar la infraestructura de radioaficionados que ya existe en Uruguay.
 
@@ -1522,7 +1522,7 @@ El módulo E22-400T22S solo permite modificar el Air Data Rate y con esto autom�
     \label{fig:pcb-adaptador}
 \end{figure}
 
-Cuando se adquirió el módulo \hl{E22-400T22S, al no tener} pines para conectarlo fácilmente con la Raspberry, se compró un PCB adaptador de SOP16 para soldar y poder conectarle pines, aprovechando el paso de 1.27 mm entre pines que tiene el módulo.
+Cuando se adquirió el módulo E22-400T22S, al no tener pines para conectarlo fácilmente con la Raspberry, se compró un PCB adaptador de SOP16 para soldar y poder conectarle pines, aprovechando el paso de 1.27 mm entre pines que tiene el módulo.
 
 \begin{figure}[H]
     \centering
@@ -1620,21 +1620,21 @@ Según \cite{ref40} el sistema de transmisión se compone de un transmisor, segu
 
 Debido a restricciones de tiempo, costo y conocimiento se decidió investigar Radios Definidos por Software para resolver la transmisión de video.
 
-\cite{ref43} \hl{destaca dos plataformas de hardware SDR populares con capacidad TX:}
+\cite{ref43} destaca dos plataformas de hardware SDR populares con capacidad TX:
 
 \begin{itemize}
 \item
-  \hl{PlutoSDR: Un transceptor autónomo capaz de transmitir y recibir simultáneamente (full duplex), muy utilizado en entornos académicos y de desarrollo.}
+  PlutoSDR: Un transceptor autónomo capaz de transmitir y recibir simultáneamente (full duplex), muy utilizado en entornos académicos y de desarrollo.
 \end{itemize}
 
 \begin{itemize}
 \item
-  \hl{HackRF One: Un dispositivo de half duplex conocido por su amplio rango de frecuencia (de 1 MHz a 6 GHz) y su robusto soporte comunitario.}
+  HackRF One: Un dispositivo de half duplex conocido por su amplio rango de frecuencia (de 1 MHz a 6 GHz) y su robusto soporte comunitario.
 \end{itemize}
 
-\hl{El equipo del Horus Project} \cite{ref44} \hl{construyó un Globo de Gran Altitud basado en el estándar DVB-S1. Utilizaron un Raspberry Pi Zero W para capturar y comprimir el video, seguidamente modulada y transmitida por un LimeSDR Mini y potenciada con un amplificador LDMOS. Logrando recibir video a casi 190 km.}
+El equipo del Horus Project \cite{ref44} construyó un Globo de Gran Altitud basado en el estándar DVB-S1. Utilizaron un Raspberry Pi Zero W para capturar y comprimir el video, seguidamente modulada y transmitida por un LimeSDR Mini y potenciada con un amplificador LDMOS. Logrando recibir video a casi 190 km.
 
-Para transmitir el video, se adquirió un ADALM-PLUTO SDR\hl{. De los tres SDR, era el más económico y disponible para comprar.} 
+Para transmitir el video, se adquirió un ADALM-PLUTO SDR. De los tres SDR, era el más económico y disponible para comprar.
 
 
 
