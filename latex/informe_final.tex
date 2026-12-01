@@ -383,7 +383,7 @@ Para cumplir con los objetivos dentro de las restricciones planteadas, se propus
 
 El sistema de vuelo está formado por un globo de látex inflado con helio, un paracaídas y el payload. El payload es una caja de aluminio con una capa interior de poliestireno expandido, que le da rigidez y aísla los componentes del frío de la estratosfera (Sección~\ref{estructura-integracion}).
 
-El procesamiento principal es una Raspberry Pi, que ejecuta un software organizado en hilos independientes para la adquisición de telemetría, la transmisión de telemetría, la captura y transmisión de video, y el control del vuelo. Todos los datos se guardan además localmente, para recuperarlos cuando se encuentre el payload. Un circuito watchdog basado en un NE555 reinicia la Raspberry Pi si deja de responder (Sección~\ref{payload}).
+El procesamiento principal es una Raspberry Pi, que ejecuta un software organizado en hilos independientes para la adquisición de telemetría, la transmisión de telemetría, la captura y transmisión de video, y el control del vuelo. Todos los datos se guardan además localmente, para recuperarlos cuando se encuentre el payload. Un circuito watchdog basado en un NE555 reinicia la Raspberry Pi si deja de responder (Secciones~\ref{payload} y~\ref{software-a-bordo}).
 
 La telemetría incluye la posición (GPS NEO-6M), la temperatura exterior (PT100 con conversor MAX31865), la temperatura interior, la presión atmosférica (MS5611) y el estado de la batería (INA226). Se transmite cada 10 segundos con un módulo LoRa E22-400T22S en la banda de 433~MHz. El video se captura con una cámara Raspberry Pi, se comprime en H.264 a 720x480 píxeles y 30~fps, y se transmite con el estándar DVB-S2 mediante un ADALM-PLUTO SDR y un amplificador de potencia, en la banda de radioaficionados de 1240~MHz. Ambos enlaces usan antenas monopolo, que mantienen la cobertura aunque el payload gire (Secciones~\ref{telemetruxeda}, \ref{video} y~\ref{antenas-transmisiuxf3n-de-video-y-telemetruxeda}).
 
@@ -1143,7 +1143,7 @@ Otros proyectos de globos estratosféricos también registraron distancias recor
 
 \subsection{Selección de bandas}\label{banda}
 
-Una vez que se resolvió la distancia de transmisión, se determinó la banda que se utilizará para transmitir. Los enlaces son unidireccionales, desde la sonda hasta la superficie terrestre. Como se mencionó antes, los módulos LoRa operan en las bandas ISM de 433, 868 o 915 MHz. Como es muy importante asegurar que la telemetría llegue a la estación terrena, se seleccionó la banda de 433 mhz por tener la mayor propagación.
+Una vez que se resolvió la distancia de transmisión, se determinó la banda que se utilizará para transmitir. Los enlaces son unidireccionales, desde la sonda hasta la superficie terrestre. Como se mencionó antes, los módulos LoRa operan en las bandas ISM de 433, 868 o 915 MHz. Como es muy importante asegurar que la telemetría llegue a la estación terrena, se seleccionó la banda de 433 MHz por tener la mayor propagación.
 
 Según el Reglamento del Servicio de Radioaficionados \cite{ref41} las bandas de ATV son las siguientes:
 
@@ -1700,24 +1700,24 @@ Para transmitir el video, se adquirió un ADALM-PLUTO SDR ya que todas las opcio
 
 \subsubsection{Amplificador de Potencia}\label{amplificador-de-potencia-1}
 
-En principio se decidió poner dos RF2126 en serie con 6 dBm de potencia de entrada para que salgan aproximadamente 30 dBm. Se utilizó un medidor de potencia para verificar la ganancia y resultó que para 1240 mhz, solo sumaba 10 dB de ganancia. Además, uno de los que recibió estaba roto. A partir de esto, se decidió invertir en un amplificador con una ganancia de aproximadamente 20 dB y P1dB de 20 dBm, de un proveedor confiable, para ponerlo antes del RF2126. Así llegar a transmitir con aproximadamente 30 dBm. Entonces, se adquirió el amplificador de potencia ZX60-V63+. La Figura~\ref{fig:amplificadores-potencia} muestra ambos amplificadores y la Tabla~\ref{tab:amplificadores-potencia} compara sus especificaciones.
+En principio se decidió poner dos RF2126 en serie con 6 dBm de potencia de entrada para que salgan aproximadamente 30 dBm. Se utilizó un medidor de potencia para verificar la ganancia y resultó que para 1240 MHz, solo sumaba 10 dB de ganancia. Además, uno de los que recibió estaba roto. A partir de esto, se decidió invertir en un amplificador con una ganancia de aproximadamente 20 dB y P1dB de 20 dBm, de un proveedor confiable, para ponerlo antes del RF2126. Así llegar a transmitir con aproximadamente 30 dBm. Entonces, se adquirió el amplificador de potencia ZX60-V63+. La Figura~\ref{fig:amplificadores-potencia} muestra ambos amplificadores y la Tabla~\ref{tab:amplificadores-potencia} compara sus especificaciones.
 
 \begin{figure}[H]
     \centering
     \begin{subfigure}[b]{0.33\linewidth}
     \centering
     \includegraphics[height=4.5cm]{./imagenes/image26.jpg}
-    \caption{}
+    \caption{RF2126.}
     \label{fig:amplificador-potencia}
     \end{subfigure}
     \hspace{1cm}
     \begin{subfigure}[b]{0.42\linewidth}
     \centering
     \includegraphics[trim=15 33 23 54,clip,height=4.5cm]{./imagenes/image78.png}
-    \caption{}
+    \caption{ZX60-V63+.}
     \label{fig:amplificador-potencia-zx60-v63}
     \end{subfigure}
-    \caption{Amplificadores de potencia. (a) RF2126 y (b) ZX60-V63+.}
+    \caption{Amplificadores de potencia.}
     \label{fig:amplificadores-potencia}
 \end{figure}
 
@@ -1772,21 +1772,7 @@ Después de pruebas con el medidor de potencia, se descubrió que el amplificado
 
 \section{Antenas de transmisión}\label{antenas-transmisiuxf3n-de-video-y-telemetruxeda}
 
-El enlace es unidireccional, desde el globo hacia la estación terrena. En el globo, se determinó que la mejor opción es usar una antena de baja ganancia, específicamente un dipolo o monopolo. El globo gira y cambia de orientación constantemente, por lo que se necesita un patrón de radiación casi omnidireccional y ancho de haz amplio. Estas antenas son simples, muy livianas, baratas y confiables, permitiendo la comunicación sin necesidad de apuntamiento preciso \cite{ref2,ref44}.
-
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=3.3741in,keepaspectratio]{./imagenes/image77.png}
-    \caption{ZEPHYRUS X CubeSat Test Platform.\cite{ref44} }
-    \label{fig:zephyrus-x-cubesat-test-platform}
-\end{figure}
-
-
-
-
-
-Se prefirió un monopolo debido a la forma geométrica que tiene y su patron de radiacion que limita la radiación hacia el suelo, donde se encuentra la estación terrena. 
+El enlace es unidireccional, desde el globo hacia la estación terrena. En el globo, se determinó que la mejor opción es usar una antena de baja ganancia, específicamente un dipolo o monopolo. El globo gira y cambia de orientación constantemente, por lo que se necesita un patrón de radiación casi omnidireccional y ancho de haz amplio. Estas antenas son simples, muy livianas, baratas y confiables, permitiendo la comunicación sin necesidad de apuntamiento preciso \cite{ref2,ref44}. Se prefirió un monopolo debido a la forma geométrica que tiene y su patron de radiacion que limita la radiación hacia el suelo, donde se encuentra la estación terrena. 
 
 \subsection{Construcción}\label{construcciuxf3n}
 
@@ -1794,27 +1780,48 @@ Para construir los elementos radiadores de los monopolos, se adquirieron conecto
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=2.2351in,keepaspectratio]{./imagenes/image54.png}\includegraphics[width=2.7153in,keepaspectratio]{./imagenes/image25.png}
-    \caption{Conectores SMA.\cite{ref144}}
+    \begin{subfigure}[b]{0.40\linewidth}
+    \centering
+    \includegraphics[trim=5 26 10 36,clip,height=4.2cm]{./imagenes/image54.png}
+    \caption{}
+    \label{fig:conectores-sma-foto}
+    \end{subfigure}
+    \hspace{0.5cm}
+    \begin{subfigure}[b]{0.43\linewidth}
+    \centering
+    \includegraphics[trim=88 18 20 72,clip,height=4.2cm]{./imagenes/image25.png}
+    \caption{}
+    \label{fig:conectores-sma-plano}
+    \end{subfigure}
+    \caption{Conectores SMA \cite{ref144}. (a) Conectores y (b) plano con sus dimensiones.}
     \label{fig:conectores-sma}
 \end{figure}
-
 
 Para ensamblar, se cortó un pedazo de alambre de cobre, se redujo una parte de la punta y se insertó en la clavija del conector utilizando estaño. 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=1.6019in,keepaspectratio]{./imagenes/image67.png}\includegraphics[width=3.6823in,keepaspectratio]{./imagenes/image73.png}
-    \caption{Primeras versiones de antenas de telemetría y video.}
+    \begin{subfigure}[t]{0.22\linewidth}
+    \centering
+    \includegraphics[height=4.5cm]{./imagenes/image67.png}
+    \caption{}
+    \label{fig:soldadura-radiales}
+    \end{subfigure}
+    \hspace{0.5cm}
+    \begin{subfigure}[t]{0.42\linewidth}
+    \centering
+    \includegraphics[height=4.5cm]{./imagenes/image73.png}
+    \caption{}
+    \label{fig:antenas-telemetria-video}
+    \end{subfigure}
+    \caption{Primeras versiones de antenas de telemetría y video. (a) Soldadura de los radiales de la antena de telemetría y (b) antena de telemetría monopolo con radiales, a la izquierda, y antena de video con plano de tierra, a la derecha.}
     \label{fig:primeras-versiones-antenas}
 \end{figure}
 
 
+Para la antena de 433 MHz, se requirió una antena de aproximadamente 17 cm. Hacer un plano de tierra con una plancha metálica no es posible debido al tamaño, el peso y el espacio que ocupa. Se decidió que la mejor opción es utilizar radiales.
 
-
-Para la antena de 433 mhz, se requirió una antena de aproximadamente 17 cm. Hacer un plano de tierra con una plancha metálica no es posible debido al tamaño, el peso y el espacio que ocupa. Se decidió que la mejor opción es utilizar radiales.
-
-Para construir los radiales de la antena de 433 mhz se tuvo que realizar varias iteraciones. Para la primera se cortó una arandela de cobre y se le soldaron 4 radiales. Al usar cobre de 1 mm de diámetro, los radiales eran fáciles de flexionar y la soldadura no quedaba muy resistente, por lo que se rompía fácilmente. Para hacer los radiales más robustos, se cortó una arandela cuadrada y se le soldaron alambres de cobre de 2 mm de diámetro. Con esto resolvimos la flexibilidad de los radiales, pero las soldaduras seguían siendo poco resistentes.
+Para construir los radiales de la antena de 433 MHz se tuvo que realizar varias iteraciones. Para la primera se cortó una arandela de cobre y se le soldaron 4 radiales. Al usar cobre de 1 mm de diámetro, los radiales eran fáciles de flexionar y la soldadura no quedaba muy resistente, por lo que se rompía fácilmente. Para hacer los radiales más robustos, se cortó una arandela cuadrada y se le soldaron alambres de cobre de 2 mm de diámetro. Con esto resolvimos la flexibilidad de los radiales, pero las soldaduras seguían siendo poco resistentes.
 
 Para la última iteración se soldaron los segmentos de alambre de cobre de 2 mm con terminales de bronce. Después, se soldaron tornillos sobre las puntas de la arandela cuadrada de cobre y se colocaron los terminales con los radiales sobre y se reforzó con más estaño. De esta manera se logró construir radiales que no sean fáciles de desprender de la arandela.
 
@@ -1827,34 +1834,51 @@ Para la última iteración se soldaron los segmentos de alambre de cobre de 2 mm
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=2.0208in,keepaspectratio]{./imagenes/image61.png}\includegraphics[width=1.4870in,keepaspectratio]{./imagenes/image83.png}
-    \caption{Version final de los radiales de la antena de telemetría.}
+    \begin{subfigure}[b]{0.32\linewidth}
+    \centering
+    \includegraphics[height=4.5cm]{./imagenes/image61.png}
+    \caption{}
+    \label{fig:radiales-vista-superior}
+    \end{subfigure}
+    \hspace{0.5cm}
+    \begin{subfigure}[b]{0.24\linewidth}
+    \centering
+    \includegraphics[height=4.5cm]{./imagenes/image83.png}
+    \caption{}
+    \label{fig:radiales-vista-inferior}
+    \end{subfigure}
+    \caption{Versión final de los radiales de la antena de telemetría. (a) Vista superior y (b) vista inferior.}
     \label{fig:version-final-radiales-telemetria}
 \end{figure}
 
 
-Formula de la relación entre la potencia reflejada y la potencia transmitida en función del ROE:
+Para verificar el acoplamiento de la antena de telemetría se midió su relación de onda estacionaria (ROE, o SWR por sus siglas en inglés) utilizando un analizador vectorial de redes (VNA). A partir de la ROE se puede calcular qué fracción de la potencia transmitida se refleja de vuelta hacia el transmisor
+\begin{equation}
+  P_{\text{reflejada}} = P_{\text{transmitida}} \left( \frac{\text{ROE} - 1}{\text{ROE} + 1} \right)^{2}.
+  \label{eq:potencia-reflejada}
+\end{equation}
 
-\(P_{Reflejada\ } = \ P_{Transmitida}\ .\ {(\frac{ROE\  - \ 1}{ROE\  + \ 1})}^{2}\)
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=3.5871in,keepaspectratio]{./imagenes/image41.png}
-    \caption{Acopamiento de la antena de telemetría.}
+    \caption{Acoplamiento de la antena de telemetría medido con el VNA.}
     \label{fig:acopamiento-antena-telemetria}
 \end{figure}
 
-Con un SWR de 1.29 se refleja aproximadamente solo 1.62\% de la señal, lo cual indica un buen acoplamiento.
+La Figura~\ref{fig:acopamiento-antena-telemetria} muestra la medición obtenida con el VNA. Con un SWR de 1.29 se refleja aproximadamente solo 1.62\% de la señal, lo cual indica un buen acoplamiento.
+
+
+En relación a la antena de 1240 MHz, al principio se quiso construir aprovechando la cara inferior de la estructura. Para hacer el plano de tierra se cortó la base de 14x14 cm de aluminio y se realizó un orificio en el medio.
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=2.2117in,keepaspectratio]{./imagenes/image29.png}
-    \caption{Cortando plano de tierra antena de video.}
-    \label{fig:cortando-plano-tierra-antena-video}
+  \centering
+  \includegraphics[width=1.3in,keepaspectratio]{./imagenes/image29.png}
+  \caption{Cortando plano de tierra antena de video.}
+  \label{fig:cortando-plano-tierra-antena-video}
 \end{figure}
 
-
-En relación a la antena de 1240 mhz, al principio se quiso construir aprovechando la cara inferior de la estructura. Para hacer el plano de tierra se cortó la base de 14x14 cm de aluminio y se realizó un orificio en el medio.
+Para esta antena, se verificó su acoplamiento y dieron valores aceptables, pero mejorables. Con un SWR de 1.91 se refleja aproximadamente 9\% de la potencia.
 
 \begin{figure}[H]
     \centering
@@ -1864,15 +1888,25 @@ En relación a la antena de 1240 mhz, al principio se quiso construir aprovechan
 \end{figure}
 
 
-Se verificó su acoplamiento y dieron valores aceptables, pero mejorables. Con un SWR de 1.91 se refleja aproximadamente 9\% de la potencia.
-
-Se terminó decidiendo que la antena de video se construyera con radiales debido a la flexibilidad que tiene para buscar el mejor acoplamiento posible y maximizar los valores del enlace con los recursos que se tiene.
+Finalmente, se decidió que las antena de video se construyera con radiales debido a la flexibilidad que tiene para buscar el mejor acoplamiento posible y maximizar los valores del enlace con los recursos que se tiene.
 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=2.2087in,keepaspectratio]{./imagenes/image22.png}\includegraphics[width=2.4501in,keepaspectratio]{./imagenes/image28.png}
-    \caption{Radiales de la antena de video.}
+    \begin{subfigure}[b]{0.36\linewidth}
+    \centering
+    \includegraphics[height=4.5cm]{./imagenes/image28.png}
+    \caption{}
+    \label{fig:radiales-video-vista-superior}
+    \end{subfigure}
+    \hspace{0.5cm}
+    \begin{subfigure}[b]{0.32\linewidth}
+    \centering
+    \includegraphics[height=4.5cm]{./imagenes/image22.png}
+    \caption{}
+    \label{fig:radiales-video-vista-inferior}
+    \end{subfigure}
+    \caption{Radiales de la antena de video. (a) Vista superior y (b) vista inferior.}
     \label{fig:radiales-antena-video}
 \end{figure}
 
@@ -1889,16 +1923,26 @@ Para construir la segunda versión de la antena de video, se implementó el mism
 
 Con esta nueva versión, se logró mejorar el acoplamiento significativamente. Se pasó de tener una antena que refleja el 9\% de la potencia incidente, a tener una que solo refleja aproximadamente 3\%.
 
-\textbf{5.2 Ubicación}
+\subsection{Ubicación}\label{ubicacion-antenas}
 
-Usando la segunda versión de los radiales, se verificó el efecto que tiene la estructura metálica del payload sobre las antenas. En primer lugar se verificó la posibilidad de tener la antena de telemetría colineal a la de video.
+Para definir dónde ubicar las antenas en el payload, se verificó el efecto que tiene la estructura metálica sobre ellas. Las pruebas se hicieron primero con la antena de telemetría con radiales y la antena de video con plano de tierra. Para esta última, la carcasa de aluminio del payload se diseñó de forma que una de sus tapas funcionara como plano de tierra. En primer lugar se verificó la posibilidad de tener la antena de telemetría colineal a la de video.
 
 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=2.4285in,keepaspectratio]{./imagenes/image48.png}\includegraphics[width=3.3589in,keepaspectratio]{./imagenes/image91.png}
-    \caption{Prueba de acoplamiento con antenas colineales.}
+    \begin{subfigure}[b]{0.35\linewidth}
+    \centering
+    \includegraphics[height=3.9cm]{./imagenes/image48.png}
+    \caption{}
+    \end{subfigure}
+    \hspace{0.3cm}
+    \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[height=3.9cm]{./imagenes/image91.png}
+    \caption{}
+    \end{subfigure}
+    \caption{Prueba de acoplamiento con antenas colineales. (a) Disposición de las antenas y (b) medición con el VNA.}
     \label{fig:acopamiento-antenas-colineales}
 \end{figure}
 
@@ -1907,8 +1951,18 @@ Según el resultado del VNA, tenerlas cerca, con el coaxial de telemetría pegad
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=2.6413in,keepaspectratio]{./imagenes/image30.png}\includegraphics[width=3.1461in,keepaspectratio]{./imagenes/image69.png}
-    \caption{Prueba de acoplamiento con antenas separadas.}
+    \begin{subfigure}[b]{0.42\linewidth}
+    \centering
+    \includegraphics[height=3.9cm]{./imagenes/image30.png}
+    \caption{}
+    \end{subfigure}
+    \hspace{0.3cm}
+    \begin{subfigure}[b]{0.5\linewidth}
+    \centering
+    \includegraphics[height=3.9cm]{./imagenes/image69.png}
+    \caption{}
+    \end{subfigure}
+    \caption{Prueba de acoplamiento con antenas separadas. (a) Disposición de las antenas y (b) medición con el VNA.}
     \label{fig:acopamiento-antenas-separadas}
 \end{figure}
 
@@ -1920,8 +1974,18 @@ Se movió de lugar la antena de telemetría para evaluar qué otra posición pue
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=2.4983in,keepaspectratio]{./imagenes/image16.png}\includegraphics[width=3.2891in,keepaspectratio]{./imagenes/image13.png}
-    \caption{Acoplamiento de la antena de telemetria separada de la carcasa.}
+    \begin{subfigure}[b]{0.36\linewidth}
+    \centering
+    \includegraphics[height=3.9cm]{./imagenes/image16.png}
+    \caption{}
+    \end{subfigure}
+    \hspace{0.3cm}
+    \begin{subfigure}[b]{0.46\linewidth}
+    \centering
+    \includegraphics[height=3.9cm]{./imagenes/image13.png}
+    \caption{}
+    \end{subfigure}
+    \caption{Acoplamiento de la antena de telemetría separada de la carcasa. (a) Disposición de la antena y (b) medición con el VNA.}
     \label{fig:acopamiento-antena-telemetria-separada-carcasa}
 \end{figure}
 
@@ -1930,17 +1994,28 @@ También se verificó la antena de telemetría, sin tener la estructura de alumi
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=2.5466in,keepaspectratio]{./imagenes/image47.png}\includegraphics[width=3.2408in,keepaspectratio]{./imagenes/image71.png}
-    \caption{Acoplamiento de la antena de telemetría con la carcasa cerca.}
+    \begin{subfigure}[b]{0.42\linewidth}
+    \centering
+    \includegraphics[height=3.9cm]{./imagenes/image47.png}
+    \caption{}
+    \end{subfigure}
+    \hspace{0.3cm}
+    \begin{subfigure}[b]{0.53\linewidth}
+    \centering
+    \includegraphics[height=3.9cm]{./imagenes/image71.png}
+    \caption{}
+    \end{subfigure}
+    \caption{Acoplamiento de la antena de telemetría con la carcasa cerca. (a) Disposición de la antena y (b) medición con el VNA.}
     \label{fig:acopamiento-antena-telemetria-carcasa}
 \end{figure}
 
 
 Por último, se acercó la estructura de aluminio al costado de la antena de telemetría y se verificó que el acoplamiento no empeora significativamente. Además, como las dos antenas operan en bandas diferentes, la potencia que transmite una no afecta la señal de la otra.
 
-\section{Hardware y software a bordo}\label{payload}
+Finalmente, la antena de video se construyó con radiales en lugar de usar la tapa de la carcasa como plano de tierra, por lo que ya no tenía que ubicarse en esa tapa. A partir de los resultados de las pruebas, se decidió colocar ambas antenas a los costados de la caja, separadas entre sí.
 
-\subsection{Hardware}\label{hardware-a-bordo}
+\newpage
+\section{Implementación del hardware}\label{payload}
 
 \begin{figure}[H]
     \centering
@@ -1949,7 +2024,7 @@ Por último, se acercó la estructura de aluminio al costado de la antena de tel
     \label{fig:prototipo-sensor-telemetria}
 \end{figure}
 
-\subsubsection{Arquitectura de comunicación}\label{arquitectura-de-comunicaciuxf3n}
+\subsection{Arquitectura de comunicación}\label{arquitectura-de-comunicaciuxf3n}
 
 El payload está compuesto por dos placas: la placa principal y la placa de alimentación.
 
@@ -1966,7 +2041,7 @@ El payload está compuesto por dos placas: la placa principal y la placa de alim
 
 Para vincular los distintos periféricos con los pines GPIO de la placa se emplea una GPIO breakout board, lo que permite distribuir de forma ordenada las conexiones hacia los diferentes módulos. Las componentes conectados a la placa principal junto a su funcion y el detalle de conexiones se encuentran a continuacion.
 
-\paragraph*{U-Blox NEO-6M}\phantomsection\label{u-blox-neo-6m}
+\subsubsection*{U-Blox NEO-6M}\phantomsection\label{u-blox-neo-6m}
 
 El módulo GPS U-Blox NEO-6M se encarga de recibir las coordenadas de posición del payload durante el vuelo. Se comunica con la Raspberry Pi mediante el protocolo UART0, disponible en los pines GPIO 14 y 15 (RXD0/TXD0).
 
@@ -2114,7 +2189,7 @@ La placa cuenta con dos terminales borne que conectan la placa de alimentación 
 
 Además de los módulos anteriores, el payload incorpora un Pluto SDR, utilizado como radio para la transmisión de video. Este dispositivo se conecta a la Raspberry Pi mediante USB. La Raspberry Pi Camera se conecta por el puerto CSI, sin usar pines GPIO del header.
 
-\subsubsection{Sistema de liberación del globo (quematanza)}\label{sistema-de-liberacion-del-globo}
+\subsection{Sistema de liberación del globo (quematanza)}\label{sistema-de-liberacion-del-globo}
 
 En caso de que la carga útil detecte que sale de la zona permitida o el vuelo cumplió su tiempo máximo, se implementó un sistema de corte, utilizados en proyectos anteriores como {[}Ur06{]} y {[}CFL09{]}, en donde se usa un filamento de nicrom, que calentándose corta la tanza a la cual está atada el globo estratosférico, liberándolo y comenzando el descenso.
 
@@ -2131,7 +2206,7 @@ El MOSFET actúa como un interruptor controlado por voltaje. Cuando el voltaje e
 
 El gate del MOSFET se conecta a un pin GPIO de la Raspberry Pi a través de una resistencia serie de 1 kΩ. Dado que el gate se comporta como un capacitor, cada conmutación del GPIO produciría un pico de corriente elevado para cargarlo o descargarlo. Esta resistencia limita dicho pico a aproximadamente 3,3 mA, valor inferior a la corriente que puede entregar un pin GPIO, protegiendo así a la Raspberry Pi y amortiguando posibles oscilaciones en la línea del gate. Entre el gate y GND se ubica una resistencia de pull-down de 10 kΩ, cuya función es definir el estado del gate cuando el GPIO no lo está controlando. Cuando el GPIO fuerza 3,3 V, el gate alcanza aproximadamente 3 V según el divisor formado por ambas resistencias, lo que asegura el encendido del MOSFET con un consumo en el pin de apenas 0,3 mA. En operación normal el GPIO permanece en nivel bajo y el filamento no conduce corriente. Cuando el software de vuelo determina que debe realizarse el corte, pone el GPIO en nivel alto. El MOSFET pasa a conducir y cierra el circuito batería--filamento--drain--source--GND. La corriente calienta el filamento hasta fundir la cuerda, liberando la carga útil.
 
-\subsubsection{Watchdog}\label{watchdog}
+\subsection{Watchdog}\label{watchdog}
 
 El watchdog es un circuito independiente que vigila a la Raspberry Pi 5 durante el vuelo. La Raspberry Pi le envía una señal periódica, el latido. Si el latido se corta porque la Raspberry Pi quedó en standby, el watchdog la vuelve a encender.
 
@@ -2165,9 +2240,9 @@ Si el latido se corta, el primer pulso llega a los 2 minutos aproximadamente, po
 
 Si en cambio la Raspberry Pi arranca y manda aunque sea un latido, $C_1$ vuelve a 0~V y, si el latido se corta de nuevo, el siguiente pulso vuelve a tardar unos 2 minutos. Para que el ruido no provoque pulsos falsos, el circuito lleva un capacitor cerámico de 100~nF entre el pin 8 y GND, pegado al chip, y uno de 10~nF en el pin 5.
 
-\subsection{Software}\label{software-a-bordo}
+\section{Implementación del software}\label{software-a-bordo}
 
-\subsubsection{Arquitectura general}\label{arquitectura-de-software}
+\subsection{Arquitectura general}\label{arquitectura-de-software}
 
 El firmware engloba los subsistemas de adquisición de telemetría, transmisión de telemetría a la estación terrena, transmisión de video a la estación terrena, control del mecanismo de liberación de globo (paracaídas/corte), lógica de modos de operación, almacenamiento local de telemetría, información de vuelo y video, y gestión de energía y batería. Todo esto siendo lo más tolerante a fallos posible.
 
@@ -2226,9 +2301,9 @@ Después hay dos subprocesos externos, que los lanza el Video Thread con la libr
   dvbs2-tx: alimenta el ADALM-Pluto SDR para el downlink DVB-S2.
 \end{itemize}
 
-\subsubsection{Hilos}\label{hilos}
+\subsection{Hilos}\label{hilos}
 
-\paragraph{Sensor Thread - Adquisición de Telemetría}\label{sensor-thread---adquisiciuxf3n-de-telemetruxeda}
+\subsubsection{Sensor Thread - Adquisición de Telemetría}\label{sensor-thread---adquisiciuxf3n-de-telemetruxeda}
 
 El Sensor Thread es el responsable de llamar a Sensor Reader, la clase que expone los servicios de inicializar los sensores, leer un ciclo completo de mediciones y liberar el hardware en caso de reinicio o finalización de la adquisición de telemetría. Cada 5 segundos, a la que llamamos frecuencia de adquisición, el hilo obtiene los valores de los sensores, arma con esos datos una línea de telemetría y la guarda en el almacenamiento local. Al armar el paquete, el Sensor Thread también le pide al Control Thread su estado actual (fase de vuelo y si se está transmitiendo video) y lo incluye como dos campos adicionales del paquete. Si algún valor no está disponible en el momento de armar el paquete, ese campo queda vacío y el paquete se arma igual, sin interrumpirse.
 
@@ -2269,7 +2344,7 @@ El Sensor Thread obtiene los datos del INA226 a través de dos métodos: get\_vo
 
 La carga de cada ciclo se envía al Control Thread, que la suma al total acumulado. Ese total se guarda en el estado de vuelo, por lo que no se pierde si la Raspberry Pi se reinicia, y cuenta la carga consumida desde el primer arranque del payload. El paquete incluye el último voltaje medido y la carga total acumulada, y es el mismo que se guarda en disco y se transmite por LoRa.
 
-\paragraph{Telemetry Thread - Transmisión LoRa}\label{telemetry-thread---transmisiuxf3n-lora}
+\subsubsection{Telemetry Thread - Transmisión LoRa}\label{telemetry-thread---transmisiuxf3n-lora}
 
 El Telemetry Thread es el responsable de llamar a LoRa Sender, la clase que expone los servicios de inicializar el módulo EBYTE LoRa E22-400T22S, transmitir un paquete y reiniciar el módulo LoRa en caso de que deje de responder. El hilo consume el paquete publicado en la cola por el Sensor Thread y lo transmite por LoRa cada 10 segundos, intervalo al que llamamos frecuencia de transmisión. Para cada envío se arma la trama de telemetría con las últimas lecturas de los sensores disponibles. El armado de la trama se describe en la Tabla~\ref{tab:trama-telemetria}.
 
@@ -2277,7 +2352,7 @@ Al arrancar, el módulo se reinicia físicamente con el pin RST (Reset) para que
 
 Para asegurar la integridad de la trama, cada campo se formatea y se compara con su largo máximo. Si un valor falta, no se puede formatear o no entra en su largo, el campo se envía vacío. Así la trama mantiene siempre los 13 campos en el mismo orden y nunca supera los 89 bytes.
 
-\paragraph{Video Thread - Captura y Transmisión de Video}\label{video-thread---captura-y-transmisiuxf3n-de-video}
+\subsubsection{Video Thread - Captura y Transmisión de Video}\label{video-thread---captura-y-transmisiuxf3n-de-video}
 
 Este hilo es responsable de controlar los módulos necesarios para la filmación y transmisión de video.
 
@@ -2312,7 +2387,7 @@ El subproceso de transmisión es dvbs2-tx, que recibe el flujo MPEG-TS por stdin
 
 Si la cámara falla o corta el stream, el Video Thread la vuelve a abrir a los 5 s y sigue escribiendo a continuación en el mismo archivo, por lo que no se pierde lo ya grabado. Si falla el subproceso de transmisión, se vuelve a lanzar cada 5 s mientras la flag de transmisión siga encendida.
 
-\paragraph{Control Thread}\label{control-thread}
+\subsubsection{Control Thread}\label{control-thread}
 
 Este módulo es el componente responsable de gestionar los cambios de estado y las decisiones operativas en función del tiempo de vuelo y de las variables del payload (posición, altura, velocidad y consumo).
 
@@ -2433,11 +2508,11 @@ Decidimos activar el módulo NB-IoT a los 1000 metros, ya que demora tiempo (ent
 
 Después de llegar a tierra, el dispositivo continúa enviando cada 10 minutos hasta recuperarlo o se agote la batería. Puede llegar a pasar que continúe cambiando su ubicación si alguien o algo lo mueve. Por lo tanto es necesario seguir recibiendo la ubicación hasta encontrarlo. Gracias al buen link budget de NB-IoT, aunque quede en un monte o en un valle, hay muchas chances de obtener señal.
 
-\subsubsection{Almacenamiento Local}\label{almacenamiento-local}
+\subsection{Almacenamiento Local}\label{almacenamiento-local}
 
 El payload guarda en disco dos tipos de información, según si cambian o no entre reinicios: los datos de sesión (uno por arranque) y el estado de vuelo (persistente, único para todo el vuelo).
 
-\paragraph*{Datos de sesión}\phantomsection\label{datos-de-sesiuxf3n}
+\subsubsection*{Datos de sesión}\phantomsection\label{datos-de-sesiuxf3n}
 
 Cada arranque del sistema genera un conjunto nuevo de tres archivos, todos identificados con el mismo identificador de sesión.
 
@@ -2450,21 +2525,21 @@ Cada arranque del sistema genera un conjunto nuevo de tres archivos, todos ident
   \textbf{Video}: Guarda el stream de video continuo de la cámara a medida que la cámara va entregando cada bloque de datos en formato TS. La grabación continúa incluso si el enlace de trasmicion está apagado.
 \end{itemize}
 
-\paragraph*{Estado de vuelo}\phantomsection\label{estado-de-vuelo}
+\subsubsection*{Estado de vuelo}\phantomsection\label{estado-de-vuelo}
 
 A diferencia de los tres anteriores, este archivo es único y persiste entre reinicios: no se crea uno nuevo por sesión, sino que se actualiza sobre el mismo archivo durante todo el vuelo. La escritura es atómica, se escribe primero una copia temporal, se fuerza su escritura física a disco, y recién entonces se reemplaza el archivo definitivo. Esto garantiza que un corte de energía a mitad de la escritura nunca deja un archivo corrupto.
 
 El archivo guarda la fase de vuelo, el estado de la transmisión de video, los timestamps de lanzamiento, de inicio del descenso y de inicio del video, las altitudes de lanzamiento y máxima, si ya se accionó la liberación del globo, si ya terminó la transmisión de video y la carga acumulada de la batería. Al arrancar, el Control Thread lo lee y continúa desde ese estado. Si la Raspberry Pi se reinició mientras transmitía video, la transmisión se retoma y su duración se sigue contando desde el inicio original.
 
-\subsubsection{Gestión de Energía y Apagado de Componentes}\label{gestiuxf3n-de-energuxeda-y-apagado-de-componentes}
+\subsection{Gestión de Energía y Apagado de Componentes}\label{gestiuxf3n-de-energuxeda-y-apagado-de-componentes}
 
 Para reducir el consumo durante el descenso se planteó apagar el ADALM-Pluto SDR. En un principio se utilizó la herramienta \texttt{uhubctl} para cortar su alimentación a través del puerto USB de la Raspberry Pi, pero luego se aisló la alimentación del Pluto de la Raspberry Pi, por lo que esta función se deshabilitó.
 
-\subsubsection{Arranque automático}\label{arranque-automatico}
+\subsection{Arranque automático}\label{arranque-automatico}
 
 Al encender la Raspberry Pi, el programa se lanza con un servicio de systemd, que lo vuelve a lanzar a los 5 s si termina por cualquier motivo. Antes de arrancar espera hasta 10 s a que el reloj se sincronice por NTP. Una vez en marcha, el Control Thread retoma el estado de vuelo guardado en disco.
 
-\subsubsection{Configuración Raspberry Pi}\label{configuraciuxf3n-raspberry-pi}
+\subsection{Configuración Raspberry Pi}\label{configuraciuxf3n-raspberry-pi}
 
 Para habilitar el uso de las interfaces UART, SPI e I2C se debe cambiar el archivo de configuración de la Raspi ``/boot/firmware/config.txt''.
 
@@ -2967,7 +3042,7 @@ Las dos antenas obtuvieron muy buenos acoplamientos, ambas reflejan menos del 1\
 \subsection{LNA y filtro pasa banda}\label{lna-filtro}
 \subsubsection{Amplificador de bajo ruido}\label{amplificador-de-bajo-ruido-1}
 
-El RTL-SDR tiene un piso de ruido típico entre 3 - 4 dB \cite{ref63}. Se adquiere el LNA SPF5189Z diseñado para operar entre 50MHz y 4000MHz. En 1240 mhz, el piso de ruido es de entre 0.6 (25°C) y 0.8 dB (85°C). La ganancia es ligeramente superior a 16 dB, dependiendo de la temperatura, y tiene una P1dB de 22.5 dBm \cite{ref64}.
+El RTL-SDR tiene un piso de ruido típico entre 3 - 4 dB \cite{ref63}. Se adquiere el LNA SPF5189Z diseñado para operar entre 50MHz y 4000MHz. En 1240 MHz, el piso de ruido es de entre 0.6 (25°C) y 0.8 dB (85°C). La ganancia es ligeramente superior a 16 dB, dependiendo de la temperatura, y tiene una P1dB de 22.5 dBm \cite{ref64}.
 
 El efecto que tiene el LNA es el siguiente:
 
@@ -2978,7 +3053,7 @@ El efecto que tiene el LNA es el siguiente:
 \subsubsection{Filtro pasa banda}\label{filtro-pasa-banda}
 Para rechazar interferencias fuera de banda, evitar saturación e intermodulación, y limitar el ruido. Se adquirió el filtro pasabanda ZX75BP-1205-S+ de MiniCircuits:
 \begin{itemize}
-    \item Banda: 1155 -1255 Mhz
+    \item Banda: 1155 -1255 MHz
     \item Máxima potencia de entrada: 10 W
     \item Impedancia: 50 ohm
 \end{itemize}
@@ -3005,7 +3080,7 @@ Para recibir el video, se evaluaron varias opciones. \cite{ref49} compara distin
 
 El RTL-SDR ha sido utilizado como receptor de video digital en diversos proyectos experimentales. El proyecto OH3VHH-1 recibió transmisiones DVB-S1 desde un globo estratosférico \cite{ref51}, el Horus Project empleó RTL-SDR para la recepción de DATV de gran altitud \cite{ref52}, y radioaficionados utilizaron este mismo dispositivo para recibir las transmisiones DVB-S de la Estación Espacial Internacional (ISS) \cite{ref53}.
 
-Se adquirió un RTL-SDR V3 por su muy bajo costo comparado con las otras opciones. Además, su ancho de banda de operación estable de 2.56 Mhz es ideal para lo que requerimos para el video. También cuenta con una comunidad muy amplia y mucha documentación disponible.
+Se adquirió un RTL-SDR V3 por su muy bajo costo comparado con las otras opciones. Además, su ancho de banda de operación estable de 2.56 MHz es ideal para lo que requerimos para el video. También cuenta con una comunidad muy amplia y mucha documentación disponible.
 
 El receptor de telemetría es el mismo módulo EBYTE LoRa E22-400T22S. 
 
@@ -3120,7 +3195,7 @@ Utilizando un medidor de potencia, se verificó la potencia con la que salía la
 
 
 
-Se realizó una prueba de larga distancia preliminar en el pasillo de la universidad con línea directa. La señal que salía del transmisor tenía una potencia de entre 0 y 1 dBm. Simulando una atenuación inicial de aproximadamente 30 dB. Entre el transmisor y el receptor habían aproximadamente 65 metros, por lo que en 1240 mhz suma 70 dB de atenuación. Del lado del receptor se conectaron atenuadores pasivos entre la antena y el LNA. Se tenía un atenuador de 10 dB y otros dos de 20 dB. Se logró recibir video teniendo una atenuación total de 150 dB, pero se observó una pérdida notoria en los fotogramas. A medida que se retiran los atenuadores, disminuyen las pérdidas.
+Se realizó una prueba de larga distancia preliminar en el pasillo de la universidad con línea directa. La señal que salía del transmisor tenía una potencia de entre 0 y 1 dBm. Simulando una atenuación inicial de aproximadamente 30 dB. Entre el transmisor y el receptor habían aproximadamente 65 metros, por lo que en 1240 MHz suma 70 dB de atenuación. Del lado del receptor se conectaron atenuadores pasivos entre la antena y el LNA. Se tenía un atenuador de 10 dB y otros dos de 20 dB. Se logró recibir video teniendo una atenuación total de 150 dB, pero se observó una pérdida notoria en los fotogramas. A medida que se retiran los atenuadores, disminuyen las pérdidas.
 
 \subsection{Simulación con separación de 2,5 km}\label{simulaciuxf3n-larga-distancia-con-separaciuxf3n-de-2.5-km}
 
@@ -3185,7 +3260,7 @@ Para el enlace de video, se tenían 112.58 dB de atenuación de espacio libre. S
   \item El paracaídas funcionó, pero más rápido de lo previsto. Tras el estallido cayó a más de -53,4 m/s y se fue frenando hasta -7,7 m/s por debajo de los 3 km. Se apuntó a unos 5 m/s al tocar tierra.
   \item Las medidas del sensor de temperatura sufrieron por sesgo térmico. La tropopausa aparece cerca de 11,5 km, pero el mínimo medido fue -36,1 °C cuando debería de registrar temperaturas de entre -50 y -75 °C. La resistencia PT100 se pudo haber calentado por radiación solar y calor de los cables que estaban adentro de la carcasa. La poca densidad de aire también afecta las lecturas.
   \item El aislamiento de la caja funcionó ya que la temperatura interior mínima registrada fue de -3.3 °C, aunque las muestras también pueden ser afectadas por la baja densidad de aire.
-  \item El RSSI en 433 mhz cae aproximadamente 20 dB por cada década de distancia, coherente con el modelo de espacio libre. Los puntos se apartan de la recta solo 2,4 dB, lo que indica visión directa limpia, casi sin rebotes ni desvanecimientos, es decir, la cadena de RF de telemetría (antenas, cables, conectores) funcionó bien. 
+  \item El RSSI en 433 MHz cae aproximadamente 20 dB por cada década de distancia, coherente con el modelo de espacio libre. Los puntos se apartan de la recta solo 2,4 dB, lo que indica visión directa limpia, casi sin rebotes ni desvanecimientos, es decir, la cadena de RF de telemetría (antenas, cables, conectores) funcionó bien. 
   \begin{center}
     \begin{tabular}{|l|c|c|}
       \hline
