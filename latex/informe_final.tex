@@ -3856,21 +3856,37 @@ Hosting del dashboard (Google Cloud) & 46 & 2~\% \\
 \newpage
 \section{Conclusiones y trabajo futuro}\label{conclusiones}
 
+\subsection{Conclusiones}\label{conclusiones-proyecto}
 
+En este proyecto se diseñó, construyó y lanzó un sistema completo para transmitir telemetría y video desde un globo estratosférico hasta una estación terrena, con un presupuesto menor a USD 2.500. El globo alcanzó los 30.433~m de altura, el payload se recuperó después del aterrizaje y los datos de todo el vuelo quedaron disponibles tanto en la estación terrena como en el almacenamiento local. El proyecto abarcó todas las etapas de una misión de este tipo. El estudio de los fundamentos, el diseño de los enlaces, la integración del hardware y el software, las pruebas, la gestión de los permisos y la operación del lanzamiento y la recuperación.
 
-\subsection{Trabajo Futuro}
+El enlace de telemetría cumplió con su objetivo. Se recibió el 93,3~\% de las tramas transmitidas. El RSSI disminuyó unos 20~dB por década de distancia, en línea con el modelo de espacio libre utilizado en el link budget. Esto valida el diseño del enlace y la elección de LoRa en 433~MHz. Con un transmisor de bajo consumo y antenas construidas por el equipo, fue posible mantener la comunicación durante prácticamente todo el vuelo.
+
+El enlace de video, en cambio, no logró transmitir en tiempo real durante el vuelo, a pesar de haber funcionado correctamente en todas las pruebas previas y en la prueba posterior al lanzamiento. La cámara y el software funcionaron durante todo el vuelo y el video quedó grabado de forma completa, incluidas las imágenes del horizonte desde la estratosfera. El análisis de la señal recibida indica que la falla seguramente estuvo en la cadena de RF. Es posible que una conexión se haya aflojado con el golpe del despegue. Esta experiencia muestra que, en un sistema que se lanza una sola vez, la robustez mecánica de cada conexión es tan importante como el diseño electrónico, y que las pruebas deben reproducir también las condiciones físicas del lanzamiento.
+
+El diseño del payload respondió a las condiciones de la estratosfera. La aislación térmica mantuvo el interior por encima de $-3{,}3$~°C, mientras el exterior registraba temperaturas muy por debajo de cero. El sistema de energía alimentó al payload durante todo el vuelo, y el watchdog volvió a encender la Raspberry Pi cada vez que se apagó, lo que confirma el valor de diseñar pensando en las fallas. Del mismo modo, los problemas detectados en el primer intento de lanzamiento permitieron corregir el diseño, separando la alimentación del PLUTO SDR, llevando el switch de encendido al exterior y desarrollando el watchdog. Estos cambios fueron determinantes para el éxito del segundo intento.
+
+La recuperación del payload demostró la importancia de contar con sistemas de localización redundantes e independientes. Aunque el módulo NB-IoT no logró conectarse a la red, la última posición recibida por LoRa permitió acotar la zona de búsqueda. Además, la radiosonda que transmitía por APRS permitió encontrar la ubicación exacta del payload.
+
+En cuanto a la organización, la planificación del proyecto desde el comienzo del año fue clave para cumplir con los plazos. El trabajo se organizó en etapas. Primero la investigación, luego la adquisición de los materiales, después la construcción del sistema junto con la obtención de los permisos y autorizaciones, a continuación los últimos ajustes y, finalmente, el lanzamiento. Además, la documentación se redactó a medida que se investigaba y se construía cada parte del sistema, lo que evitó perder información.
+
+Por otro lado, el proyecto no habría sido posible sin la colaboración de muchas personas e instituciones. La disposición a ayudar fue una constante. Docentes, radioaficionados, empresas y organismos aportaron su tiempo y su experiencia.
+ 
+Por último, el proyecto fue una experiencia de aprendizaje muy valiosa. Muchos de los conceptos teóricos vistos durante la carrera, como el link budget, las antenas o la propagación, cobraron un nuevo sentido al aplicarlos en el laboratorio y en un sistema real. Cada componente representó un desafío nuevo, pero el objetivo de llegar a la estratosfera mantuvo al equipo motivado en todo momento. Este proyecto deja como enseñanza que, con motivación y un buen equipo de trabajo, es posible enfrentar desafíos que al comienzo parecen muy lejanos.
+
+\subsection{Trabajo futuro}
+
+A partir de la experiencia del vuelo, se identifican las siguientes mejoras para futuras misiones:
+
 \begin{itemize}
-  \item Cambiar la Raspberry Pi 5 por un microcontrolador de menor consumo, tamaño y con capacidad de computo suficiente y necesario para el proyecto.
+  \item Ubicar el PT100 más alejado de la carcasa y protegido de la radiación solar directa, para que la medición no se vea afectada por el calor del interior del payload ni por el sol.
+  \item Evaluar otras alternativas al banco de pilas AA. Por ejemplo baterías recargables de alta capacidad aptas para bajas temperaturas. Diseñar desde el inicio líneas de alimentación independientes para cada subsistema, de forma que los picos de consumo de uno no afecten a los demás.
+  \item Fijar mecánicamente los cables y conectores de RF. Por ejemplo con sujeciones y fijador de roscas. También realizar ensayos de golpes y vibraciones antes del lanzamiento, para evitar que el despegue afecte el enlace de video.
+  \item Agregar una señal sonora y luminosa que se active al aterrizar, para facilitar la búsqueda en el terreno.
   \item Colgar el paracaídas desde el eje vertical del centro de masa para que el video no se vea torcido cuando se libere el globo.
-  \item Tener todos los sensores en una placa impresa, asi evitar malos contactos y mejorar la confiabilidad del sistema.
-  \item 
-  \item 
+  \item Rediseñar la sujeción de la cámara y de las piezas que la rodean, para evitar que se bloquee con golpes durante la liberación.
+  \item Reemplazar la Raspberry Pi 5 por un microcontrolador de menor consumo y tamaño, con la capacidad de cómputo necesaria para el proyecto. También integrar los sensores en una placa de circuito impreso para evitar malos contactos y mejorar la confiabilidad.
 \end{itemize}
-
-
-
-\pendiente{Conclusiones y trabajo futuro}
-
 
 \newpage
 \section*{Referencias y anexos}
