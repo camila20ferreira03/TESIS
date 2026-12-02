@@ -3536,18 +3536,9 @@ A su vez, se mandaron a imprimir en 3D dos piezas para ordenar las cuerdas. Un d
     \label{fig:separadores}
 \end{figure}
 
-En la Figura~\ref{fig:globo-ascenso} se ven todos los elementos conectados durante el ascenso del globo.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[height=8cm,keepaspectratio]{./imagenes/globo-recorte.jpg}
-    \caption{Globo y payload en ascenso después de la liberación.}
-    \label{fig:globo-ascenso}
-\end{figure}
-
 \subsubsection{Liberación y vuelo}\label{liberacion-y-vuelo}
 
-Durante la preparación se instaló la estación terrena en el campo y se verificó que se recibieran tanto la telemetría como el video (Figura~\ref{fig:estacion-terrena-vuelo}). Para publicar los datos en el dashboard, la estación terrena se conectó a internet a través de las redes móviles de los distintos proveedores, con la ayuda de routers.
+Durante la preparación se instaló la estación terrena, que se muestra en la Figura~\ref{fig:estacion-terrena-vuelo}, y se verificó que se recibieran tanto la telemetría como el video. Para publicar los datos en el dashboard, la estación terrena se conectó a internet a través de las redes móviles de los distintos proveedores, con la ayuda de routers.
 
 \begin{figure}[H]
     \centering
@@ -3556,16 +3547,26 @@ Durante la preparación se instaló la estación terrena en el campo y se verifi
     \label{fig:estacion-terrena-vuelo}
 \end{figure}
 
-Una vez conectados todos los elementos, se liberó el globo. En el despegue el payload se soltó de forma brusca y una de las piezas impresas golpeó la cámara, lo que la bloqueó (Figura~\ref{fig:liberacion-globo}).
+Una vez conectados todos los elementos, se liberó el globo. En el despegue el payload se soltó de forma brusca y una de las piezas impresas golpeó la cámara, lo que la bloqueó, como se ve en la Figura~\ref{fig:liberacion-globo}(a). Tras la liberación, el globo ascendió con el paracaídas, el payload y la radiosonda Vaisala conectados, como se ve en la Figura~\ref{fig:liberacion-globo}(b).
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/liberacion-globo.jpg}
-    \caption{Momento de la liberación del globo, en el que una de las piezas impresas golpeó la cámara.}
+    \begin{subfigure}[b]{9.75cm}
+        \centering
+        \includegraphics[height=6.5cm,keepaspectratio]{./imagenes/liberacion-globo.jpg}
+        \caption{}
+    \end{subfigure}
+    \hspace{0.3cm}
+    \begin{subfigure}[b]{4.41cm}
+        \centering
+        \includegraphics[height=6.5cm,keepaspectratio]{./imagenes/globo-recorte.jpg}
+        \caption{}
+    \end{subfigure}
+    \caption{Liberación del globo. (a) momento de la liberación, en el que una de las piezas impresas golpeó la cámara, y (b) globo y payload en ascenso después de la liberación.}
     \label{fig:liberacion-globo}
 \end{figure}
 
-Después de la liberación, la telemetría siguió llegando a la estación terrena, pero el video no se recibió con claridad (Figura~\ref{fig:video-despegue}). Estos resultados se analizan en la Sección~\ref{vuelo-resultados}.
+Después de la liberación, la estación terrena continuó recibiendo la telemetría, mientras que el video solo se recibió durante los primeros segundos del vuelo. Estos resultados se analizan en la Sección~\ref{vuelo-resultados}.
 
 \begin{figure}[H]
     \centering
@@ -3617,7 +3618,9 @@ Para mejorar la recepción, el equipo se fue desplazando lentamente, frenando ca
     \label{fig:recuperacion}
 \end{figure}
 
-\section{Análisis del vuelo}\label{vuelo-resultados}
+\newpage
+
+\section{Resultados}\label{vuelo-resultados}
 
 \subsection{Hitos del vuelo}\label{hitos-del-vuelo}
 \begin{enumerate}
