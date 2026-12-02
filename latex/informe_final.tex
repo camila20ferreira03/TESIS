@@ -885,10 +885,6 @@ Un amplificador de potencia (PA) convierte señales de baja potencia en una de m
   Frecuencia de operación: Define el espectro de frecuencias dentro del cual un amplificador de potencia de RF mantiene el rendimiento especificado \cite{ref93}.
 \end{itemize}
 
-
-
-
-
 \subsubsection{Antenas}\label{antenas-marco}
 
 Una antena está formada por elementos conductores que transmiten o reciben ondas electromagnéticas. Su tamaño y forma dependen de la frecuencia de operación y de la direccionalidad buscada.
@@ -897,7 +893,13 @@ Una antena está formada por elementos conductores que transmiten o reciben onda
 
 \begin{itemize}
 \item
-  \textbf{Dipolo:} consta de dos elementos conductores que se extienden en direcciones opuestas desde el punto de alimentación \cite{ref120}.
+  \textbf{Dipolo:} La antena dipolo está formada por dos conductores de igual longitud, alimentados en el centro por una línea de transmisión. Al circular una corriente alterna, irradia ondas electromagnéticas. En recepción, las ondas incidentes inducen una corriente en los conductores \cite{ref147}. La configuración más usada es el dipolo de media onda, de longitud $\lambda/2$. Su patrón de radiación es toroidal: la radiación es máxima en dirección perpendicular al eje de la antena y nula a lo largo de él. Tiene una ganancia de 2,15 dBi y polarización lineal, que depende de su orientación \cite{ref147}.
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth,keepaspectratio]{./imagenes/dipolo.png}
+    \caption{Antena dipolo. \cite{ref150}}
+    \label{fig:dipolo}
+\end{figure}
 \item
   \textbf{Monopolo:} Una antena monopolo es un radiador vertical que representa "una mitad" de un dipolo, utilizando la tierra o un sistema de cables (radiales) como plano de referencia para actuar como la otra mitad. El diseño más común es el que mide un cuarto de la longitud de la onda que se quiere transmitir. Su parámetro más crítico para la eficiencia es el sistema de tierra. La tierra actúa como un "espejo" eléctrico que completa la antena. Si el sistema de tierra es pobre, gran parte de la potencia del transmisor se desperdiciará en forma de calor, se altera la impedancia y por ende se desajusta la Relación de Onda Estacionaria. Además, se degrada el patrón de radiación \cite{ref70}.
 
@@ -950,7 +952,26 @@ Un atenuador es un componente pasivo que introduce una pérdida conocida y fija 
 
 \subsubsection{Filtros}\label{filtros}
 
-\hl{PENDIENTE (FILTROS)}
+Un filtro es un circuito electrónico diseñado para procesar señales según su frecuencia. Su funcionamiento se basa en la propiedad de los componentes reactivos (capacitores e inductores), cuya oposición al paso de la corriente (impedancia) cambia al cambiar la frecuencia. Esto permite seleccionar qué frecuencias pueden pasar a través del circuito y cuáles se atenúan o bloquean \cite{ref148}.
+
+\paragraph{Tipos de filtros}
+
+Según el rango de frecuencias que dejan pasar, se dividen en cuatro tipos fundamentales \cite{ref148}:
+
+\begin{itemize}
+\item \textbf{Filtro pasa-bajo:} Deja pasar las frecuencias bajas y bloquea las frecuencias altas.
+\item \textbf{Filtro pasa-alto:} Bloquea las frecuencias bajas (incluyendo la corriente continua o DC) y deja pasar las frecuencias altas.
+\item \textbf{Filtro pasa-banda:} Permite el paso de un rango específico de frecuencias (entre un límite inferior y uno superior) y bloquea el resto.
+\item \textbf{Filtro rechaza-banda:} Bloquea únicamente un rango determinado de frecuencias y deja pasar todas las demás.
+\end{itemize}
+
+\paragraph{Formas de construcción}
+
+Los filtros se implementan en hardware de varias formas \cite{ref148}:
+\begin{itemize}
+\item \textbf{Filtros pasivos:} Construidos solo con resistencias, capacitores e inductores.
+\item \textbf{Filtros activos:} Incorporan componentes activos como transistores u op-amps, además de los pasivos.
+\end{itemize}
 
 \subsection{Enlaces de datos}\label{enlaces-de-datos}
 
