@@ -2773,6 +2773,54 @@ Para la estructura se implementó un sistema de gestión térmica pasivo. Este n
     \label{fig:cortado-de-aluminio-para-la-carcasa}
 \end{figure}
 
+\subsection{Disposicion de los componentes}\label{disposicion-de-los-componentes}
+
+En primer lugar, se definió la disposición de los componentes dentro del payload con el objetivo de optimizar el espacio disponible y, a su vez, permitir un armado y desarmado sencillo.
+
+Para ello, se seleccionó una de las caras para montar la placa con los sensores y el transmisor LoRa. A continuación, se ubicó la Raspberry Pi de forma que la conexión entre el \textit{breakout board} de la placa y la Raspberry Pi fuera directa. Debido a su tamaño, al PlutoSDR se le destinó una cara completa. Las baterías se colocaron en la parte inferior, de modo que el peso se concentre abajo y el payload no se desbalancee. Por último, las antenas se ubicaron en la cara inferior, ya que es la que mayormente apunta hacia el suelo durante el vuelo y la que presenta menos obstrucciones para la transmisión de las señales. La excepción es la antena del GPS, que se colocó en la parte superior, dado que las señales de los satélites llegan desde arriba. En la Figura~\ref{fig:cuatro-fotos} se puede observar la disposición inicial, que luego fue modificándose a medida que avanzó la construcción.
+
+\begin{figure}[H]
+    \centering
+    \newlength{\altofila}
+    \setlength{\altofila}{0.4\linewidth} % se calcula acá, con el ancho real del texto
+
+    % ---------- Fila superior: 3 verticales, misma altura ----------
+    \begin{subfigure}[b]{0.285\linewidth}
+        \centering
+        \includegraphics[height=\altofila]{./imagenes/disposicion-1.jpeg}
+        \caption{}
+        \label{fig:vert1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.355\linewidth}
+        \centering
+        \includegraphics[height=\altofila]{./imagenes/disposicion.jpeg}
+        \caption{}
+        \label{fig:vert2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.28\linewidth}
+        \centering
+        \includegraphics[height=\altofila]{./imagenes/disposicion-3.jpeg}
+        \caption{}
+        \label{fig:vert3}
+    \end{subfigure}
+
+    \vspace{0.4cm}
+
+    % ---------- Fila inferior: horizontal ----------
+    \begin{subfigure}[b]{0.8\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{./imagenes/disposicion-2.jpeg}
+        \caption{}
+        \label{fig:horizontal}
+    \end{subfigure}
+
+    \caption{Render inicial de la disposición de los componentes dentro del payload. (a) Vista lateral izquierda, (b) vista lateral derecha, (c) vista en perspectiva y (d) vista en perspectiva que incluye el PlutoSDR.}
+    \label{fig:cuatro-fotos}
+\end{figure}
+
+
 \subsection{Diseño térmico}\label{diseno-termico}
 
 Como se describió en la Sección~\ref{condiciones-ambientales}, durante el ascenso el payload atraviesa temperaturas muy por debajo del límite inferior de operación de muchos componentes electrónicos, que ronda los $-40$~°C. Los componentes tenían que seguir funcionando durante todo el vuelo, por lo que el diseño del payload se pensó no solo para optimizar el espacio y el peso, sino también para mantener el interior dentro de los rangos de operación. Para definir el diseño se consultó a especialistas en el funcionamiento de equipos a temperaturas bajo cero.
