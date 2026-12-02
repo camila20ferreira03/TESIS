@@ -2960,7 +2960,7 @@ Según \cite{ref40} el sistema de recepción se compone de la antena, seguido de
 \end{figure}
 
 
-La arquitectura que se utilizará es la siguiente:
+A partir de esta arquitectura general se definió la arquitectura de recepción de la estación terrena, con una cadena para la telemetría y otra para el video, como se muestra en la Figura~\ref{fig:arquitectura-recepcion-telemetria-video}.
 
 \begin{figure}[H]
     \centering
@@ -2972,39 +2972,48 @@ La arquitectura que se utilizará es la siguiente:
 
 
 
-\subsection{Arquitectura general}\label{estaciuxf3n-terrena}
+\subsection{Estructura}\label{estaciuxf3n-terrena}
 
 Para construir la estación terrena se seleccionaron materiales económicos. Se adquirieron tubos de PVC, conexiones de tubo en forma de T y L, tornillos para fijar las conexiones, y planchas de madera para la base. Adicionalmente, se construyó para que se pueda modificar el tilt y azimut manualmente.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=2.5573in,keepaspectratio]{./imagenes/image37.png}
-    \caption{Estructura de la estación terrena.}
+    \caption{Estructura de soporte de las antenas Yagi.}
     \label{fig:estructura-estacion-terrena}
 \end{figure}
 
 
-Para el hardware, se compró una caja de electricidad y se adaptó para fijar cada componente. El módulo LoRa, las luces LED, y el LNA, se soldaron sobre una placa.
+\subsection{Módulo de recepción y procesamiento}\label{modulo-de-recepcion-y-procesamiento}
+
+Para el hardware se compró una caja de electricidad y se adaptó para fijar cada componente en su interior. Dentro de la caja se colocó la Raspberry Pi 5, que recibe y procesa los datos, y una placa en la que se soldaron el LNA, el módulo LoRa E22-400T22S, el mismo que se utiliza en la transmisión, y dos luces LED. El LED rojo se enciende cuando la Raspberry Pi no recibe telemetría durante más de 1 minuto, lo que permite detectar de forma fácil que dejaron de llegar datos. El LED verde se enciende cada vez que llega un dato. En la Figura~\ref{fig:hardware-estacion-terrena} se muestra el interior de la caja.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=1.7135in,keepaspectratio]{./imagenes/image92.png}\includegraphics[width=1.7116in,keepaspectratio]{./imagenes/image10.png}
-    \caption{Hardware de la estación terrena.}
+    \begin{subfigure}[b]{0.45\linewidth}
+        \centering
+        \includegraphics[height=4.5cm,keepaspectratio]{./imagenes/image92.png}
+        \caption{}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.45\linewidth}
+        \centering
+        \includegraphics[height=4.5cm,keepaspectratio]{./imagenes/image10.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Interior de la caja del módulo de recepción y procesamiento con sus componentes.}
     \label{fig:hardware-estacion-terrena}
 \end{figure}
 
-
-
-
-Una vez todo fijo a la caja, se colocó en la estructura de la estación terrena y se verificó su correcto funcionamiento.
-
+Una vez todo fijo a la caja, se colocó en la estructura de la estación terrena y se verificó su correcto funcionamiento, como se muestra en la Figura~\ref{fig:funcionamiento-estacion-terrena}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=4.2500in,keepaspectratio]{./imagenes/image11.png}
-    \caption{Funcionamiento de la estación terrena.}
+    \includegraphics[height=6cm,keepaspectratio]{./imagenes/image11.png}
+    \caption{Módulo de recepción y procesamiento instalado en la estructura y funcionando.}
     \label{fig:funcionamiento-estacion-terrena}
 \end{figure}
+
+Para ver los datos de telemetría y el video que llegan a la estación terrena, se accede a la Raspberry Pi desde una computadora conectada por cable Ethernet mediante TigerVNC, que permite visualizar y controlar su escritorio de forma remota.
 
 
 
@@ -3012,71 +3021,79 @@ Una vez todo fijo a la caja, se colocó en la estructura de la estación terrena
 
 En la estación terrena, se determinó que la mejor opción es tener una antena de ganancia media o alta. Las antenas Yagi-Uda son muy utilizadas en proyectos similares \cite{ref2,ref44,ref71}. La estación terrena se encuentra en un lugar fijo y estable en la Tierra. A diferencia del globo, que está en movimiento constante y girando, la antena de la estación terrena no necesita ser omnidireccional. Esto permite utilizar antenas altamente directivas que concentran su sensibilidad en una dirección específica, captando señales mucho más débiles. De esta forma, compensar la baja ganancia y la radiación débil del transmisor del globo, logrando un buen enlace aunque la antena del globo sea simple y de baja ganancia.
 
-\subsubsection{Antenas adquiridas}\label{antenas-adquiridas}
-
-Se verificó el acoplamiento de las antenas Yagi adquiridas.
-
-Telemetria:
+Para recibir la telemetría se adquirió una antena Yagi-Uda y se verificó su acoplamiento, como se muestra en la Figura~\ref{fig:antena-70cm}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/antena-70cm.png}
-    \caption{Antena Yagi-Uda aquirida para recibir telemetría \cite{ref142}}
+    \begin{subfigure}[b]{0.53\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/antena-70cm.png}
+        \caption{}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.42\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image12.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Antena Yagi-Uda para recibir telemetría. (a) antena adquirida \cite{ref142} y (b) medición de su acoplamiento.}
     \label{fig:antena-70cm}
-\end{figure}  
+\end{figure}
 
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image12.png}
-    \caption{Medición de acoplamiento de la antena Yagi-Uda para recibir telemetría}
-    \label{fig:acoplamiento-antena-70cm}
-\end{figure}  
-
-
-Video:
+Para recibir el video se utilizó una antena Yagi-Uda prestada por Fernando Manacorda, y también se verificó su acoplamiento, como se muestra en la Figura~\ref{fig:antena-23cm}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/antena-23cm.png}
-    \caption{Antena Yagi-Uda prestada por Fernando Manacorda para recibir video \cite{ref143}}
+    \begin{subfigure}[b]{0.57\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/antena-23cm.png}
+        \caption{}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.38\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image2.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Antena Yagi-Uda para recibir video. (a) antena prestada por Fernando Manacorda \cite{ref143} y (b) medición de su acoplamiento.}
     \label{fig:antena-23cm}
-\end{figure}  
-
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image2.png}
-    \caption{Medición de acoplamiento de la antena Yagi-Uda para recibir video}
-    \label{fig:acoplamiento-antena-23cm}
-\end{figure}  
+\end{figure}
 
 Las dos antenas obtuvieron muy buenos acoplamientos, ambas reflejan menos del 1\% de la potencia que les incide.
 
-\subsection{LNA y filtro pasa banda}\label{lna-filtro}
-\subsubsection{Amplificador de bajo ruido}\label{amplificador-de-bajo-ruido-1}
+\subsection{Amplificador de bajo ruido (LNA)}\label{amplificador-de-bajo-ruido-1}
 
 El RTL-SDR tiene un piso de ruido típico entre 3 - 4 dB \cite{ref63}. Se adquiere el LNA SPF5189Z diseñado para operar entre 50MHz y 4000MHz. En 1240 MHz, el piso de ruido es de entre 0.6 (25°C) y 0.8 dB (85°C). La ganancia es ligeramente superior a 16 dB, dependiendo de la temperatura, y tiene una P1dB de 22.5 dBm \cite{ref64}.
 
-El efecto que tiene el LNA es el siguiente:
+El efecto que tiene el LNA es el siguiente \cite{ref40}
+\begin{equation}
+T_{R} = T_{LNA} + \frac{T_{segunda\ etapa}}{G_{LNA}}
+\label{eq:friis}
+\end{equation}
+Es decir, la temperatura de ruido se reduce según la ganancia del LNA. En este caso, el piso de ruido final queda en
+\begin{equation}
+T_{R} = 0{,}7 + \frac{4}{16} = 0{,}95~\text{dB}
+\label{eq:friis-valor}
+\end{equation}
 
-\(T_{R}\  = \ T_{LNA} + \frac{T_{segunda\ etapa}}{G_{LNA}}\) \cite{ref40} Es decir, la temperatura de ruido se reduce según la ganancia del LNA. En este caso, el piso de ruido final queda en:
-
-\(T_{R}\  = \ 0.7 + \frac{4}{16}\  = \ 0.95\ dB\)
-
-\subsubsection{Filtro pasa banda}\label{filtro-pasa-banda}
-Para rechazar interferencias fuera de banda, evitar saturación e intermodulación, y limitar el ruido. Se adquirió el filtro pasabanda ZX75BP-1205-S+ de MiniCircuits:
-\begin{itemize}
-    \item Banda: 1155 -1255 MHz
-    \item Máxima potencia de entrada: 10 W
-    \item Impedancia: 50 ohm
-\end{itemize}
+\subsection{Filtro pasa banda}\label{filtro-pasa-banda}
+Para rechazar interferencias fuera de banda, evitar la saturación y la intermodulación, y limitar el ruido, se adquirió el filtro pasa banda ZX75BP-1205-S+ de Mini-Circuits. Este filtro deja pasar la banda de 1155 a 1255~MHz, soporta una potencia máxima de entrada de 10~W y tiene una impedancia de 50~\(\Omega\).
 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/respuesta-filtro.png}
-    \caption{Respuesta en frecuencia del filtro pasa banda}
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/respuesta-filtro-a.png}
+        \caption{}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/respuesta-filtro-b.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Pérdida de inserción del filtro pasa banda. (a) banda completa y (b) banda de paso.}
     \label{fig:respuesta-filtro}
 \end{figure}
 
@@ -3086,11 +3103,37 @@ Para rechazar interferencias fuera de banda, evitar saturación e intermodulaci�
 \subsection{Receptor y demodulación}\label{receptor-cap}
 \subsubsection{Receptor}\label{receptor}
 
-Para recibir el video, se evaluaron varias opciones. \cite{ref49} compara distintos tipos de SDR, de distinto precio, frecuencias de operación y resolución de ADC.
+Para recibir el video, se evaluaron varias opciones. \cite{ref49} compara distintos tipos de SDR, de distinto precio, frecuencias de operación y resolución de ADC, como se muestra en la Tabla~\ref{tab:comparacion-sdr}.
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image5.png}
+\begin{table}[H]
+\centering
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\raggedright\arraybackslash}m{2.6cm}|>{\centering\arraybackslash}m{1.6cm}|>{\centering\arraybackslash}m{1.6cm}|>{\centering\arraybackslash}m{2.1cm}|>{\centering\arraybackslash}m{1.4cm}|>{\centering\arraybackslash}m{1.3cm}|>{\centering\arraybackslash}m{1.3cm}|}
+\hline
+\textbf{SDR} & \textbf{Frec. mín. (MHz)} & \textbf{Frec. máx. (MHz)} & \textbf{Ancho de banda RX (MHz)} & \textbf{ADC (bits)} & \textbf{Trans\-mite} & \textbf{Precio (USD)} \\
+\hline
+RTL-SDR\newline (R820T/R860/\newline R828D) & 24 & 1766 & 3,2 / 2,56 estable & 8 & No & \textasciitilde30 \\
+\hline
+Funcube Pro+ & 0,15\par 410 & 260\par 2050 & 0,192 & 16 & No & \textasciitilde200 \\
+\hline
+Airspy & 24 & 1800 & 10 & 12 & No & 199 \\
+\hline
+SDRPlay & 0,1 & 2000 & 8 & 12 & No & 149 \\
+\hline
+HackRF & 30 & 6000 & 20 & 8 & Sí & 299 \\
+\hline
+BladeRF & 300 & 3800 & 40 & 12 & Sí & 400 y 650 \\
+\hline
+USRP 1 & DC & 6000 & 64 & 12 & Sí & 700 \\
+\hline
+\end{tabular}
+}
+\caption{Comparación de receptores SDR \cite{ref49}.}
+\label{tab:comparacion-sdr}
+\end{table}
 
-\cite{ref43} destaca al RTL-SDR como un receptor de ultra bajo costo que es ideal para el análisis espectral básico, muy utilizado en proyectos de globos para recibir telemetría y datos de GPS.
+El RTL-SDR se destaca como un receptor de ultra bajo costo, ideal para el análisis espectral básico y muy utilizado en proyectos de globos para recibir telemetría y datos de GPS \cite{ref43}.
 
 El RTL-SDR ha sido utilizado como receptor de video digital en diversos proyectos experimentales. El proyecto OH3VHH-1 recibió transmisiones DVB-S1 desde un globo estratosférico \cite{ref51}, el Horus Project empleó RTL-SDR para la recepción de DATV de gran altitud \cite{ref52}, y radioaficionados utilizaron este mismo dispositivo para recibir las transmisiones DVB-S de la Estación Espacial Internacional (ISS) \cite{ref53}.
 
@@ -3104,6 +3147,8 @@ Para resolver la transmisión en DVB-S2, se utilizará la librería gr-dvbs2rx. 
 
 Además, proporciona la aplicación dvbs2-tx para la transmisión. Al igual que la aplicación de recepción, conecta los bloques de procesamiento de transmisión. Las aplicaciones de transmisión y recepción son altamente personalizables mediante las opciones de línea de comandos y admiten el uso de dispositivos SDR (RTL-SDR, USRP, PlutoSDR y BladeRF) como interfaces de entrada/salida \cite{ref66}.
 
+
+\newpage
 \section{Dashboard}\label{dashboard}
 
 \subsection{Diseño del dashboard}\label{diseno-dashboard}
