@@ -3063,17 +3063,17 @@ Las dos antenas obtuvieron muy buenos acoplamientos, ambas reflejan menos del 1\
 
 \subsection{Amplificador de bajo ruido (LNA)}\label{amplificador-de-bajo-ruido-1}
 
-El RTL-SDR tiene un piso de ruido típico entre 3 - 4 dB \cite{ref63}. Se adquiere el LNA SPF5189Z diseñado para operar entre 50MHz y 4000MHz. En 1240 MHz, el piso de ruido es de entre 0.6 (25°C) y 0.8 dB (85°C). La ganancia es ligeramente superior a 16 dB, dependiendo de la temperatura, y tiene una P1dB de 22.5 dBm \cite{ref64}.
+El RTL-SDR tiene una figura de ruido típica entre 3 - 4 dB \cite{ref63}. Se adquiere el LNA SPF5189Z diseñado para operar entre 50MHz y 4000MHz. En 1240 MHz, la figura de ruido es de entre 0.6 (25°C) y 0.8 dB (85°C). La ganancia es ligeramente superior a 16 dB, dependiendo de la temperatura, y tiene una P1dB de 22.5 dBm \cite{ref64}.
 
 El efecto que tiene el LNA es el siguiente \cite{ref40}
 \begin{equation}
-T_{R} = T_{LNA} + \frac{T_{segunda\ etapa}}{G_{LNA}}
-\label{eq:friis}
+F_{R} = F_{LNA} + \frac{F_{segunda\ etapa} - 1}{G_{LNA}}
+\label{eq:friis-ruido}
 \end{equation}
-Es decir, la temperatura de ruido se reduce según la ganancia del LNA. En este caso, el piso de ruido final queda en
+donde los factores de ruido $F$ y la ganancia $G$ se expresan en unidades lineales. Es decir, el ruido de la segunda etapa se reduce según la ganancia del LNA. En este caso, con 0,7~dB ($F_{LNA} = 1{,}175$), 4~dB ($F_{segunda\ etapa} = 2{,}512$) y 16~dB ($G_{LNA} = 39{,}81$), la figura de ruido final queda en
 \begin{equation}
-T_{R} = 0{,}7 + \frac{4}{16} = 0{,}95~\text{dB}
-\label{eq:friis-valor}
+F_{R} = 1{,}175 + \frac{2{,}512 - 1}{39{,}81} = 1{,}213 \;\Rightarrow\; 10\log_{10}(1{,}213) \approx 0{,}84~\text{dB}
+\label{eq:friis-ruido-valor}
 \end{equation}
 
 \subsection{Filtro pasa banda}\label{filtro-pasa-banda}
