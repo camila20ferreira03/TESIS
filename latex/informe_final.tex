@@ -377,25 +377,27 @@ El diseño y desarrollo del sistema se encuentra principalmente condicionado por
 
 Para cumplir con los objetivos dentro de las restricciones planteadas, se propuso una solución dividida en dos partes, el sistema de vuelo y el sistema terrestre. El diseño prioriza componentes de bajo costo, livianos y de bajo consumo, y una arquitectura que siga funcionando ante fallas parciales.
 
-
-\newpage
 \subsection*{Sistema de vuelo}
 
-El sistema de vuelo está formado por un globo de látex inflado con helio, un paracaídas y el payload. El payload es una caja de aluminio con una capa interior de poliestireno expandido, que le da rigidez y aísla los componentes del frío de la estratosfera (Sección~\ref{estructura-integracion}).
+El sistema de vuelo está formado por un globo de látex inflado con helio, un paracaídas y el payload.
 
-El procesamiento principal es una Raspberry Pi, que ejecuta un software organizado en hilos independientes para la adquisición de telemetría, la transmisión de telemetría, la captura y transmisión de video, y el control del vuelo. Todos los datos se guardan además localmente, para recuperarlos cuando se encuentre el payload. Un circuito watchdog basado en un NE555 reinicia la Raspberry Pi si deja de responder (Secciones~\ref{payload} y~\ref{software-a-bordo}).
-
-La telemetría incluye la posición (GPS NEO-6M), la temperatura exterior (PT100 con conversor MAX31865), la temperatura interior, la presión atmosférica (MS5611) y el estado de la batería (INA226). Se transmite cada 10 segundos con un módulo LoRa E22-400T22S en la banda de 433~MHz. El video se captura con una cámara Raspberry Pi, se comprime en H.264 a 720x480 píxeles y 30~fps, y se transmite con el estándar DVB-S2 mediante un ADALM-PLUTO SDR y un amplificador de potencia, en la banda de radioaficionados de 1240~MHz. Ambos enlaces usan antenas monopolo, que mantienen la cobertura aunque el payload gire (Secciones~\ref{telemetruxeda}, \ref{video} y~\ref{antenas-transmisiuxf3n-de-video-y-telemetruxeda}).
+La telemetría incluye la posición (GPS NEO-6M), la temperatura exterior (PT100 con conversor MAX31865), la temperatura interior, la presión atmosférica (MS5611) y el estado de la batería (INA226). Se transmite cada 10 segundos con un módulo LoRa E22-400T22S en la banda de 433~MHz. El video se captura con una cámara Raspberry Pi, se comprime en H.264 a 720x480 píxeles y 30~fps, y se transmite con el estándar DVB-S2 mediante un ADALM-PLUTO SDR y un amplificador de potencia, en la banda de radioaficionados de 1240~MHz. Ambos enlaces usan antenas monopolo, que mantienen la cobertura aunque el payload gire (Secciones~\ref{transmisiuxf3n}, \ref{telemetruxeda}, \ref{video} y~\ref{antenas-transmisiuxf3n-de-video-y-telemetruxeda}).
 
 Para el seguimiento y la recuperación se agregaron dos sistemas independientes del enlace principal. Una radiosonda Vaisala RS41-SG transmite su posición por APRS, que reciben las estaciones de radioaficionados y publican en aprs.fi. Un módulo NB-IoT Quectel BC660K-GL envía la posición GPS a través de la red de Antel durante el final del descenso y después del aterrizaje (Sección~\ref{telemetruxeda}).
 
-El descenso comienza cuando el globo estalla o cuando actúa el sistema de liberación, y se frena con un paracaídas de 4~ft dimensionado para tocar tierra a unos 5~m/s. La energía la provee un banco de baterías en configuración 5S3P, dimensionado para cubrir el vuelo y la búsqueda posterior (Secciones~\ref{lanzamiento} y~\ref{sistema-de-energuxeda}).
+El procesamiento principal es una Raspberry Pi, que ejecuta un software organizado en hilos independientes para la adquisición de telemetría, la transmisión de telemetría, la captura y transmisión de video, y el control del vuelo. Todos los datos se guardan además localmente, para recuperarlos cuando se encuentre el payload. Un circuito watchdog basado en un NE555 reinicia la Raspberry Pi si deja de responder (Secciones~\ref{payload} y~\ref{software-a-bordo}).
+
+La energía la provee un banco de baterías en configuración 5S3P, dimensionado para cubrir el vuelo y la búsqueda posterior (Sección~\ref{sistema-de-energuxeda}). El payload es una caja de aluminio con una capa interior de poliestireno expandido, que le da rigidez y aísla los componentes del frío de la estratosfera (Sección~\ref{estructura-integracion}). El descenso comienza cuando el globo estalla o cuando actúa el sistema de liberación, y se frena con un paracaídas de 4~ft dimensionado para tocar tierra a unos 5~m/s (Sección~\ref{lanzamiento}).
 
 \subsection*{Sistema terrestre}
 
 La estación terrena tiene una estructura de PVC que permite orientar manualmente el azimut y la elevación de dos antenas Yagi, una para cada enlace. La señal de telemetría se recibe con el mismo modulo LoRa utilizado para trasmitir y la de video, después de un amplificador de bajo ruido y un filtro pasa banda, con un RTL-SDR que demodula el flujo DVB-S2 mediante la librería gr-dvbs2rx (Sección~\ref{arquitectura-recepciuxf3n-de-telemetruxeda-y-video}).
 
 La estación terrena envía los datos a un dashboard alojado en Google Cloud, que muestra en vivo la posición del globo, la telemetría y el video, y que almacena toda la información de la misión (Sección~\ref{dashboard}).
+
+\subsection*{Validación y vuelo}
+
+Antes del lanzamiento, los enlaces, el software y la autonomía del sistema se validaron con pruebas en laboratorio y a larga distancia (Sección~\ref{pruebas}). Después se realizaron los trámites y los cálculos para el inflado del globo (Sección~\ref{preparacion-liberacion}). Tras un primer intento que se pospuso, el globo se lanzó desde el Campo Militar La Calera (Sección~\ref{vuelo-resultados}).
 
 \newpage
 \parte{Parte II: Fundamentos}
@@ -3699,6 +3701,11 @@ Por último, en la Tabla~\ref{tab:paquetes-recibidos} se resume la cantidad de p
   \label{tab:paquetes-recibidos}
 \end{table}
 
+\paragraph{Análisis de la transmisión de video}\label{analisis-transmision-video}
+
+
+\newpage
+
 \section{Presupuesto final}\label{presupuesto-final}
 
 El costo total del proyecto fue de aproximadamente USD 2.396, incluyendo impuestos, comisiones y envíos. La mayor parte del presupuesto, unos USD 970 (cerca del 40~\%), se destinó al sistema de radiocomunicaciones. Esto incluye los módulos LoRa, el SDR ADALM-PLUTO, amplificadores, filtros, las antenas Yagi y el cableado y los conectores RF. Esta partida incluye además los impuestos de importación de esos equipos, que fueron considerables. El segundo gran rubro fueron los elementos de vuelo (helio, globo y paracaídas), que sumaron unos USD 750. El helio fue por sí solo el gasto individual más grande del proyecto, con USD 582. También se gastaron unos USD 46 en el hosting del Dashboard en Google Cloud. Se mantuvo en línea varios días después del lanzamiento, porque mucha gente se interesó y quería seguir entrando, incluso semanas después del lanzamiento, para analizar los datos obtenidos. El resto, alrededor de USD 440, correspondió a la electrónica del payload (Raspberry Pi y accesorios, cámaras, sensores, baterías y pilas), a los materiales para la estructura del payload y de la estación terrena (comprados mayormente en ferreterías locales) y a trámites como el permiso de radioaficionado ante URSEC. Por último, los envíos internacionales a través de Exur sumaron unos USD 190. La mayoría de los componentes se compró en el exterior, principalmente en Amazon, AliExpress, Alibaba, eBay y Mini-Circuits. Se complementó con insumos de proveedores locales. El costo total se mantuvo dentro del límite de USD 2.500 planteado en las restricciones (Sección~\ref{restricciones}).
@@ -3724,6 +3731,7 @@ Hosting del dashboard (Google Cloud) & 46 & 2~\% \\
 \label{tab:presupuesto-final}
 \end{table}
 
+\newpage
 \section{Conclusiones y trabajo futuro}\label{conclusiones}
 
 
@@ -3741,6 +3749,8 @@ Hosting del dashboard (Google Cloud) & 46 & 2~\% \\
 
 \pendiente{Conclusiones y trabajo futuro}
 
+
+\newpage
 \section*{Referencias y anexos}
 \phantomsection\label{referencias}
 \addcontentsline{toc}{section}{\textbf{Referencias y anexos}}
