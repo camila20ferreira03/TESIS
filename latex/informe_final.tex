@@ -3211,7 +3211,7 @@ Durante la transmisión en vivo se espera un número elevado de usuarios, por lo
 
 Dado que el tráfico proveniente de la ground station es crítico, la ingesta corre en un servicio separado del que atiende a los usuarios. Así, un aumento de visitas no afecta la recepción de telemetría. El servicio ingest recibe por HTTPS los datos y comandos que envía la ground station y, mediante Identity and Access Management (IAM), se definió una cuenta de servicio para la ground station con un rol que le permite invocar el servicio. Cualquier otro pedido se rechaza antes de llegar al contenedor. Además, valida cada paquete contra un esquema JSON y usa un identificador único por paquete, de modo que un reenvío no genera duplicados.
 
-El servicio publico expone la API de solo lectura que consulta el dashboard y solo recibe tráfico a través del Load Balancer. Para soportar picos de usuarios, guarda en memoria las respuestas de todos sus endpoints durante unos 2 segundos. Así, si muchos usuarios piden lo mismo dentro de ese intervalo, el servicio responde desde esa copia sin volver a consultar Firestore. Además, está protegido con Cloud Armor, que limita cada IP a unas 120 consultas por minuto y rechaza el exceso antes de que llegue a Cloud Run. El dashboard consulta la API cada 3 segundos aproximadamente y reduce la frecuencia si el servidor responde que está saturado.
+El servicio publico expone la API de solo lectura que consulta el dashboard y solo recibe tráfico a través del Load Balancer. Para soportar picos de usuarios, guarda en memoria las respuestas de todos sus endpoints durante unos 2 segundos. Así, si muchos usuarios piden lo mismo dentro de ese intervalo, el servicio responde desde esa copia sin volver a consultar Firestore. Además, está protegido con Cloud Armor, que limita cada IP a unas 120 consultas por minuto y rechaza el exceso antes de que llegue a Cloud Run. El dashboard consulta la API cada 3 segundos aproximadamente y reduce la frecuencia si el servidor responde que está saturado. Al cargar la página pide el vuelo completo y en cada consulta siguiente pide solo los últimos paquetes, salvo que detecte una desincronización, en cuyo caso vuelve a pedir el vuelo completo.
 
 El servicio MQTT/APRS tiene como objetivo incorporar al sistema datos de posición que no llegan por la ground station. Por un lado, recibe desde APRS-IS las posiciones de la baliza que capta la red de radioaficionados y que esa red publica en internet. Por otro, escucha el broker MQTT donde el módulo NarrowBand-IoT del payload publica sus datos. Para eso mantiene ambas conexiones siempre abiertas, por lo que tiene al menos una instancia activa en todo momento.
 
@@ -3903,8 +3903,6 @@ por lo que en esa posición el horizonte baja 99,5~m. El cerro está 180~m más 
 
 Analizando estos datos, el cerro no obstruye la línea de vista, ya que la recta que une la estación con el payload pasa sobre él a unos 274~m por encima del horizonte, muy por arriba de los 80~m de la cima.
 
-Se destaca que el sistema de transmisión y recepción en 433~MHz estaba muy bien logrado.
-
 \subsection{Análisis del enlace de video}
 
 Como se mencionó en la Sección~\ref{liberacion-y-vuelo}, el video solo se recibió en la estación terrena durante los primeros segundos después del despegue. Sin embargo, los logs del payload indican que la Raspberry Pi siguió enviando el video al PLUTO SDR y que la transmisión permaneció activa durante todo el período previsto. Además, en la estación terrena se seguía recibiendo señal en la frecuencia del canal de video. Los radioaficionados que acompañaron el lanzamiento también recibían señal en esa frecuencia, pero tampoco lograron decodificar el video.
@@ -3936,6 +3934,17 @@ Durante el vuelo, en cambio, la señal recibida era cada vez más débil. A las 
 
 Antes del lanzamiento el video se recibía correctamente, y a partir del despegue la señal pasó a recibirse muy débil y cada vez más atenuada. Además, después del vuelo el sistema volvió a funcionar correctamente. Por eso se supone que, en el golpe que recibió el payload durante el despegue, se aflojó alguna conexión de la cadena de RF de video, lo que redujo la potencia que llegaba a la antena. Sin embargo, como la falla no se pudo reproducir, no fue posible confirmar esta hipótesis.
 
+\subsection{Análisis del dashboard}
+
+El día del vuelo el dashboard recibió 408 visitantes únicos, con un pico de 54 usuarios simultáneos a las 10:30, poco después de la liberación, como se ve en la Figura~\ref{fig:visitantes-dashboard}. La mayoría de los visitantes, 391, ingresó mientras el globo estaba en vuelo, y el 80~\% lo hizo desde Uruguay. A pesar de que el dashboard consulta la API cada pocos segundos, de los 496.629 pedidos recibidos solo 5 fueron bloqueados por exceso de pedidos y 2 terminaron en error del servidor, con una latencia mediana de 193~ms. Además, casi todas las consultas se hicieron al endpoint que devuelve solo los últimos datos y no el vuelo completo, lo que redujo el tráfico. Estos resultados indican que el sistema soportó la carga real sin problemas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/visitantes-dashboard.png}
+    \caption{Visitantes simultáneos por minuto en el dashboard el día del vuelo.}
+    \label{fig:visitantes-dashboard}
+\end{figure}
+
 \subsection{Hitos del vuelo}\label{hitos-del-vuelo}
 \begin{enumerate}
   \item Subir hasta los 30.400 metros de altura
@@ -3945,12 +3954,6 @@ Antes del lanzamiento el video se recibía correctamente, y a partir del despegu
   \item Recuperción de la totalidad de lo liberado, a excepción del globo y algunos componentes como las antenas de afuera, previstas de que no se vayan a poder reutilizar
 \end{enumerate}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/espacio.jpg}
-    \caption{Captura del video grabado por la cámara del payload en la estratosfera.}
-    \label{fig:captura-video-estratosfera}
-\end{figure}
 
 
 \newpage
