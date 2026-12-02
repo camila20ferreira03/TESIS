@@ -3015,8 +3015,6 @@ Una vez todo fijo a la caja, se colocó en la estructura de la estación terrena
 
 Para ver los datos de telemetría y el video que llegan a la estación terrena, se accede a la Raspberry Pi desde una computadora conectada por cable Ethernet mediante TigerVNC, que permite visualizar y controlar su escritorio de forma remota.
 
-
-
 \subsection{Antenas de recepción}\label{antenas-recepciuxf3n-de-video-y-telemetruxeda}
 
 En la estación terrena, se determinó que la mejor opción es tener una antena de ganancia media o alta. Las antenas Yagi-Uda son muy utilizadas en proyectos similares \cite{ref2,ref44,ref71}. La estación terrena se encuentra en un lugar fijo y estable en la Tierra. A diferencia del globo, que está en movimiento constante y girando, la antena de la estación terrena no necesita ser omnidireccional. Esto permite utilizar antenas altamente directivas que concentran su sensibilidad en una dirección específica, captando señales mucho más débiles. De esta forma, compensar la baja ganancia y la radiación débil del transmisor del globo, logrando un buen enlace aunque la antena del globo sea simple y de baja ganancia.
@@ -3139,8 +3137,6 @@ El RTL-SDR ha sido utilizado como receptor de video digital en diversos proyecto
 
 Se adquirió un RTL-SDR V3 por su muy bajo costo comparado con las otras opciones. Además, su ancho de banda de operación estable de 2.56 MHz es ideal para lo que requerimos para el video. También cuenta con una comunidad muy amplia y mucha documentación disponible.
 
-El receptor de telemetría es el mismo módulo EBYTE LoRa E22-400T22S. 
-
 \subsubsection{Librería gr-dvbs2rx}\label{libreria-gr-dvbs2rx}
 
 Para resolver la transmisión en DVB-S2, se utilizará la librería gr-dvbs2rx. Es un módulo de GNU Radio externo con implementaciones completas de transmisor y receptor DVB-S2 para radio definida por software (SDR). Incluye una biblioteca compartida con los bloques esenciales (PL, FEC, BBFRAME) de procesamiento de señales para procesar las muestras IQ de entrada y recuperar un flujo de transporte MPEG (TS) en la salida \cite{ref66}.
@@ -3199,106 +3195,160 @@ La transmisión de video en vivo se hace a través de YouTube y se muestra en el
 
 El video del payload se va guardando en la ground station en archivos .ts, y un programa en Python lo retransmite a YouTube por RTMP. Para conectarse usa la clave de transmisión del canal.
 
-\parte{Parte V: Validación y cierre}
+\newpage
 
-\section{Pruebas del sistema}\label{pruebas-de-transmisiuxf3n-de-video-y-telemetruxeda}
+\parte{Parte V: Validación, Resultados y Cierre}
 
-\subsection{Pruebas de laboratorio}\label{laboratorio}
+\section{Pruebas de transmisión de video y telemetría}\label{pruebas-de-transmisiuxf3n-de-video-y-telemetruxeda}
 
-En primer lugar, se lograron las transmisiones de video y telemetría en el laboratorio, a menos de 10 metros de distancia.
+Antes del lanzamiento se probaron los enlaces de video y telemetría en distintas condiciones. Primero se verificó su funcionamiento a corta distancia en el laboratorio y luego se fue aumentando la distancia entre el transmisor y el receptor. En las pruebas de larga distancia se agregaron atenuadores para simular las pérdidas que se tendrían durante el vuelo.
 
-Telemetría:
+\subsection{Pruebas en laboratorio}\label{laboratorio}
+
+En primer lugar, se lograron las transmisiones de video y telemetría en el laboratorio, a menos de 10 metros de distancia. En la Figura~\ref{fig:primeras-pruebas-telemetria} se muestran las pruebas de telemetría y en la Figura~\ref{fig:primeras-pruebas-video} las de video.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=3.0497in,keepaspectratio]{./imagenes/image88.png}\includegraphics[width=3.0473in,keepaspectratio]{./imagenes/image17.png}
-    \caption{Primeras pruebas de transmisión de telemetría en laboratorio.}
+    \begin{subfigure}[b]{7.22cm}
+        \centering
+        \includegraphics[height=4.0cm,keepaspectratio]{./imagenes/image88.png}
+        \caption{}
+    \end{subfigure}
+    \hspace{0.2cm}
+    \begin{subfigure}[b]{7.22cm}
+        \centering
+        \includegraphics[height=4.0cm,keepaspectratio]{./imagenes/image17.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Primeras pruebas de transmisión de telemetría en laboratorio. (a) estación terrena con la antena Yagi y (b) payload con la antena monopolo.}
     \label{fig:primeras-pruebas-telemetria}
 \end{figure}
 
 
-Video:
-
 \begin{figure}[H]
     \centering
-    \includegraphics[width=2.7031in,keepaspectratio]{./imagenes/image96.png}\includegraphics[width=2.9479in,keepaspectratio]{./imagenes/image39.png}
-    \caption{Primeras pruebas de transmisión de video en laboratorio.}
+    \begin{subfigure}[b]{6.08cm}
+        \centering
+        \includegraphics[height=4.5cm,keepaspectratio]{./imagenes/image96.png}
+        \caption{}
+    \end{subfigure}
+    \hspace{0.2cm}
+    \begin{subfigure}[b]{8.29cm}
+        \centering
+        \includegraphics[height=4.5cm,keepaspectratio]{./imagenes/image39.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Primeras pruebas de transmisión de video en laboratorio. (a) video recibido en la estación terrena y (b) transmisor PLUTO SDR y receptor RTL-SDR.}
     \label{fig:primeras-pruebas-video}
 \end{figure}
 
 
 
-\subsection{Pruebas a corta distancia}\label{corta-distancia}
+\subsection{Prueba a 50 metros}\label{corta-distancia}
 
-Después, se verificó el funcionamiento de los enlaces en simultáneo a una distancia de aproximadamente 50 metros. En esta prueba se utilizaron las dos antenas yagi en el lado de la estación terrena, y dos antenas monopolo del lado.
+Después, se verificó el funcionamiento de los enlaces en simultáneo a una distancia de aproximadamente 50 metros. En esta prueba se utilizaron las dos antenas Yagi del lado de la estación terrena y dos antenas monopolo del lado del payload.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=2.7781in,keepaspectratio]{./imagenes/image43.png}\includegraphics[width=3.0093in,keepaspectratio]{./imagenes/image98.png}
-    \caption{Pruebas a 50 metros.}
+    \begin{subfigure}[b]{6.85cm}
+        \centering
+        \includegraphics[height=4.3cm,keepaspectratio]{./imagenes/image43.png}
+        \caption{}
+    \end{subfigure}
+    \hspace{0.2cm}
+    \begin{subfigure}[b]{7.41cm}
+        \centering
+        \includegraphics[height=4.3cm,keepaspectratio]{./imagenes/image98.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Prueba a 50 metros. (a) estación terrena con las antenas Yagi y (b) video recibido.}
     \label{fig:pruebas-corta-distancia}
 \end{figure}
 
 
-\subsection{Simulación de larga distancia en pasillo}\label{simulaciuxf3n-larga-distancia-en-pasillo-de-la-universidad}
+\subsection{Prueba en el pasillo de la universidad}\label{simulaciuxf3n-larga-distancia-en-pasillo-de-la-universidad}
 
 Utilizando un medidor de potencia, se verificó la potencia con la que salía la señal de video. La prueba dio una potencia de entre 0 y 1 dBm. El ADALM-PLUTO SDR tiene una máxima potencia de salida de 7 dBm. Se puede variar la potencia de la señal alterando la escala de las muestras de los símbolos QPSK.
 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=1.7656in,keepaspectratio]{./imagenes/image58.png}\includegraphics[width=3.7510in,keepaspectratio]{./imagenes/image44.png}
-    \caption{Simulación de larga distancia en pasillo.}
+    \begin{subfigure}[b]{4.22cm}
+        \centering
+        \includegraphics[height=5.5cm,keepaspectratio]{./imagenes/image58.png}
+        \caption{}
+    \end{subfigure}
+    \hspace{0.2cm}
+    \begin{subfigure}[b]{9.12cm}
+        \centering
+        \includegraphics[height=5.5cm,keepaspectratio]{./imagenes/image44.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Prueba en el pasillo de la universidad. (a) pasillo donde se realizó la prueba y (b) video recibido con atenuadores.}
     \label{fig:simulacion-larga-distancia-pasillo}
 \end{figure}
 
 
 
-Se realizó una prueba de larga distancia preliminar en el pasillo de la universidad con línea directa. La señal que salía del transmisor tenía una potencia de entre 0 y 1 dBm. Simulando una atenuación inicial de aproximadamente 30 dB. Entre el transmisor y el receptor habían aproximadamente 65 metros, por lo que en 1240 MHz suma 70 dB de atenuación. Del lado del receptor se conectaron atenuadores pasivos entre la antena y el LNA. Se tenía un atenuador de 10 dB y otros dos de 20 dB. Se logró recibir video teniendo una atenuación total de 150 dB, pero se observó una pérdida notoria en los fotogramas. A medida que se retiran los atenuadores, disminuyen las pérdidas.
+Se realizó una prueba de larga distancia preliminar en el pasillo de la universidad con línea directa. Esa potencia de salida simula una atenuación inicial de aproximadamente 30 dB. Entre el transmisor y el receptor había aproximadamente 65 metros, por lo que en 1240 MHz suma 70 dB de atenuación. Del lado del receptor se conectaron atenuadores pasivos entre la antena y el LNA. Se contaba con un atenuador de 10 dB y dos de 20 dB. Se logró recibir video teniendo una atenuación total de 150 dB, pero se observó una pérdida notoria en los fotogramas. A medida que se retiraban los atenuadores, disminuían las pérdidas.
 
-\subsection{Simulación con separación de 2,5 km}\label{simulaciuxf3n-larga-distancia-con-separaciuxf3n-de-2.5-km}
+\subsection{Prueba con separación de 2,5 km}\label{simulaciuxf3n-larga-distancia-con-separaciuxf3n-de-2.5-km}
 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=3.3106in,keepaspectratio]{./imagenes/image97.png}\includegraphics[width=2.4768in,keepaspectratio]{./imagenes/image52.png}
-    \caption{Simulación con separación de 2,5 km.}
+    \begin{subfigure}[b]{8.11cm}
+        \centering
+        \includegraphics[height=4.5cm,keepaspectratio]{./imagenes/image97.png}
+        \caption{}
+    \end{subfigure}
+    \hspace{0.2cm}
+    \begin{subfigure}[b]{6.08cm}
+        \centering
+        \includegraphics[height=4.5cm,keepaspectratio]{./imagenes/image52.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Prueba con separación de 2,5 km. (a) antenas Yagi en uno de los techos y (b) equipo en el otro extremo del enlace.}
     \label{fig:simulacion-larga-distancia-2.5-km}
 \end{figure}
 
 
 
-Entre el techo de un edificio y el techo de la facultad se realizó la tercera prueba de larga distancia. Se logró recibir telemetría sin atenuadores, con una pérdida de espacio libre de 93 dB. También se recibió telemetría con 50 dB de atenuación adicional. Por otro lado, se recibió vídeo sin atenuación con una pérdida de espacio libre de 103 dB. Se adiciono 10 dB de atenuación y se logró recibir video, pero después de un rato de pruebas, se dejó de recibir video con y sin atenuación. Se sospecha que se debió a una falla con un cable que se descubrió en una prueba posterior.
+Entre el techo de un edificio y el techo de la facultad se realizó la prueba. Se logró recibir telemetría sin atenuadores, con una pérdida de espacio libre de 93 dB. También se recibió telemetría con 50 dB de atenuación adicional. Por otro lado, se recibió video sin atenuación con una pérdida de espacio libre de 103 dB. Se agregaron 10 dB de atenuación y se logró recibir video, pero después de un rato de pruebas, se dejó de recibir video con y sin atenuación. Se sospecha que se debió a una falla en un cable que se descubrió en una prueba posterior.
 
-\subsection{Simulación con separación de 8,2 km}\label{simulaciuxf3n-larga-distancia-con-separaciuxf3n-de-8.2-km}
-Se realizó una cuarta prueba de larga distancia entre la plaza Virgilio y el faro de punta carretas. Adicionalmente, el objetivo de la prueba era verificar que las antenas funcionan a largas distancias. Para el enlace de telemetría, se tenían 103,45 dB de atenuación de espacio libre a 8,2 kilómetros y se adiciono 40 dB con atenuadores.
+\subsection{Prueba con separación de 8,2 km}\label{simulaciuxf3n-larga-distancia-con-separaciuxf3n-de-8.2-km}
+Se realizó una prueba de larga distancia entre la Plaza Virgilio y el Faro de Punta Carretas. El objetivo de esta prueba fue verificar que las antenas funcionaran a largas distancias. Para el enlace de telemetría, se tenían 103,45 dB de atenuación de espacio libre a 8,2 kilómetros y se agregaron 40 dB con atenuadores.
 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=3.7510in,keepaspectratio]{./imagenes/prueba-4-sin-atenuadores.png}
-    \caption{Tramas recibidas sin atenuadores.}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.85\linewidth,keepaspectratio]{./imagenes/prueba-4-sin-atenuadores.png}
+        \caption{}
+    \end{subfigure}
+
+    \vspace{0.3cm}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.85\linewidth,keepaspectratio]{./imagenes/prueba-4-con-atenuadores.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Tramas de telemetría recibidas en la prueba con separación de 8,2 km. (a) sin atenuadores y (b) con 40 dB de atenuación adicional.}
     \label{fig:prueba-4-sin-atenuadores}
 \end{figure}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=3.7510in,keepaspectratio]{./imagenes/prueba-4-con-atenuadores.png}
-    \caption{Tramas recibidas con atenuadores.}
-    \label{fig:prueba-4-con-atenuadores}
-\end{figure}
 
-
-Para el enlace de video, se tenían 112.58 dB de atenuación de espacio libre. Se logró recibir video, agregando 20 dB de atenuación, es decir, simulando una distancia de 82 kilómetros. Solo se tenian atenuadores de 10 y 20 dB, no se logro recibir video con mas atenuacion.
+Para el enlace de video, se tenían 112,58 dB de atenuación de espacio libre. Se logró recibir video, agregando 20 dB de atenuación, es decir, simulando una distancia de 82 kilómetros. Solo se contaba con atenuadores de 10 y 20 dB. No se logró recibir video con más atenuación.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=3.7510in,keepaspectratio]{./imagenes/prueba-4-video-con-atenuadores.png}
-    \caption{Video recibido con atenuadores.}
+    \caption{Video recibido en la prueba con separación de 8,2 km, con 20 dB de atenuación adicional.}
     \label{fig:prueba-4-video-con-atenuadores}
 \end{figure}
 
-
+\newpage
 
 
 
