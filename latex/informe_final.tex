@@ -3194,6 +3194,26 @@ Se guardan tres tipos de datos:
 
 El dashboard es público y no tiene cuentas de usuario, por lo que no se almacenan datos de usuarios.
 
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{7.28cm}
+        \centering
+        \includegraphics[height=3.3cm,keepaspectratio]{./imagenes/dashboard-trayectoria.png}
+        \caption{}
+    \end{subfigure}
+    \hspace{0.2cm}
+    \begin{subfigure}[b]{6.51cm}
+        \centering
+        \includegraphics[height=3.3cm,keepaspectratio]{./imagenes/dashboard-graficas.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Dashboard al final del vuelo. (a) trayectoria del globo y último paquete recibido y (b) gráficas con la evolución en el tiempo de los datos de telemetría.}
+    \label{fig:dashboard-trayectoria}
+\end{figure}
+
+En la Figura~\ref{fig:dashboard-trayectoria} se muestra el dashboard al final del vuelo. En la parte superior se indica el estado del vuelo y, debajo, un mapa con la trayectoria del globo, que permite alternar entre las posiciones recibidas por LoRa, NB-IoT y APRS. Al lado del mapa se muestran todos los datos del último paquete recibido y la trama completa. En la parte inferior se grafica la evolución en el tiempo de la altura, la velocidad vertical, las temperaturas externa, interna y de la CPU, la presión, el voltaje, la batería consumida y el RSSI, con la opción de elegir la ventana de tiempo.
+
+
 \subsection{Transmisión de video en YouTube}\label{transmision-youtube}
 
 La transmisión de video en vivo se hace a través de YouTube y se muestra en el dashboard con el reproductor embebido, en dos recuadros: uno para el payload y otro para el armado.
@@ -3451,7 +3471,78 @@ La primera liberación, MANTECA I, estaba planificada en el Campo Militar La Cal
 
 \subsection{Liberación "MANTECA II"}\label{liberacion-manteca-ii}
 
-\subsubsection{Hitos del vuelo}\label{hitos-del-vuelo}
+\subsubsection{Inflado del globo}\label{procedimiento-de-inflado}
+
+Para el inflado del globo se requieren una lona, el tanque de helio con su regulador de presión, una manguera, el cilindro de inflado, una cuerda, la botella usada como contrapeso, una lona de tela, guantes de látex, tres bandas de látex, una argolla, cinta aislante, precintos, una tijera o pinza y la tanza que une el globo con el payload.
+
+Primero se definió la ubicación para inflar el globo y se desplegó la lona en el piso. Después se llevó el tanque de helio hasta ese lugar y se conectaron el tanque, la manguera y el cilindro de inflado. Por precaución, el cilindro se ató al tanque con una cuerda. Luego se ató al cilindro la botella con el peso calculado para la cantidad de helio deseada. Por último, como precaución adicional, se colocó la lona de tela en la entrada del cilindro donde va el globo. En la Figura~\ref{fig:inflado-globo} se muestra el inflado, donde el cilindro de inflado es el tubo verde conectado a la manguera que lleva al tanque de helio.
+
+Con todo preparado, el inflado y el cierre del globo se realizaron con los siguientes pasos.
+\begin{enumerate}
+  \item Ponerse guantes de látex, sacar el globo y colocar su boquilla en el cilindro.
+  \item Sujetar la boquilla al cilindro con las tres bandas de látex bien ajustadas, para que no se escape el helio. Una persona sostiene la boquilla y se verifica que quede bien sujeta al cilindro.
+  \item Otras dos personas controlan que el viento no se lleve el globo. Si el globo se va hacia un lado, lo frenan solo con la palma de la mano.
+  \item Inflar hasta que el globo quede en equilibrio con la botella y la levante un poco, para asegurar que tenga empuje. Como método alternativo para controlar la cantidad de helio cargada, durante el inflado se puede ir viendo la presión del tanque y calcular cuánto helio queda en él.
+  \item Apretar el cuello del globo y quitar las bandas de látex del cilindro. Mientras una persona sigue apretando el cuello, otra pliega la boquilla y pasa una argolla por el pliegue.
+  \item Atar el pliegue con una banda de látex o una cuerda, para que la boquilla quede plegada, y cubrirla con bastante cinta aislante.
+  \item Colocar un precinto, cortar el sobrante con una tijera o pinza y dar varias vueltas de cinta aislante por encima.
+  \item Pasar por la argolla la tanza que viene del payload y atarla al extremo superior del paracaídas.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{7.9cm}
+        \centering
+        \includegraphics[height=4.4cm,keepaspectratio]{./imagenes/inflado-a.jpg}
+        \caption{}
+    \end{subfigure}
+    \hspace{0.2cm}
+    \begin{subfigure}[b]{6.65cm}
+        \centering
+        \includegraphics[height=4.4cm,keepaspectratio]{./imagenes/inflado-b.jpg}
+        \caption{}
+    \end{subfigure}
+    \caption{Inflado del globo. (a) inicio del inflado con la boquilla del globo sujeta al cilindro y (b) globo inflado en equilibrio con la botella. El cilindro de inflado es el tubo verde conectado a la manguera que lleva al tanque de helio.}
+    \label{fig:inflado-globo}
+\end{figure}
+
+
+\newpage
+
+\subsubsection{Procedimiento de localización y recuperación}\label{localizacion-recuperacion}
+
+Como el payload no pudo conectarse a la red NB-IoT, se tuvo que recurrir a otras formas de localizarlo. La última trama de telemetría recibida por LoRa llegó cuando el payload estaba a unos 1,2~km de altura. A partir de ahí se siguieron dos estrategias.
+
+La primera estrategia fue estimar la zona de aterrizaje a partir de la última ubicación recibida por LoRa. En ese momento el payload caía a 6,6~m/s, por lo que tardaría unos 180~s en llegar al suelo desde los 1,2~km. Con un viento de unos 20~km/h cerca de la superficie, se desplazaría aproximadamente 1~km en horizontal, que se tomó como radio de búsqueda. Dentro de ese radio, la ubicación se estimó siguiendo la dirección de la trayectoria que traía el globo, como se muestra en la Figura~\ref{fig:estimacion-aterrizaje}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth,keepaspectratio]{./imagenes/estimacion-aterrizaje.png}
+    \caption{Estimación de la ubicación del payload. En azul la ubicación estimada, en rojo la última ubicación recibida por LoRa, en verde la ubicación real del payload y en violeta la ubicación del equipo.}
+    \label{fig:estimacion-aterrizaje}
+\end{figure}
+
+La segunda estrategia fue intentar recibir alguna trama que el payload siguiera transmitiendo. Estando cerca de la zona, con ayuda de Ricardo Pereyra y Pablo Vidal, se detectó que el módulo APRS seguía transmitiendo. Con un receptor de APRS y una antena direccional se observaban picos en el espectro, pero no se lograba decodificar la señal.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/busqueda-aprs.jpg}
+    \caption{Búsqueda del payload mediante el módulo APRS.}
+    \label{fig:busqueda-aprs}
+\end{figure}
+
+Para mejorar la recepción, el equipo se fue desplazando lentamente, frenando cada cierto tramo para intentar recibir la señal. Después de varios intentos, se logró decodificar una trama y obtener la ubicación exacta del payload, más precisa que la estimada.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/recuperacion.jpg}
+    \caption{Estado del payload al momento de la recuperación.}
+    \label{fig:recuperacion}
+\end{figure}
+
+\subsubsection{Análisis del vuelo}\label{analisis-del-vuelo}
+
+\paragraph{Hitos del vuelo}\label{hitos-del-vuelo}
 \begin{enumerate}
   \item Subir hasta los 30.400 metros de altura
   \item Grabar video del horizonte
@@ -3460,7 +3551,7 @@ La primera liberación, MANTECA I, estaba planificada en el Campo Militar La Cal
   \item Recuperción de la totalidad de lo liberado, a excepción del globo y algunos componentes como las antenas de afuera, previstas de que no se vayan a poder reutilizar
 \end{enumerate}
 
-\subsubsection{Observaciones basados en la información obtenida}\label{observaciones-basados-en-la-informaciuxf3n-obtenida}
+\paragraph{Observaciones basados en la información obtenida}\label{observaciones-basados-en-la-informaciuxf3n-obtenida}
 \begin{itemize}
   \item La velocidad se mantuvo entre 4 y 5 m/s en toda la subida, con una leve aceleración por encima de los 22 km. El estallido fue a 30.433 m.
   \item El paracaídas funcionó, pero más rápido de lo previsto. Tras el estallido cayó a más de -53,4 m/s y se fue frenando hasta -7,7 m/s por debajo de los 3 km. Se apuntó a unos 5 m/s al tocar tierra.
@@ -3485,127 +3576,128 @@ La primera liberación, MANTECA I, estaba planificada en el Campo Militar La Cal
   \item Los tres huecos en las graficas de vuelo 3D son producto de dos veces que se apago la Raspberry Pi del payload y una vez que se apago la estacion terrena por falta de energía en la batería que la estaba alimentando. Que el payload se haya apagado y vuelto a prender indica el correcto funcionamiento del cirtcuito NE555N. En las graficas generadas a partir de los datos capturados por el payload, se puede ver como se apaha la Rasberry Pi justo antes de tocar tierra.
 \end{itemize}
 
-\subsubsection{Vuelo en Google Earth}\label{vuelo-en-google-earth}
+\paragraph{Trayectoria y datos del vuelo}\label{vuelo-en-google-earth}
 
+Con las posiciones recibidas se reconstruyó la trayectoria del vuelo en Google Earth. En la Figura~\ref{fig:vuelo-arriba} se muestra la vista superior, con la distancia lineal recorrida y el perfil del terreno, y en la Figura~\ref{fig:vuelo-costado} se muestran una vista lateral y dos vistas en 3D.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-arriba.png}
-    \caption{Vista superior del vuelo en Google Earth con distancia lineal recorrida y perfil de terreno.}
+    \caption{Vista superior de la trayectoria del vuelo en Google Earth, con la distancia lineal recorrida y el perfil del terreno.}
     \label{fig:vuelo-arriba}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-costado.png}
-    \caption{Vista lateral del vuelo en Google Earth.}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/vuelo-costado.png}
+        \caption{}
+    \end{subfigure}
+
+    \vspace{0.2cm}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/vuelo-3d-1.png}
+        \caption{}
+    \end{subfigure}
+
+    \vspace{0.2cm}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/vuelo-3d.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Vistas de la trayectoria del vuelo en Google Earth. (a) vista lateral y (b) y (c) vistas en 3D desde dos ángulos distintos.}
     \label{fig:vuelo-costado}
 \end{figure}
 
+El ascenso comenzó cerca de las 10:20 y la altura aumentó de forma casi lineal hasta el estallido, cerca de las 12:15. Después del estallido el descenso fue mucho más rápido y el payload llegó al suelo cerca de las 12:50, unos 35 minutos más tarde. La presión tuvo el comportamiento inverso a la altura, como era de esperarse. Bajó de forma exponencial desde unos 1000~hPa en tierra hasta valores cercanos a cero en el punto más alto, y volvió a subir durante el descenso. La temperatura exterior bajó a medida que el globo subía y luego volvió a subir en la estratósfera, donde la temperatura aumenta con la altura. Durante el descenso tuvo un nuevo mínimo al atravesar otra vez la tropósfera. La temperatura interior se mantuvo siempre por encima de la exterior, y la de la CPU se mantuvo entre unos 35 y 60~°C durante todo el vuelo (Figura~\ref{fig:grafica-altura}).
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-3d-1.png}
-    \caption{Vuelo en 3D en Google Earth.}
-    \label{fig:vuelo-3d-1}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-altura.png}
+        \caption{}
+    \end{subfigure}
+
+    \vspace{0.2cm}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-presion.png}
+        \caption{}
+    \end{subfigure}
+
+    \vspace{0.2cm}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-temperatura.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Datos medidos por el payload durante el vuelo. (a) altura medida por el GPS, (b) presión y (c) temperatura exterior, interior y de la CPU.}
+    \label{fig:grafica-altura}
 \end{figure}
 
+El consumo acumulado de la batería creció de forma prácticamente lineal durante todo el vuelo, desde unos 1000~mAh al comienzo del registro hasta unos 5000~mAh al aterrizar. Esto equivale a una corriente media de aproximadamente 1,4~A, casi constante en todas las fases del vuelo. El voltaje de alimentación se mantuvo cerca de 5,2~V, con caídas puntuales de hasta 4,8~V durante el ascenso que se hicieron menos frecuentes después del estallido (Figura~\ref{fig:grafica-consumo}).
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-3d.png}
-    \caption{Vuelo en 3D en Google Earth.}
-    \label{fig:vuelo-3d-2}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-consumo.png}
+        \caption{}
+    \end{subfigure}
+
+    \vspace{0.2cm}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-voltaje.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Alimentación del payload durante el vuelo. (a) consumo acumulado de la batería y (b) voltaje de alimentación.}
+    \label{fig:grafica-consumo}
 \end{figure}
 
-
-\subsubsection{Graficas RSSI LoRa}\label{graficas-RSSI-lora}
+En cuanto al enlace de telemetría, en la Figura~\ref{fig:grafica-RSSI} se muestra el RSSI de las tramas LoRa recibidas a lo largo del vuelo. Antes del despegue era de unos $-20$~dBm y fue bajando a medida que el globo se alejaba, hasta llegar a unos $-95$~dBm al final del vuelo. También se muestra el mismo RSSI en función de la distancia, en escala logarítmica, junto con un ajuste logarítmico.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-RSSI.png}
-    \caption{Grafica RSSI LoRa en función del tiempo.}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-RSSI.png}
+        \caption{}
+    \end{subfigure}
+
+    \vspace{0.2cm}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-RSSI-distancia.png}
+        \caption{}
+    \end{subfigure}
+    \caption{RSSI de las tramas LoRa. (a) en función del tiempo y (b) en función de la distancia.}
     \label{fig:grafica-RSSI}
 \end{figure}
 
+Por último, en la Tabla~\ref{tab:paquetes-recibidos} se resume la cantidad de paquetes recibidos en cada fase del vuelo. Se recibió el 93,3~\% de los paquetes transmitidos, con un porcentaje mayor durante el descenso.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-RSSI-distancia.png}
-    \caption{Grafica RSSI LoRa en función de la distancia.}
-    \label{fig:grafica-RSSI-distancia}
-\end{figure}
-
-
-\subsubsection{Estadisticas tramas recibidas}\label{estadisticas-tramas-recibidas}
-
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
-  \begin{tabular}{p{4.2cm}cccc}
-    \toprule
-    \textbf{Fase} & \textbf{\shortstack{Paquetes transmitidos}} & \textbf{Recibidos} & \textbf{\% recibido} & \textbf{Perdidos} \\
-    \midrule
-    \textbf{Ascenso}& 674 & 621 & \textbf{92,1\,\%} & 53 \\
-    \midrule
-    \textbf{Descenso} & 176 & 172 & \textbf{97,7\,\%} & 4 \\
-    \midrule
-    \textbf{Total} & \textbf{850} & \textbf{793} & 93,3\,\% & \textbf{57} \\
-    \bottomrule
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|>{\raggedright\arraybackslash}m{2.4cm}|>{\centering\arraybackslash}m{2.6cm}|>{\centering\arraybackslash}m{2.2cm}|>{\centering\arraybackslash}m{2.2cm}|>{\centering\arraybackslash}m{2.2cm}|}
+    \hline
+    \textbf{Fase} & \textbf{Paquetes transmitidos} & \textbf{Paquetes recibidos} & \textbf{Porcentaje recibido} & \textbf{Paquetes perdidos} \\
+    \hline
+    Ascenso & 674 & 621 & 92,1~\% & 53 \\
+    \hline
+    Descenso & 176 & 172 & 97,7~\% & 4 \\
+    \hline
+    \textbf{Total} & \textbf{850} & \textbf{793} & \textbf{93,3~\%} & \textbf{57} \\
+    \hline
   \end{tabular}
-  \caption{Paquetes recibidos por fase del vuelo}
+  \caption{Paquetes LoRa recibidos por fase del vuelo.}
+  \label{tab:paquetes-recibidos}
 \end{table}
-
-\subsubsection{Graficas con datos capturados por el payload}\label{graficas-con-datos-capturados-por-el-payload}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-altura.png}
-    \caption{Grafica de la altura en función del tiempo.}
-    \label{fig:grafica-altura}
-\end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-temperatura.png}
-    \caption{Grafica de la temperatura en función del tiempo.}
-    \label{fig:grafica-temperatura}
-\end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-presion.png}
-    \caption{Grafica de la presión en función del tiempo.}
-    \label{fig:grafica-presion}
-\end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-consumo.png}
-    \caption{Grafica del consumo en función del tiempo.}
-    \label{fig:grafica-consumo}
-\end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{./imagenes/grafica-voltaje.png}
-    \caption{Grafica del voltaje en función del tiempo.}
-    \label{fig:grafica-voltaje}
-\end{figure}
-
-\subsubsection{Procedimiento de localización y recuperación}\label{localizacion-recuperacion}
-
-Como el payload no pudo conectarse a la red NB-IoT, se tuvo que recurrir a otra estrategia para localizarlo. Primero se utilizo la última trama de telemetría recibida por LoRa para estimar la ubicación aproximada. Luego, estando cerca de la ubicación, con ayuda de Ricardo Pereyra y Pablo Vidal, se detectó que el modulo APRS seguia transmitiendo. Utilizando un receptor de APRS y una antena direccional, se detectaban picos en el espectro, pero no se lograba decoficiar la señal.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/busqueda-aprs.jpg}
-    \caption{Busqueda del payload mediante el módulo APRS.}
-    \label{fig:busqueda-aprs}
-\end{figure}
-
-Después de varias veces frenando y avanzando, se logró decodificar la señal y obtener la ubicación exacta del payload. 
-
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/recuperacion.jpg}
-    \caption{Estado del payload al momento de la recuperación.}
-    \label{fig:recuperacion}
-\end{figure}
 
 \section{Presupuesto final}\label{presupuesto-final}
 
