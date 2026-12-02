@@ -2831,7 +2831,7 @@ Para los componentes que más calor generan se tomaron decisiones específicas. 
 
 La carcasa tenía algunas aberturas para pasar las antenas y el cable del sensor de temperatura exterior. Estas aberturas no comprometieron el diseño, ya que el calor generado en el interior compensaba las pérdidas. Además, a medida que el globo asciende, el aire es cada vez menos denso y la pérdida de calor por convección se reduce (Sección~\ref{control-termico}).
 
-El diseño cumplió su objetivo: durante el vuelo, la temperatura mínima registrada dentro del payload fue de $-3{,}3$~°C, mientras que en el exterior se registraron temperaturas de hasta $-36{,}1$~°C (Sección~\ref{observaciones-basados-en-la-informaciuxf3n-obtenida}).
+El diseño cumplió su objetivo: durante el vuelo, la temperatura mínima registrada dentro del payload fue de $-3{,}3$~°C, mientras que en el exterior se registraron temperaturas de hasta $-36{,}1$~°C (Sección~\ref{analisis-datos-vuelo}).
 
 \subsection{Armado de payload}\label{armado-de-payload}
 Para facilitar el armado y desarmado de la carcasa de aluminio, se construyó una caja a medida  para que lo de adentro entre justo y se deslice. Incluyendo ranuras para pasar los cables que salen de la Espuma Plast. Una vez puesta la carcasa principal, se pone una tapa inferior para cerrar y fijar las antenas. 
@@ -3670,11 +3670,240 @@ Para mejorar la recepción, el equipo se fue desplazando lentamente, frenando ca
 
 \section{Resultados}\label{vuelo-resultados}
 
-\subsection{Análisis de los datos de vuelo}
+\subsection{Análisis de los datos de vuelo}\label{analisis-datos-vuelo}
+
+Desde el punto de liberación hasta el de aterrizaje, el payload recorrió 80,62~km en línea recta. Los tres huecos en las gráficas de vuelo 3D son producto de dos veces que se apagó la Raspberry Pi del payload y una vez que se apagó la estación terrena por falta de energía en la batería que la estaba alimentando. El hecho de que el payload se haya apagado y vuelto a prender indica el correcto funcionamiento del watchdog. En las gráficas generadas a partir de los datos capturados por el payload, se puede ver cómo se apaga la Raspberry Pi justo antes de tocar tierra.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{0.56\linewidth}
+        \begin{subfigure}[b]{\linewidth}
+            \centering
+            \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/dashboard-trayectoria-vuelo.png}
+            \caption{}
+        \end{subfigure}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.40\linewidth}
+        \begin{subfigure}[b]{\linewidth}
+            \centering
+            \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-costado.png}
+            \caption{}
+        \end{subfigure}
+
+        \vspace{0.3cm}
+        \begin{subfigure}[b]{\linewidth}
+            \centering
+            \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-3d-1.png}
+            \caption{}
+        \end{subfigure}
+    \end{minipage}
+    \caption{Trayectoria del vuelo. (a) trayectoria mostrada en el dashboard, donde el punto verde es el inicio y el rojo la última posición recibida, a 1,2~km de altura, (b) vista lateral en Google Earth y (c) vista en 3D en Google Earth.}
+    \label{fig:vuelo-costado}
+\end{figure}
+
+El ascenso comenzó cerca de las 10:20 y la altura aumentó de forma casi lineal hasta el estallido, cerca de las 12:15, a 30.433~m. Como el globo estalló por sí solo, no fue necesario el sistema de liberación. La velocidad se mantuvo entre 4 y 5~m/s en toda la subida, con una leve aceleración por encima de los 22~km. Después del estallido el descenso fue mucho más rápido y el payload llegó al suelo cerca de las 12:50, unos 35 minutos más tarde. El paracaídas funcionó, pero más rápido de lo previsto. Tras el estallido cayó a más de $-53{,}4$~m/s y se fue frenando hasta $-7{,}7$~m/s por debajo de los 3~km. Se apuntó a unos 5~m/s al tocar tierra.
+
+La presión tuvo el comportamiento inverso a la altura, como era de esperarse. Bajó de forma exponencial desde unos 1000~hPa en tierra hasta valores cercanos a cero en el punto más alto, y volvió a subir durante el descenso. La temperatura exterior bajó a medida que el globo subía y luego volvió a subir en la estratósfera, donde la temperatura aumenta con la altura. Durante el descenso tuvo un nuevo mínimo al atravesar otra vez la tropósfera. Sin embargo, las medidas del sensor de temperatura sufrieron por sesgo térmico. La tropopausa aparece cerca de 11,5~km, pero el mínimo medido fue $-36{,}1$~°C cuando debería de registrar temperaturas de entre $-50$ y $-75$~°C. La resistencia PT100 se pudo haber calentado por radiación solar y calor de los cables que estaban adentro de la carcasa. La poca densidad de aire también afecta las lecturas.
+
+La temperatura interior se mantuvo siempre por encima de la exterior. El aislamiento de la caja funcionó, ya que la temperatura interior mínima registrada fue de $-3{,}3$~°C, aunque las muestras también pueden ser afectadas por la baja densidad de aire. La temperatura de la CPU se mantuvo entre unos 35 y 60~°C durante todo el vuelo (Figura~\ref{fig:grafica-altura}).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-altura.png}
+        \caption{}
+    \end{subfigure}
+
+    \vspace{0.2cm}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-presion.png}
+        \caption{}
+    \end{subfigure}
+
+    \vspace{0.2cm}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-temperatura.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Datos medidos por el payload durante el vuelo. (a) altura medida por el GPS, (b) presión y (c) temperatura exterior, interior y de la CPU.}
+    \label{fig:grafica-altura}
+\end{figure}
+
+El consumo acumulado de la batería creció de forma prácticamente lineal durante todo el vuelo, desde unos 1000~mAh al comienzo del registro hasta unos 5000~mAh al aterrizar. Esto equivale a una corriente media de aproximadamente 1,4~A, casi constante en todas las fases del vuelo. El voltaje de alimentación se mantuvo cerca de 5,2~V, con caídas puntuales de hasta 4,8~V durante el ascenso que se hicieron menos frecuentes después del estallido (Figura~\ref{fig:grafica-consumo}).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-consumo.png}
+        \caption{}
+    \end{subfigure}
+
+    \vspace{0.2cm}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-voltaje.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Alimentación del payload durante el vuelo. (a) consumo acumulado de la batería y (b) voltaje de alimentación.}
+    \label{fig:grafica-consumo}
+\end{figure}
 
 \subsection{Análisis del video capturado}
 
+Al recuperar el payload se analizó el video grabado por la cámara. Como se había supuesto a partir de las últimas imágenes recibidas en la estación terrena, la cámara quedó tapada durante el ascenso. Sin embargo, en el momento en que estalló el globo la cámara volvió a su lugar y quedó destapada, como se ve en la Figura~\ref{fig:video-capturado}.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/video-capturado-a.jpg}
+        \caption{}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/video-capturado-b.jpg}
+        \caption{}
+    \end{subfigure}
+    \vspace{0.3cm}
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/video-capturado-c.jpg}
+        \caption{}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/video-capturado-d.jpg}
+        \caption{}
+    \end{subfigure}
+    \vspace{0.3cm}
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/video-capturado-e.jpg}
+        \caption{}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/video-capturado-f.jpg}
+        \caption{}
+    \end{subfigure}
+    \vspace{0.3cm}
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/video-capturado-g.jpg}
+        \caption{}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/video-capturado-h.jpg}
+        \caption{}
+    \end{subfigure}
+    \caption{Capturas del video grabado por la cámara del payload. (a) ascenso, con la cámara tapada, (b), (c) y (d) estallido del globo, (e) comienzo del descenso, (f) comienzo del descenso, donde se ve la radiosonda Vaisala, y (g) y (h) descenso.}
+    \label{fig:video-capturado}
+\end{figure}
+
 \subsection{Análisis del enlace de telemetría}
+
+El RSSI de las tramas LoRa recibidas antes del despegue era de unos $-20$~dBm y fue bajando a medida que el globo se alejaba, hasta llegar a unos $-95$~dBm al final del vuelo, como se ve en la Figura~\ref{fig:grafica-RSSI}(a). En la Figura~\ref{fig:grafica-RSSI}(b) se muestra el mismo RSSI en función de la distancia, en escala logarítmica, junto con un ajuste logarítmico.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-RSSI.png}
+        \caption{}
+    \end{subfigure}
+
+    \vspace{0.2cm}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-RSSI-distancia.png}
+        \caption{}
+    \end{subfigure}
+    \caption{RSSI de las tramas LoRa. (a) en función del tiempo y (b) en función de la distancia.}
+    \label{fig:grafica-RSSI}
+\end{figure}
+
+En 433~MHz el RSSI cae aproximadamente 20~dB por cada década de distancia, coherente con el modelo de espacio libre. Esta pendiente se mantiene al considerar solo los puntos a partir de distintas distancias, como se ve en la Tabla~\ref{tab:pendiente-rssi}. Además, los puntos se apartan de la recta solo 2,4~dB, lo que indica visión directa limpia, casi sin rebotes ni desvanecimientos.
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|l|c|c|}
+    \hline
+    \textbf{Distancia} & \textbf{Puntos} & \textbf{Pendiente (dB/década)} \\
+    \hline
+    $>$ 0,5 km & 787 & $-20{,}1$ \\
+    $>$ 1 km   & 780 & $-20{,}2$ \\
+    $>$ 2 km   & 765 & $-20{,}1$ \\
+    $>$ 5 km   & 734 & $-19{,}7$ \\
+    $>$ 10 km  & 672 & $-20{,}0$ \\
+    $>$ 20 km  & 595 & $-19{,}4$ \\
+    \hline
+  \end{tabular}
+  \caption{Pendiente del RSSI en función de la distancia.}
+  \label{tab:pendiente-rssi}
+\end{table}
+
+Por último, en la Tabla~\ref{tab:paquetes-recibidos} se resume la cantidad de paquetes recibidos en cada fase del vuelo. Se recibió el 93,3~\% de los paquetes transmitidos, con un porcentaje mayor durante el descenso.
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|>{\raggedright\arraybackslash}m{2.4cm}|>{\centering\arraybackslash}m{2.6cm}|>{\centering\arraybackslash}m{2.2cm}|>{\centering\arraybackslash}m{2.2cm}|>{\centering\arraybackslash}m{2.2cm}|}
+    \hline
+    \textbf{Fase} & \textbf{Paquetes transmitidos} & \textbf{Paquetes recibidos} & \textbf{Porcentaje recibido} & \textbf{Paquetes perdidos} \\
+    \hline
+    Ascenso & 674 & 621 & 92,1~\% & 53 \\
+    \hline
+    Descenso & 176 & 172 & 97,7~\% & 4 \\
+    \hline
+    \textbf{Total} & \textbf{850} & \textbf{793} & \textbf{93,3~\%} & \textbf{57} \\
+    \hline
+  \end{tabular}
+  \caption{Paquetes LoRa recibidos por fase del vuelo.}
+  \label{tab:paquetes-recibidos}
+\end{table}
+
+\subsubsection{Análisis del perfil de terreno}
+
+El perfil de terreno se obtuvo con Google Earth sobre la línea recta que une la estación terrena con el punto donde aterrizó el payload, como se muestra en la Figura~\ref{fig:perfil-terreno}. La distancia total entre ambos puntos es de $d = 80{,}52$~km. La estación terrena se ubica a $h_1 = 103$~metros sobre el nivel del mar (msnm) y la última trama de telemetría se recibió con el payload a $h_2 = 1231{,}40$~msnm. El punto más alto del perfil es un cerro de $h_o = 283$~msnm, situado a $d_o = 35{,}6$~km de la estación.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/perfil-terreno.png}
+    \caption{Perfil de terreno en Google Earth sobre la línea recta entre la estación terrena y el punto de aterrizaje del payload.}
+    \label{fig:perfil-terreno}
+\end{figure}
+
+Para analizar la línea de vista se tuvo en cuenta la curvatura terrestre, que hace que el horizonte de la estación baje a medida que aumenta la distancia. La Ecuación~\ref{eq:caida-horizonte} da cuánto baja el horizonte, $\Delta h$, a una distancia $d$ de la estación, donde $R = 6371$~km es el radio medio terrestre.
+
+\begin{equation}
+\Delta h(d) \approx \frac{d^{2}}{2R}
+\label{eq:caida-horizonte}
+\end{equation}
+
+Primero se analizó la línea de vista entre la estación y el payload. En el momento en que se dejó de recibir telemetría el payload estaba a 80,52~km. Utilizando la Ecuación~\ref{eq:caida-horizonte},
+\[
+\Delta h = \frac{d^{2}}{2R} = \frac{(80{,}52~\text{km})^{2}}{2 \cdot 6371~\text{km}} \approx 508{,}8~\text{m},
+\]
+por lo que en esa posición el horizonte baja 508,8~m. El payload estaba 1128,4~m más alto que la estación, ya que $1231{,}40 - 103 = 1128{,}4$~m. Si a esos 1128,4~m se le restan los 508,8~m que baja el horizonte, el payload quedaba unos 620~m por encima del horizonte de la estación.
+
+Por lo tanto, en el momento en que se perdió la telemetría todavía había línea de vista entre la estación y el payload, a pesar de la distancia de más de 80~km.
+
+Después se analizó si el punto más alto del perfil, el cerro, obstruía esa línea de vista. El cerro está a 35,6~km. Utilizando la Ecuación~\ref{eq:caida-horizonte},
+\[
+\Delta h = \frac{d_o^{2}}{2R} = \frac{(35{,}6~\text{km})^{2}}{2 \cdot 6371~\text{km}} \approx 99{,}5~\text{m},
+\]
+por lo que en esa posición el horizonte baja 99,5~m. El cerro está 180~m más alto que la estación, ya que $283 - 103 = 180$~m. Si a esos 180~m se le restan los 99,5~m que baja el horizonte, la cima del cerro queda unos 80~m por encima del horizonte de la estación.
+
+Analizando estos datos, el cerro no obstruye la línea de vista, ya que la recta que une la estación con el payload pasa sobre él a unos 274~m por encima del horizonte, muy por arriba de los 80~m de la cima.
+
+Se destaca que el sistema de transmisión y recepción en 433~MHz estaba muy bien logrado.
 
 \subsection{Análisis del enlace de video}
 
@@ -3722,156 +3951,6 @@ Antes del lanzamiento el video se recibía correctamente, y a partir del despegu
     \caption{Captura del video grabado por la cámara del payload en la estratosfera.}
     \label{fig:captura-video-estratosfera}
 \end{figure}
-
-\subsection{Observaciones basados en la información obtenida}\label{observaciones-basados-en-la-informaciuxf3n-obtenida}
-\begin{itemize}
-  \item La velocidad se mantuvo entre 4 y 5 m/s en toda la subida, con una leve aceleración por encima de los 22 km. El estallido fue a 30.433 m.
-  \item El paracaídas funcionó, pero más rápido de lo previsto. Tras el estallido cayó a más de -53,4 m/s y se fue frenando hasta -7,7 m/s por debajo de los 3 km. Se apuntó a unos 5 m/s al tocar tierra.
-  \item Las medidas del sensor de temperatura sufrieron por sesgo térmico. La tropopausa aparece cerca de 11,5 km, pero el mínimo medido fue -36,1 °C cuando debería de registrar temperaturas de entre -50 y -75 °C. La resistencia PT100 se pudo haber calentado por radiación solar y calor de los cables que estaban adentro de la carcasa. La poca densidad de aire también afecta las lecturas.
-  \item El aislamiento de la caja funcionó ya que la temperatura interior mínima registrada fue de -3,3 °C, aunque las muestras también pueden ser afectadas por la baja densidad de aire.
-  \item El RSSI en 433 MHz cae aproximadamente 20 dB por cada década de distancia, coherente con el modelo de espacio libre. Los puntos se apartan de la recta solo 2,4 dB, lo que indica visión directa limpia, casi sin rebotes ni desvanecimientos, es decir, la cadena de RF de telemetría (antenas, cables, conectores) funcionó bien. 
-  \begin{center}
-    \begin{tabular}{|l|c|c|}
-      \hline
-      \textbf{} & \textbf{Puntos} & \textbf{Pendiente (dB/década)} \\
-      \hline
-      $>$ 0,5 km & 787 & $-20{,}1$ \\
-      $>$ 1 km   & 780 & $-20{,}2$ \\
-      $>$ 2 km   & 765 & $-20{,}1$ \\
-      $>$ 5 km   & 734 & $-19{,}7$ \\
-      $>$ 10 km  & 672 & $-20{,}0$ \\
-      $>$ 20 km  & 595 & $-19{,}4$ \\
-      \hline
-    \end{tabular}
-    \captionof{table}{Pendiente de RSSI en función de la distancia}
-  \end{center}
-  \item Los tres huecos en las graficas de vuelo 3D son producto de dos veces que se apago la Raspberry Pi del payload y una vez que se apago la estacion terrena por falta de energía en la batería que la estaba alimentando. Que el payload se haya apagado y vuelto a prender indica el correcto funcionamiento del cirtcuito NE555N. En las graficas generadas a partir de los datos capturados por el payload, se puede ver como se apaha la Rasberry Pi justo antes de tocar tierra.
-\end{itemize}
-
-\subsection{Trayectoria y datos del vuelo}\label{vuelo-en-google-earth}
-
-Con las posiciones recibidas se reconstruyó la trayectoria del vuelo en Google Earth. En la Figura~\ref{fig:vuelo-arriba} se muestra la vista superior, con la distancia lineal recorrida y el perfil del terreno, y en la Figura~\ref{fig:vuelo-costado} se muestran una vista lateral y dos vistas en 3D.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/vuelo-arriba.png}
-    \caption{Vista superior de la trayectoria del vuelo en Google Earth, con la distancia lineal recorrida y el perfil del terreno.}
-    \label{fig:vuelo-arriba}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[b]{\linewidth}
-        \centering
-        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/vuelo-costado.png}
-        \caption{}
-    \end{subfigure}
-
-    \vspace{0.2cm}
-    \begin{subfigure}[b]{\linewidth}
-        \centering
-        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/vuelo-3d-1.png}
-        \caption{}
-    \end{subfigure}
-
-    \vspace{0.2cm}
-    \begin{subfigure}[b]{\linewidth}
-        \centering
-        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/vuelo-3d.png}
-        \caption{}
-    \end{subfigure}
-    \caption{Vistas de la trayectoria del vuelo en Google Earth. (a) vista lateral y (b) y (c) vistas en 3D desde dos ángulos distintos.}
-    \label{fig:vuelo-costado}
-\end{figure}
-
-El ascenso comenzó cerca de las 10:20 y la altura aumentó de forma casi lineal hasta el estallido, cerca de las 12:15. Después del estallido el descenso fue mucho más rápido y el payload llegó al suelo cerca de las 12:50, unos 35 minutos más tarde. La presión tuvo el comportamiento inverso a la altura, como era de esperarse. Bajó de forma exponencial desde unos 1000~hPa en tierra hasta valores cercanos a cero en el punto más alto, y volvió a subir durante el descenso. La temperatura exterior bajó a medida que el globo subía y luego volvió a subir en la estratósfera, donde la temperatura aumenta con la altura. Durante el descenso tuvo un nuevo mínimo al atravesar otra vez la tropósfera. La temperatura interior se mantuvo siempre por encima de la exterior, y la de la CPU se mantuvo entre unos 35 y 60~°C durante todo el vuelo (Figura~\ref{fig:grafica-altura}).
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[b]{\linewidth}
-        \centering
-        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-altura.png}
-        \caption{}
-    \end{subfigure}
-
-    \vspace{0.2cm}
-    \begin{subfigure}[b]{\linewidth}
-        \centering
-        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-presion.png}
-        \caption{}
-    \end{subfigure}
-
-    \vspace{0.2cm}
-    \begin{subfigure}[b]{\linewidth}
-        \centering
-        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-temperatura.png}
-        \caption{}
-    \end{subfigure}
-    \caption{Datos medidos por el payload durante el vuelo. (a) altura medida por el GPS, (b) presión y (c) temperatura exterior, interior y de la CPU.}
-    \label{fig:grafica-altura}
-\end{figure}
-
-El consumo acumulado de la batería creció de forma prácticamente lineal durante todo el vuelo, desde unos 1000~mAh al comienzo del registro hasta unos 5000~mAh al aterrizar. Esto equivale a una corriente media de aproximadamente 1,4~A, casi constante en todas las fases del vuelo. El voltaje de alimentación se mantuvo cerca de 5,2~V, con caídas puntuales de hasta 4,8~V durante el ascenso que se hicieron menos frecuentes después del estallido (Figura~\ref{fig:grafica-consumo}).
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[b]{\linewidth}
-        \centering
-        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-consumo.png}
-        \caption{}
-    \end{subfigure}
-
-    \vspace{0.2cm}
-    \begin{subfigure}[b]{\linewidth}
-        \centering
-        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-voltaje.png}
-        \caption{}
-    \end{subfigure}
-    \caption{Alimentación del payload durante el vuelo. (a) consumo acumulado de la batería y (b) voltaje de alimentación.}
-    \label{fig:grafica-consumo}
-\end{figure}
-
-En cuanto al enlace de telemetría, en la Figura~\ref{fig:grafica-RSSI} se muestra el RSSI de las tramas LoRa recibidas a lo largo del vuelo. Antes del despegue era de unos $-20$~dBm y fue bajando a medida que el globo se alejaba, hasta llegar a unos $-95$~dBm al final del vuelo. También se muestra el mismo RSSI en función de la distancia, en escala logarítmica, junto con un ajuste logarítmico.
-
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}[b]{\linewidth}
-        \centering
-        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-RSSI.png}
-        \caption{}
-    \end{subfigure}
-
-    \vspace{0.2cm}
-    \begin{subfigure}[b]{\linewidth}
-        \centering
-        \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/grafica-RSSI-distancia.png}
-        \caption{}
-    \end{subfigure}
-    \caption{RSSI de las tramas LoRa. (a) en función del tiempo y (b) en función de la distancia.}
-    \label{fig:grafica-RSSI}
-\end{figure}
-
-Por último, en la Tabla~\ref{tab:paquetes-recibidos} se resume la cantidad de paquetes recibidos en cada fase del vuelo. Se recibió el 93,3~\% de los paquetes transmitidos, con un porcentaje mayor durante el descenso.
-
-\begin{table}[H]
-  \centering
-  \renewcommand{\arraystretch}{1.3}
-  \begin{tabular}{|>{\raggedright\arraybackslash}m{2.4cm}|>{\centering\arraybackslash}m{2.6cm}|>{\centering\arraybackslash}m{2.2cm}|>{\centering\arraybackslash}m{2.2cm}|>{\centering\arraybackslash}m{2.2cm}|}
-    \hline
-    \textbf{Fase} & \textbf{Paquetes transmitidos} & \textbf{Paquetes recibidos} & \textbf{Porcentaje recibido} & \textbf{Paquetes perdidos} \\
-    \hline
-    Ascenso & 674 & 621 & 92,1~\% & 53 \\
-    \hline
-    Descenso & 176 & 172 & 97,7~\% & 4 \\
-    \hline
-    \textbf{Total} & \textbf{850} & \textbf{793} & \textbf{93,3~\%} & \textbf{57} \\
-    \hline
-  \end{tabular}
-  \caption{Paquetes LoRa recibidos por fase del vuelo.}
-  \label{tab:paquetes-recibidos}
-\end{table}
-
-\subsection{Análisis de la transmisión de video}\label{analisis-transmision-video}
 
 
 \newpage
