@@ -3472,7 +3472,7 @@ Con todo preparado, el inflado y el cierre del globo se realizaron con los sigui
   \item Apretar el cuello del globo y quitar las bandas de látex del cilindro. Mientras una persona sigue apretando el cuello, otra pliega la boquilla y pasa la argolla por el pliegue.
   \item Atar el pliegue con una banda de látex o una cuerda, para que la boquilla quede plegada, y cubrirla con bastante cinta aislante.
   \item Colocar un precinto, cortar el sobrante con una tijera o pinza y dar varias vueltas de cinta aislante por encima.
-  \item Pasar por la argolla la tanza que viene del payload y atarla al extremo superior del paracaídas.
+  \item Pasar por la argolla la tanza que viene del payload. La forma en que se conectan las partes se describe en la sección siguiente (Sección~\ref{conexion-tren-de-vuelo}).
 \end{enumerate}
 
 \begin{figure}[H]
@@ -3536,9 +3536,59 @@ A su vez, se mandaron a imprimir en 3D dos piezas para ordenar las cuerdas. Un d
     \label{fig:separadores}
 \end{figure}
 
+En la Figura~\ref{fig:globo-ascenso} se ven todos los elementos conectados durante el ascenso del globo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=8cm,keepaspectratio]{./imagenes/globo-recorte.jpg}
+    \caption{Globo y payload en ascenso después de la liberación.}
+    \label{fig:globo-ascenso}
+\end{figure}
+
+\subsubsection{Liberación y vuelo}\label{liberacion-y-vuelo}
+
+Durante la preparación se instaló la estación terrena en el campo y se verificó que se recibieran tanto la telemetría como el video (Figura~\ref{fig:estacion-terrena-vuelo}). Para publicar los datos en el dashboard, la estación terrena se conectó a internet a través de las redes móviles de los distintos proveedores, con la ayuda de routers.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/estacion-terrena-vuelo.jpg}
+    \caption{Estación terrena durante el vuelo.}
+    \label{fig:estacion-terrena-vuelo}
+\end{figure}
+
+Una vez conectados todos los elementos, se liberó el globo. En el despegue el payload se soltó de forma brusca y una de las piezas impresas golpeó la cámara, lo que la bloqueó (Figura~\ref{fig:liberacion-globo}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth,keepaspectratio]{./imagenes/liberacion-globo.jpg}
+    \caption{Momento de la liberación del globo, en el que una de las piezas impresas golpeó la cámara.}
+    \label{fig:liberacion-globo}
+\end{figure}
+
+Después de la liberación, la telemetría siguió llegando a la estación terrena, pero el video no se recibió con claridad (Figura~\ref{fig:video-despegue}). Estos resultados se analizan en la Sección~\ref{vuelo-resultados}.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/video-antes-despegue.png}
+        \caption{}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/video-despues-despegue.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Últimas imágenes recibidas por la estación terrena. (a) antes del despegue y (b) después del despegue, con la cámara bloqueada.}
+    \label{fig:video-despegue}
+\end{figure}
+
+Mientras tanto, el equipo de búsqueda salió a buscar el globo siguiendo su trayectoria, a partir de la predicción del vuelo y de los datos de telemetría recibidos.
+
 \subsubsection{Procedimiento de localización y recuperación}\label{localizacion-recuperacion}
 
-Como el payload no pudo conectarse a la red NB-IoT, se tuvo que recurrir a otras formas de localizarlo. La última trama de telemetría recibida por LoRa llegó cuando el payload estaba a unos 1,2~km de altura. A partir de ahí se siguieron dos estrategias.
+Como el payload no pudo conectarse a la red NB-IoT, se tuvo que recurrir a otras formas de localizarlo. La última trama recibida por APRS llegó cuando el payload estaba a unos 2,6~km de altura, y la última trama de telemetría recibida por LoRa, a unos 1,2~km. A partir de ahí se siguieron dos estrategias.
 
 La primera estrategia fue estimar la zona de aterrizaje a partir de la última ubicación recibida por LoRa. En ese momento el payload caía a 6,6~m/s, por lo que tardaría unos 180~s en llegar al suelo desde los 1,2~km. Con un viento de unos 20~km/h cerca de la superficie, se desplazaría aproximadamente 1~km en horizontal, que se tomó como radio de búsqueda. Dentro de ese radio, la ubicación se estimó siguiendo la dirección de la trayectoria que traía el globo, como se muestra en la Figura~\ref{fig:estimacion-aterrizaje}.
 
@@ -3568,13 +3618,6 @@ Para mejorar la recepción, el equipo se fue desplazando lentamente, frenando ca
 \end{figure}
 
 \section{Análisis del vuelo}\label{vuelo-resultados}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.45\linewidth,keepaspectratio]{./imagenes/globo.JPG}
-    \caption{Globo y payload en ascenso después del lanzamiento.}
-    \label{fig:globo-ascenso}
-\end{figure}
 
 \subsection{Hitos del vuelo}\label{hitos-del-vuelo}
 \begin{enumerate}
