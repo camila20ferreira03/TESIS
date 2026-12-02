@@ -3630,12 +3630,34 @@ Para mejorar la recepción, el equipo se fue desplazando lentamente, frenando ca
 
 \subsection{Análisis del enlace de video}
 
+Como se mencionó en la Sección~\ref{liberacion-y-vuelo}, el video solo se recibió en la estación terrena durante los primeros segundos después del despegue. Sin embargo, los logs del payload indican que la Raspberry Pi siguió enviando el video al PLUTO SDR y que la transmisión permaneció activa durante todo el período previsto. Además, en la estación terrena se seguía recibiendo señal en la frecuencia del canal de video. Los radioaficionados que acompañaron el lanzamiento también recibían señal en esa frecuencia, pero tampoco lograron decodificar el video.
+
+En la Figura~\ref{fig:input-signal-graph} se muestra el espectro del canal de video en una prueba realizada después del vuelo con el mismo sistema. Así se observó el canal en todas las pruebas previas al lanzamiento: se distingue con claridad, con bordes bien definidos y un ancho de aproximadamente 1,9~MHz, que corresponde a la tasa de 1,44~Msímbolos/s y al factor de roll-off de 0,35 configurados.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth,keepaspectratio]{./imagenes/input-signal-graph.jpg}
+    \caption{Espectro del canal de video recibido en una prueba posterior al vuelo. Así se observó el canal en todas las pruebas previas al lanzamiento.}
+    \label{fig:input-signal-graph}
+\end{figure}
+
+Durante el vuelo, en cambio, la señal recibida era cada vez más débil. A las 10:26, poco después del lanzamiento, la energía recibida se distribuía en un ancho mayor a 2~MHz, sin los bordes definidos del canal, y con un nivel que no permitía decodificarla (Figura~\ref{fig:recepcion-video-vuelo}). La salida del sincronizador de símbolos es una nube de puntos sin los cuatro grupos de la constelación QPSK, por lo que el sincronizador de trama (PL Sync) no logró engancharse. A las 10:59, con el globo a unos 10.000~m de altura, prácticamente ya no se recibía señal en el canal (Figura~\ref{fig:recepcion-video-vuelo-2}).
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth,keepaspectratio]{./imagenes/recepcion-video-vuelo.png}
     \caption{Recepción de video el día del vuelo.}
     \label{fig:recepcion-video-vuelo}
 \end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/input-signal-graph2-recorte.png}
+    \caption{Recepción de video a las 10:59, con el globo a unos 10.000~m de altura.}
+    \label{fig:recepcion-video-vuelo-2}
+\end{figure}
+
+Antes del lanzamiento el video se recibía correctamente, y a partir del despegue la señal pasó a recibirse muy débil y cada vez más atenuada. Además, después del vuelo el sistema volvió a funcionar correctamente. Por eso se supone que, en el golpe que recibió el payload durante el despegue, se aflojó alguna conexión de la cadena de RF de video, lo que redujo la potencia que llegaba a la antena. Sin embargo, como la falla no se pudo reproducir, no fue posible confirmar esta hipótesis.
 
 \subsection{Hitos del vuelo}\label{hitos-del-vuelo}
 \begin{enumerate}
