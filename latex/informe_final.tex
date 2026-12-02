@@ -158,7 +158,7 @@
 \newcommand{\tesisfacultad}{Facultad de Ingeniería}
 \newcommand{\tesiscarrera}{Ingeniería Telemática}
 \newcommand{\tesisdirector}{Marcelo Abreu\\ Juan Pechiar}
-\newcommand{\tesisfecha}{6 de noviembre de 2026}
+\newcommand{\tesisfecha}{2 de diciembre de 2026}
 
 \author{}
 \date{}
@@ -237,7 +237,7 @@ Secretario: \makebox[0.65\textwidth]{\dotfill}\par
 Vocal: \makebox[0.65\textwidth]{\dotfill}\par
 {\small (Firma) \hspace{5cm} (Aclaración)}\par
 \vspace{0.5cm}
-Montevideo, 6 de noviembre de 2026\par
+Montevideo, 2 de diciembre de 2026\par
 \end{center}
 \end{spacing}
 
@@ -3937,6 +3937,35 @@ Durante el vuelo, en cambio, la señal recibida era cada vez más débil. A las 
 
 Antes del lanzamiento el video se recibía correctamente, y a partir del despegue la señal pasó a recibirse muy débil y cada vez más atenuada. Además, después del vuelo el sistema volvió a funcionar correctamente. Por eso se supone que, en el golpe que recibió el payload durante el despegue, se aflojó alguna conexión de la cadena de RF de video, lo que redujo la potencia que llegaba a la antena. Sin embargo, como la falla no se pudo reproducir, no fue posible confirmar esta hipótesis.
 
+\subsection{Análisis de APRS y NB-IoT}
+
+El APRS funcionó bien como sistema de respaldo. Durante el vuelo, las tramas de la radiosonda Vaisala fueron recibidas por distintas estaciones de radioaficionados y subidas a internet a través de sus iGates. La Tabla~\ref{tab:ranking-igate} muestra cuántos paquetes subió a aprs.fi cada radioaficionado, identificado por el indicativo de su iGate. Cuando varias estaciones reciben la misma trama, aprs.fi registra la del iGate que la sube primero, es decir, la del que tiene el enlace a internet más rápido. Por eso, la tabla no indica que CX2TG haya recibido la mayoría de las tramas, sino que además de recibirlas tenía un buen enlace a internet. CX2TG, ubicada a unos 150~km, recibió tramas hasta que el payload descendió a unos 2600~m.
+
+Después del aterrizaje no se recibían tramas LoRa, porque en el aterrizaje se desconectó el cable de su antena. Una vez que el equipo de búsqueda se acercó a la ubicación estimada, se logró recibir una trama APRS gracias al equipo de radioaficionados que acompañó la búsqueda, lo que permitió encontrar el payload.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|c|c|c|c|}
+    \hline
+    \textbf{Posición} & \textbf{iGate} & \textbf{Paquetes} & \textbf{Porcentaje} \\
+    \hline
+    1 & CX2TG-1 & 1108 & 66,1~\% \\
+    2 & CX7FH-1 & 230 & 13,7~\% \\
+    3 & CX2SC-8 & 94 & 5,6~\% \\
+    4 & CX8AF-8 & 83 & 5,0~\% \\
+    5 & CX4DPG-1 & 82 & 4,9~\% \\
+    6 & CX7ACH-1 & 75 & 4,5~\% \\
+    7 & CX2SC-15, CX5ACA y CX6BK-1 & 1 cada uno & 0,1~\% \\
+    \hline
+  \end{tabular}
+  \caption{Paquetes APRS subidos a aprs.fi por cada radioaficionado a través de su iGate.}
+  \label{tab:ranking-igate}
+\end{table}
+
+En cambio, el NB-IoT no funcionó. Según los registros de la Raspberry Pi, el módulo nunca pudo conectarse a la red, por lo que se supone que no había cobertura en la zona.
+
 \subsection{Análisis del dashboard}
 
 El día del vuelo el dashboard recibió 408 visitantes únicos, con un pico de 54 usuarios simultáneos a las 10:30, poco después de la liberación, como se ve en la Figura~\ref{fig:visitantes-dashboard}. La mayoría de los visitantes, 391, ingresó mientras el globo estaba en vuelo, y el 80~\% lo hizo desde Uruguay. A pesar de que el dashboard consulta la API cada pocos segundos, de los 496.629 pedidos recibidos solo 5 fueron bloqueados por exceso de pedidos y 2 terminaron en error del servidor, con una latencia mediana de 193~ms. Además, casi todas las consultas se hicieron al endpoint que devuelve solo los últimos datos y no el vuelo completo, lo que redujo el tráfico. Estos resultados indican que el sistema soportó la carga real sin problemas.
@@ -3949,15 +3978,16 @@ El día del vuelo el dashboard recibió 408 visitantes únicos, con un pico de 5
 \end{figure}
 
 \subsection{Hitos del vuelo}\label{hitos-del-vuelo}
+
+Finalizados el vuelo, la recuperación y el análisis posterior, se destacan los siguientes hitos.
+
 \begin{enumerate}
-  \item Subir hasta los 30.400 metros de altura
-  \item Grabar video del horizonte
-  \item Recibir telemetría en la estación terrena hasta perder la línea de vista
-  \item Apertura del paracaídas y descenso controlado
-  \item Recuperción de la totalidad de lo liberado, a excepción del globo y algunos componentes como las antenas de afuera, previstas de que no se vayan a poder reutilizar
+  \item Ascenso del globo hasta los 30.433~m de altura.
+  \item Grabación de video del horizonte desde la estratósfera.
+  \item Recepción de telemetría en la estación terrena hasta perder la línea de vista.
+  \item Apertura del paracaídas y descenso controlado del payload.
+  \item Recuperación de todo lo liberado, salvo el globo y algunos componentes, como las antenas exteriores, que ya se preveía que no se podrían reutilizar.
 \end{enumerate}
-
-
 
 \newpage
 
