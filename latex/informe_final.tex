@@ -397,7 +397,7 @@ La estación terrena envía los datos a un dashboard alojado en Google Cloud, qu
 
 \subsection*{Validación y vuelo}
 
-Antes del lanzamiento, los enlaces, el software y la autonomía del sistema se validaron con pruebas en laboratorio y a larga distancia (Sección~\ref{pruebas}). Después se realizaron los trámites y los cálculos para el inflado del globo (Sección~\ref{preparacion-liberacion}). Tras un primer intento que se pospuso, el globo se lanzó desde el Campo Militar La Calera (Sección~\ref{vuelo-resultados}).
+Antes del lanzamiento, los enlaces, el software y la autonomía del sistema se validaron con pruebas en laboratorio y a larga distancia (Sección~\ref{pruebas}). Después se realizaron los trámites y los cálculos para el inflado del globo y, tras un primer intento que se pospuso, el globo se liberó desde el Campo Militar La Calera (Sección~\ref{preparacion-liberacion}). Los resultados del vuelo se analizan en la Sección~\ref{vuelo-resultados}.
 
 \newpage
 \parte{Parte II: Fundamentos}
@@ -3408,20 +3408,20 @@ Los resultados de esta prueba, que corresponden a un vuelo simulado, se muestran
 
 \newpage
 
-\section{Preparación de la liberación}\label{preparacion-liberacion}
+\section{Liberación}\label{preparacion-liberacion}
+
+\subsection{Preparación}\label{preparacion}
 
 
-\subsection{Trámites a realizar}\label{tramites}
-
-\subsubsection{Trámites DINACIA}\label{tramites-dinacia}
+\subsubsection{Trámites con DINACIA}\label{tramites-dinacia}
 
 Para el lanzamiento se necesitaron permisos de la DINACIA. En Uruguay, el lanzamiento de un globo libre no tripulado está regulado por el Reglamento Aeronáutico Latinoamericano LAR 91, adoptado por la Dirección Nacional de Aviación Civil e Infraestructura Aeronáutica (DINACIA). Su Apéndice P clasifica estos globos en ligeros, medianos y pesados según la masa de la carga útil, y establece que ninguno puede lanzarse sin autorización del Estado, independientemente de su categoría. Por eso se presentó una solicitud formal dirigida al Director Nacional de Aviación Civil, acompañada del aval institucional de la Facultad de Ingeniería y de una descripción técnica del sistema. Con esta solicitud se inició un expediente administrativo. La primera ubicación propuesta, en el departamento de Río Negro, recibió una opinión técnica desfavorable, porque la trayectoria del globo atravesaría uno de los principales flujos de tránsito aéreo comercial del país. Se hizo una nueva propuesta, desde el Campo Militar La Calera (Lavalleja). DINACIA otorgó su conformidad técnica con tres requisitos. Se tuvo que brindar acceso a un sistema de seguimiento en tiempo real del globo, comunicarse con el Centro de Control de Tránsito Aéreo antes del lanzamiento para obtener la autorización operativa, y notificar el aterrizaje al finalizar la operación. Por lo tanto, la DINACIA emitió un NOTAM que habilitó el lanzamiento el día y la franja horaria específicos para desarrollar todo el vuelo.
 
-\subsubsection{Trámites Fuerza Aérea}\label{tramites-fuerza-aerea}
+\subsubsection{Trámites con Fuerza Aérea}\label{tramites-fuerza-aerea}
 
 El lanzamiento se hizo en el Campo Militar La Calera, cercano a Minas, Lavalleja. Es una zona en la que no hay mucho tráfico aéreo y la DINACIA permite el lanzamiento. Como el Campo depende de la Brigada Aérea I de la Fuerza Aérea Uruguaya, fue necesario gestionar una autorización ante su Comandante. Para ello, se presentó una nota formal en la que se describía el proyecto y se solicitaba el uso del predio en las fechas previstas. Se adjuntó la documentación del expediente de DINACIA como respaldo de la autorización aeronáutica. La Brigada autorizó el uso del campo exclusivamente para los fines académicos descritos. Se tuvo que enviar previamente la lista de todas las personas que concurrirían al predio, con sus datos, para coordinar su acceso. Esto implicó que, cada vez que se reprogramó el lanzamiento, hubo que notificar a la Brigada y solicitar nuevamente el uso del predio para la nueva fecha.
 
-\subsection{Cálculo de helio requerido}\label{calculo-de-la-cantidad-de-helio}
+\subsubsection{Cálculo de helio requerido}\label{calculo-de-la-cantidad-de-helio}
 
 Para cargar la cantidad correcta de helio no se mide el volumen directamente. Se ata una botella de agua al cuello del globo como contrapeso y se carga helio hasta que el globo sostiene la botella en el aire, sin que suba ni baje. En ese punto la fuerza neta del globo es igual al peso de la botella.
 
@@ -3451,8 +3451,6 @@ Durante el inflado el payload y el paracaídas no están atados al globo. Por es
 
 A la masa de la botella se le restó la masa del cilindro para inflar el globo, que queda colgado del cuello durante el llenado y también lo sostiene el globo. La masa final de la botella fue de 2,925~kg.
 
-\section{Vuelo y resultados}\label{vuelo-resultados}
-
 \subsection{Liberación "MANTECA I"}\label{liberacion-manteca-i}
 
 La primera liberación, MANTECA I, estaba planificada en el Campo Militar La Calera. Durante su preparación se detectaron varios problemas. Las caídas de tensión en la alimentación del PLUTO SDR afectaban su funcionamiento, el sistema no contaba con un watchdog que lo reiniciara ante una falla y el interruptor de encendido estaba dentro del payload. Si bien había un protocolo de armado, cada vez que el sistema se apagaba había que volver a armar todo el payload. Por estos motivos y otros factores externos, se decidió posponer la misión. 
@@ -3463,15 +3461,15 @@ La primera liberación, MANTECA I, estaba planificada en el Campo Militar La Cal
 
 Para el inflado del globo se requieren una lona, el tanque de helio con su regulador de presión, una manguera, el cilindro de inflado, una cuerda, la botella usada como contrapeso, una lona de tela, guantes de látex, tres bandas de látex, una argolla, cinta aislante, precintos, una tijera o pinza y la tanza que une el globo con el payload.
 
-Primero se definió la ubicación para inflar el globo y se desplegó la lona en el piso. Después se llevó el tanque de helio hasta ese lugar y se conectaron el tanque, la manguera y el cilindro de inflado. Por precaución, el cilindro se ató al tanque con una cuerda. Luego se ató al cilindro la botella con el peso calculado para la cantidad de helio deseada. Por último, como precaución adicional, se colocó la lona de tela en la entrada del cilindro donde va el globo. En la Figura~\ref{fig:inflado-globo} se muestra el inflado, donde el cilindro de inflado es el tubo verde conectado a la manguera que lleva al tanque de helio.
+Primero se definió la ubicación para inflar el globo y se desplegó la lona en el piso. Después se llevó el tanque de helio hasta ese lugar y se conectaron el tanque, la manguera y el cilindro de inflado. Por precaución, el cilindro se ató al tanque con una cuerda. Luego se ató al cilindro la botella con el peso calculado para la cantidad de helio deseada. En la Figura~\ref{fig:inflado-globo} se muestra el inflado, donde el cilindro de inflado es el tubo verde conectado a la manguera que lleva al tanque de helio.
 
 Con todo preparado, el inflado y el cierre del globo se realizaron con los siguientes pasos.
 \begin{enumerate}
-  \item Ponerse guantes de látex, sacar el globo y colocar su boquilla en el cilindro.
+  \item Ponerse guantes de látex, sacar el globo, pasar la argolla por la boquilla del globo y colocar la boquilla en el cilindro, como se ve en la Figura~\ref{fig:inflado-globo}.
   \item Sujetar la boquilla al cilindro con las tres bandas de látex bien ajustadas, para que no se escape el helio. Una persona sostiene la boquilla y se verifica que quede bien sujeta al cilindro.
   \item Otras dos personas controlan que el viento no se lleve el globo. Si el globo se va hacia un lado, lo frenan solo con la palma de la mano.
   \item Inflar hasta que el globo quede en equilibrio con la botella y la levante un poco, para asegurar que tenga empuje. Como método alternativo para controlar la cantidad de helio cargada, durante el inflado se puede ir viendo la presión del tanque y calcular cuánto helio queda en él.
-  \item Apretar el cuello del globo y quitar las bandas de látex del cilindro. Mientras una persona sigue apretando el cuello, otra pliega la boquilla y pasa una argolla por el pliegue.
+  \item Apretar el cuello del globo y quitar las bandas de látex del cilindro. Mientras una persona sigue apretando el cuello, otra pliega la boquilla y pasa la argolla por el pliegue.
   \item Atar el pliegue con una banda de látex o una cuerda, para que la boquilla quede plegada, y cubrirla con bastante cinta aislante.
   \item Colocar un precinto, cortar el sobrante con una tijera o pinza y dar varias vueltas de cinta aislante por encima.
   \item Pasar por la argolla la tanza que viene del payload y atarla al extremo superior del paracaídas.
@@ -3495,7 +3493,48 @@ Con todo preparado, el inflado y el cierre del globo se realizaron con los sigui
 \end{figure}
 
 
-\newpage
+\subsubsection{Conexión del globo, el paracaídas y el payload}\label{conexion-tren-de-vuelo}
+
+Después del inflado se conectaron el globo, el paracaídas, el payload y la radiosonda Vaisala, como se muestra en la Figura~\ref{fig:tren-de-vuelo}, donde los números indican los puntos de unión. Primero se ató la radiosonda Vaisala, que transmite por APRS, a la parte inferior del payload con 5~m de tanza y un nudo (punto 1). Después se ató el paracaídas a una de las grampas de la tapa superior del payload (punto 3) y unos 10~m de tanza a la otra grampa (punto 2). Sobre esa tanza se colocó el quematanza. Su circuito está dentro del payload y tiene dos cables hacia afuera, que lo conectan a la batería, y el nicromo se enrolla alrededor de la tanza y se conecta a esos dos cables. Por último, la tanza se pasó por la argolla del globo (punto 4) y se ató al extremo superior del paracaídas (punto 5).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=9cm,keepaspectratio]{./imagenes/tren-de-vuelo.png}
+    \caption{Conexión del globo, el paracaídas, el payload y la radiosonda Vaisala. Los números indican los puntos de unión.}
+    \label{fig:tren-de-vuelo}
+\end{figure}
+
+A su vez, se mandaron a imprimir en 3D dos piezas para ordenar las cuerdas. Un disco con cuatro ranuras separa las cuatro cuerdas del paracaídas para que no se enreden, y una pieza rectangular con dos agujeros separa la tanza de la cuerda del paracaídas.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{9.6cm}
+        \centering
+        \begin{subfigure}[b]{\linewidth}
+            \centering
+            \includegraphics[height=6cm,keepaspectratio]{./imagenes/payload-separadores-recorte.jpg}
+            \caption{}
+        \end{subfigure}
+    \end{minipage}
+    \hspace{0.2cm}
+    \begin{minipage}[c]{4.6cm}
+        \centering
+        \begin{subfigure}[b]{\linewidth}
+            \centering
+            \includegraphics[height=2.4cm,keepaspectratio]{./imagenes/separador-rectangular.png}
+            \caption{}
+        \end{subfigure}
+
+        \vspace{0.2cm}
+        \begin{subfigure}[b]{\linewidth}
+            \centering
+            \includegraphics[height=2.4cm,keepaspectratio]{./imagenes/separador-circular.png}
+            \caption{}
+        \end{subfigure}
+    \end{minipage}
+    \caption{Piezas impresas en 3D para ordenar las cuerdas. (a) payload con el paracaídas conectado, (b) pieza rectangular que separa la tanza de la cuerda del paracaídas y (c) disco que separa las cuatro cuerdas del paracaídas.}
+    \label{fig:separadores}
+\end{figure}
 
 \subsubsection{Procedimiento de localización y recuperación}\label{localizacion-recuperacion}
 
@@ -3528,7 +3567,7 @@ Para mejorar la recepción, el equipo se fue desplazando lentamente, frenando ca
     \label{fig:recuperacion}
 \end{figure}
 
-\subsubsection{Análisis del vuelo}\label{analisis-del-vuelo}
+\section{Análisis del vuelo}\label{vuelo-resultados}
 
 \begin{figure}[H]
     \centering
@@ -3537,7 +3576,7 @@ Para mejorar la recepción, el equipo se fue desplazando lentamente, frenando ca
     \label{fig:globo-ascenso}
 \end{figure}
 
-\paragraph{Hitos del vuelo}\label{hitos-del-vuelo}
+\subsection{Hitos del vuelo}\label{hitos-del-vuelo}
 \begin{enumerate}
   \item Subir hasta los 30.400 metros de altura
   \item Grabar video del horizonte
@@ -3553,7 +3592,7 @@ Para mejorar la recepción, el equipo se fue desplazando lentamente, frenando ca
     \label{fig:captura-video-estratosfera}
 \end{figure}
 
-\paragraph{Observaciones basados en la información obtenida}\label{observaciones-basados-en-la-informaciuxf3n-obtenida}
+\subsection{Observaciones basados en la información obtenida}\label{observaciones-basados-en-la-informaciuxf3n-obtenida}
 \begin{itemize}
   \item La velocidad se mantuvo entre 4 y 5 m/s en toda la subida, con una leve aceleración por encima de los 22 km. El estallido fue a 30.433 m.
   \item El paracaídas funcionó, pero más rápido de lo previsto. Tras el estallido cayó a más de -53,4 m/s y se fue frenando hasta -7,7 m/s por debajo de los 3 km. Se apuntó a unos 5 m/s al tocar tierra.
@@ -3578,7 +3617,7 @@ Para mejorar la recepción, el equipo se fue desplazando lentamente, frenando ca
   \item Los tres huecos en las graficas de vuelo 3D son producto de dos veces que se apago la Raspberry Pi del payload y una vez que se apago la estacion terrena por falta de energía en la batería que la estaba alimentando. Que el payload se haya apagado y vuelto a prender indica el correcto funcionamiento del cirtcuito NE555N. En las graficas generadas a partir de los datos capturados por el payload, se puede ver como se apaha la Rasberry Pi justo antes de tocar tierra.
 \end{itemize}
 
-\paragraph{Trayectoria y datos del vuelo}\label{vuelo-en-google-earth}
+\subsection{Trayectoria y datos del vuelo}\label{vuelo-en-google-earth}
 
 Con las posiciones recibidas se reconstruyó la trayectoria del vuelo en Google Earth. En la Figura~\ref{fig:vuelo-arriba} se muestra la vista superior, con la distancia lineal recorrida y el perfil del terreno, y en la Figura~\ref{fig:vuelo-costado} se muestran una vista lateral y dos vistas en 3D.
 
@@ -3701,7 +3740,7 @@ Por último, en la Tabla~\ref{tab:paquetes-recibidos} se resume la cantidad de p
   \label{tab:paquetes-recibidos}
 \end{table}
 
-\paragraph{Análisis de la transmisión de video}\label{analisis-transmision-video}
+\subsection{Análisis de la transmisión de video}\label{analisis-transmision-video}
 
 
 \newpage
