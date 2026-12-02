@@ -3103,11 +3103,37 @@ Para rechazar interferencias fuera de banda, evitar la saturación y la intermod
 \subsection{Receptor y demodulación}\label{receptor-cap}
 \subsubsection{Receptor}\label{receptor}
 
-Para recibir el video, se evaluaron varias opciones. \cite{ref49} compara distintos tipos de SDR, de distinto precio, frecuencias de operación y resolución de ADC.
+Para recibir el video, se evaluaron varias opciones. \cite{ref49} compara distintos tipos de SDR, de distinto precio, frecuencias de operación y resolución de ADC, como se muestra en la Tabla~\ref{tab:comparacion-sdr}.
 
-\includegraphics[width=\linewidth,keepaspectratio]{./imagenes/image5.png}
+\begin{table}[H]
+\centering
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\raggedright\arraybackslash}m{2.6cm}|>{\centering\arraybackslash}m{1.6cm}|>{\centering\arraybackslash}m{1.6cm}|>{\centering\arraybackslash}m{2.1cm}|>{\centering\arraybackslash}m{1.4cm}|>{\centering\arraybackslash}m{1.3cm}|>{\centering\arraybackslash}m{1.3cm}|}
+\hline
+\textbf{SDR} & \textbf{Frec. mín. (MHz)} & \textbf{Frec. máx. (MHz)} & \textbf{Ancho de banda RX (MHz)} & \textbf{ADC (bits)} & \textbf{Trans\-mite} & \textbf{Precio (USD)} \\
+\hline
+RTL-SDR\newline (R820T/R860/\newline R828D) & 24 & 1766 & 3,2 / 2,56 estable & 8 & No & \textasciitilde30 \\
+\hline
+Funcube Pro+ & 0,15\par 410 & 260\par 2050 & 0,192 & 16 & No & \textasciitilde200 \\
+\hline
+Airspy & 24 & 1800 & 10 & 12 & No & 199 \\
+\hline
+SDRPlay & 0,1 & 2000 & 8 & 12 & No & 149 \\
+\hline
+HackRF & 30 & 6000 & 20 & 8 & Sí & 299 \\
+\hline
+BladeRF & 300 & 3800 & 40 & 12 & Sí & 400 y 650 \\
+\hline
+USRP 1 & DC & 6000 & 64 & 12 & Sí & 700 \\
+\hline
+\end{tabular}
+}
+\caption{Comparación de receptores SDR \cite{ref49}.}
+\label{tab:comparacion-sdr}
+\end{table}
 
-\cite{ref43} destaca al RTL-SDR como un receptor de ultra bajo costo que es ideal para el análisis espectral básico, muy utilizado en proyectos de globos para recibir telemetría y datos de GPS.
+El RTL-SDR se destaca como un receptor de ultra bajo costo, ideal para el análisis espectral básico y muy utilizado en proyectos de globos para recibir telemetría y datos de GPS \cite{ref43}.
 
 El RTL-SDR ha sido utilizado como receptor de video digital en diversos proyectos experimentales. El proyecto OH3VHH-1 recibió transmisiones DVB-S1 desde un globo estratosférico \cite{ref51}, el Horus Project empleó RTL-SDR para la recepción de DATV de gran altitud \cite{ref52}, y radioaficionados utilizaron este mismo dispositivo para recibir las transmisiones DVB-S de la Estación Espacial Internacional (ISS) \cite{ref53}.
 
@@ -3121,6 +3147,8 @@ Para resolver la transmisión en DVB-S2, se utilizará la librería gr-dvbs2rx. 
 
 Además, proporciona la aplicación dvbs2-tx para la transmisión. Al igual que la aplicación de recepción, conecta los bloques de procesamiento de transmisión. Las aplicaciones de transmisión y recepción son altamente personalizables mediante las opciones de línea de comandos y admiten el uso de dispositivos SDR (RTL-SDR, USRP, PlutoSDR y BladeRF) como interfaces de entrada/salida \cite{ref66}.
 
+
+\newpage
 \section{Dashboard}\label{dashboard}
 
 \subsection{Diseño del dashboard}\label{diseno-dashboard}
