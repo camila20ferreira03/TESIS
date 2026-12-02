@@ -2294,6 +2294,9 @@ Si en cambio la Raspberry Pi arranca y manda aunque sea un latido, $C_1$ vuelve 
 
 \subsection{Switch de encendido}\label{switch-encendido}
 
+Para encender y apagar el sistema sin tener que sacar y volver a poner las pilas, se incorporó un switch mecánico de encendido. Retirar las pilas implicaba desarmar esa parte del payload y mover varios componentes, lo que llevaba mucho tiempo. Con el switch, las baterías pueden quedar instaladas de forma permanente.
+
+En un principio, el switch se colocó dentro del payload, por motivos de espacio y para no tener que modificar la carcasa exterior. Sin embargo, durante las pruebas hubo que desarmar y volver a armar el payload varias veces solo para apagar y encender el sistema. Por eso se decidió llevar el switch al exterior de la carcasa, de forma que se pueda usar sin abrir el payload (Sección~\ref{cambios-despues-del-primer-intento-de-liberacion-estructura}).
 
 \newpage
 \section{Implementación del software}\label{software-a-bordo}
