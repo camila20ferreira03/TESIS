@@ -2942,26 +2942,7 @@ Se seleccionó el Rocketman High Altitude Balloon Parachute de 4 ft. Cumple con 
 
 El descenso comienza cuando revienta el globo o cuando actúa el sistema de liberación descrito en la sección~\ref{sistema-de-liberacion-del-globo}.
 
-\subsection{Procedimiento de localización y recuperación}\label{localizacion-recuperacion}
-
-Como el payload no pudo conectarse a la red NB-IoT, se tuvo que recurrir a otra estrategia para localizarlo. Primero se utilizo la última trama de telemetría recibida por LoRa para estimar la ubicación aproximada. Luego, estando cerca de la ubicación, con ayuda de Ricardo Pereyra y Pablo Vidal, se detectó que el modulo APRS seguia transmitiendo. Utilizando un receptor de APRS y una antena direccional, se detectaban picos en el espectro, pero no se lograba decoficiar la señal.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/busqueda-aprs.jpg}
-    \caption{Busqueda del payload mediante el módulo APRS.}
-    \label{fig:busqueda-aprs}
-\end{figure}
-
-Después de varias veces frenando y avanzando, se logró decodificar la señal y obtener la ubicación exacta del payload. 
-
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/recuperacion.jpg}
-    \caption{Estado del payload al momento de la recuperación.}
-    \label{fig:recuperacion}
-\end{figure}
+\newpage
 
 \parte{Parte IV: Diseño e implementación del sistema terrestre}
 
@@ -3414,6 +3395,29 @@ Para el enlace de video, se tenían 112.58 dB de atenuación de espacio libre. S
 \end{figure}
 
 
+
+\subsection{Liberación MANTECA II}\label{liberacion-manteca-ii}
+
+\subsubsection{Procedimiento de localización y recuperación}\label{localizacion-recuperacion}
+
+Como el payload no pudo conectarse a la red NB-IoT, se tuvo que recurrir a otra estrategia para localizarlo. Primero se utilizo la última trama de telemetría recibida por LoRa para estimar la ubicación aproximada. Luego, estando cerca de la ubicación, con ayuda de Ricardo Pereyra y Pablo Vidal, se detectó que el modulo APRS seguia transmitiendo. Utilizando un receptor de APRS y una antena direccional, se detectaban picos en el espectro, pero no se lograba decoficiar la señal.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/busqueda-aprs.jpg}
+    \caption{Busqueda del payload mediante el módulo APRS.}
+    \label{fig:busqueda-aprs}
+\end{figure}
+
+Después de varias veces frenando y avanzando, se logró decodificar la señal y obtener la ubicación exacta del payload. 
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth,keepaspectratio]{./imagenes/recuperacion.jpg}
+    \caption{Estado del payload al momento de la recuperación.}
+    \label{fig:recuperacion}
+\end{figure}
 
 \subsection{Trámites}\label{tramites}
 
