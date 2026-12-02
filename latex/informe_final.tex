@@ -418,8 +418,6 @@ Gran parte de los satélites orbitan en la termosfera, llamada Órbita Terrestre
 
 Otro factor determinante para el éxito operativo de los globos estratosféricos es el viento. Debido a su enorme superficie, los globos experimentan un alto arrastre, incluso en la atmósfera reducida de la estratosfera. Los vientos tienden a moverse de forma horizontal, pero su dirección cambia según la altitud. Sin medios activos de resistencia, la tendencia natural de estas naves es moverse a la deriva con los vientos predominantes, lo que constituye su mayor limitación operativa. Además, las ráfagas de viento repentinas son peligrosas, ya que pueden superar la resistencia de los materiales y atentar contra la integridad estructural de la plataforma \cite{ref4}.
 
-\pendiente{Buscar velociad de los vientos, si no esta puesto mas adelante}
-
 \newpage
 
 \section{Física del vuelo}\label{fisica-del-vuelo}
@@ -704,18 +702,6 @@ UART (Universal Asynchronous Receiver-Transmitter) es un protocolo de comunicaci
 \end{figure}
 
 Cada línea permanece en HIGH por defecto y, como se observa en la Figura~\ref{fig:uart-trama}, cada trama comienza con un bit de arranque en LOW que avisa al receptor el inicio de la transmisión. Le siguen entre 5 y 9 bits de datos, enviados desde el bit menos significativo (LSB). Luego se envia un bit de paridad opcional para detectar errores y uno o dos bits de parada en HIGH que cierran la trama. Al recibirla, la UART receptora muestrea la línea con su propio reloj, reconstruye los bits y los entrega nuevamente en paralelo. Ambos dispositivos deben configurarse previamente con el mismo \textit{baud rate} y el mismo formato de trama, ya que cada uno usa su propio reloj interno\cite{ref83}. 
-
-\newpage
-
-\section{Componentes electrónicos}\label{componentes-electronicos}
-
-\subsection{Transistores}\label{transistores}
-
-\hl{PENDIENTE (TRANSISTORES)}
-
-\subsection{NE555N}\label{ne555n}
-
-\hl{PENDIENTE (NE555N)}
 
 \newpage
 
