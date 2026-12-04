@@ -293,84 +293,84 @@ globo estratosférico; telemetría; transmisión de video en tiempo real; LoRa; 
 
 En este proyecto se propone diseñar y construir una plataforma estratosférica capaz de transmitir video y datos en tiempo real desde la estratosfera hasta la superficie terrestre.
 
-Las plataformas estratosféricas son vehículos que operan en la estratosfera, la capa de la atmósfera ubicada entre 10~km y 50~km de altura. Entre estas plataformas se encuentra el globo sonda o globo meteorológico, que es un globo de látex inflado normalmente con helio que transporta una carga colgada. A medida que asciende, la presión exterior disminuye y el globo se expande hasta que estalla y la carga desciende de nuevo hacia la superficie terrestre.
+Las plataformas estratosféricas son vehículos que operan en la estratosfera, la capa de la atmósfera ubicada entre 10~km y 50~km de altura. Entre estas plataformas se encuentra el globo satélite, traducción del término en inglés \textit{balloon-sat}, que es un globo de látex inflado normalmente con helio que transporta una carga colgada. Dicha carga está conformada por subsistemas similares a los de un satélite, como energía, procesamiento, sensores y comunicaciones, y se utiliza en proyectos educativos y universitarios para experimentar con este tipo de sistemas. A medida que el globo asciende, la presión exterior disminuye, lo que hace que el globo se expanda hasta estallar y luego la carga desciende de nuevo hacia la superficie terrestre.
 
-El proyecto consiste en desarrollar la carga del globo sonda, también llamada \textit{payload}, que durante el vuelo capturará video y datos de telemetría, como la posición, la temperatura y la presión, y los transmitirá en tiempo real desde la estratosfera hacia tierra. Para recibirlos, se construirá una estación terrena formada por antenas y receptores. Se diseñará un sistema de comunicación que minimice el consumo de energía y maximice la calidad de la transmisión. El payload descenderá de forma controlada para poder recuperarlo, lo que permitirá su análisis y reutilización. A su vez, el sistema incorporará un panel de control alojado en la nube para visualizar los datos obtenidos.
+El proyecto consiste en desarrollar la carga del globo satélite, también llamada \textit{payload}, que durante el vuelo capturará video y datos de telemetría, como la posición, la temperatura y la presión, y los transmitirá en tiempo real desde la estratosfera hacia tierra. Para recibirlos, se construirá una estación terrena formada por antenas y receptores. Se diseñará un sistema de comunicación que minimice el consumo de energía y maximice la calidad de la transmisión. El payload descenderá de forma controlada para poder recuperarlo, lo que permitirá su análisis y reutilización. A su vez, el sistema incorporará un panel de control alojado en la nube para visualizar los datos obtenidos.
 
 \subsection{Motivación}\label{motivaciuxf3n}
 
 El proyecto permite explorar una área tecnológica emergente con creciente relevancia en el ámbito aeroespacial y de las telecomunicaciones, vinculada al uso de plataformas estratosféricas para la observación, comunicación y experimentos. Estas plataformas presentan desafíos particulares, especialmente en la comunicación eficiente y confiable en entornos dinámicos y con recursos limitados, un problema central que está también presente en satélites de baja órbita (LEO).
 
-Por otro lado, la altura alcanzada por el dispositivo permitirá registrar grandes áreas del país, lo que resultará útil para aplicaciones como la detección de incendios y el monitoreo de distintas zonas. Los datos de telemetría también permiten analizar las condiciones climáticas. La implementación de lo que se conoce como \textit{balloon-sat} o globo satelite permite estudiar estos desafíos en un entorno real, aplicando tecnologías modernas para la toma de decisiones a la hora de la comunicación con la estación terrestre.
+Por otro lado, la altura alcanzada por el payload permitirá filmar grandes áreas del país, lo que podría ser útil para aplicaciones como la detección de incendios y el monitoreo de distintas zonas. Los datos de telemetría también permiten analizar las condiciones meteorológicas. La implementación de un globo satélite (\textit{balloon-sat}) permite estudiar estos desafíos en un entorno real y evaluar distintas tecnologías para la comunicación con la estación terrena.
 
 El proyecto da la oportunidad de adquirir experiencia práctica en el diseño de sistemas de comunicación, integración de hardware y software, y análisis de datos en condiciones cercanas a las espaciales. Esto contribuye a la formación académica y a la generación de conocimiento para futuras investigaciones y desarrollos en la industria aeroespacial y de telecomunicaciones.
 
 \subsection{Objetivo general}\label{objetivo-general}
 
-El objetivo general del proyecto es desarrollar un sistema de transmisión para enviar datos de telemetría y video en tiempo real desde un globo sonda en la estratosfera hasta una estación terrena que minimice el consumo de energía y maximice la calidad del streaming. La misión terminará una vez encontrado el globo sonda y habiendo obtenido todos los datos.
+El objetivo general del proyecto es desarrollar un sistema de transmisión que envíe datos de telemetría y video en tiempo real desde un globo satélite en la estratosfera hasta una estación terrena, compuesta por antenas y equipos de recepción, minimizando el consumo de energía y maximizando la calidad del video. La misión abarca desde el lanzamiento hasta la recuperación del payload (carga del globo) y la descarga de los datos guardados a bordo.
 
 \subsection{Objetivos específicos}\label{objetivos-especificos}
 
-Para cumplir con el objetivo general planteado, se definió una serie de objetivos específicos orientados al diseño, implementación y validación del sistema de comunicación del globo sonda:
+Para cumplir con el objetivo general planteado, se definió una serie de objetivos específicos orientados al diseño, la implementación y la validación del sistema de comunicación del globo satélite.
 
 \begin{itemize}
 \item
-  Desarrollar un dispositivo capaz de soportar las condiciones atmosféricas hasta 30 km de altura desde el suelo.
+  Desarrollar un payload capaz de soportar las condiciones atmosféricas de la estratosfera, como la baja presión y las bajas temperaturas, hasta 30~km de altura.
 \item
-  La arquitectura del dispositivo debe ser robusta ante fallas inesperadas.
+  Diseñar la arquitectura del payload para que siga funcionando ante fallas inesperadas, como las siguientes.
   \begin{itemize}
   \item
-    Falla en GPS, unidad de procesamiento, transmisor o cámara.
+    Falla del GPS, de la unidad de procesamiento, de un transmisor o de la cámara.
   \item
-    Falla de energía o bajo nivel de batería por pico de consumo debido a sobreconsumo de algún componente.
+    Falla de energía o bajo nivel de batería por un consumo mayor al previsto en algún componente.
   \item
-    Explosión temprana del globo.
+    Explosión del globo antes de alcanzar la altura prevista.
   \end{itemize}
 \item
-  Con un globo sonda, subir el dispositivo hasta la estratosfera.
+  Elevar el payload hasta la estratosfera mediante un globo estratosférico.
 \item
-  Habrá un tiempo máximo de vuelo de 3 horas. Una vez transcurrido el tiempo se construirá un sistema de amortiguación para el dispositivo.
+  Limitar el tiempo de vuelo a un máximo de 3 horas mediante un sistema de liberación que, una vez transcurrido ese tiempo, separe el payload del globo. Construir un sistema que permita un descenso controlado del payload.
 \item
-  En caso de ruptura del globo o salida de un área especificada, también se forzará la caída y se comenzará el descenso.
+  Activar el sistema de liberación si el payload sale de un área definida antes del vuelo, para iniciar el descenso.
 \item
-  En todo momento, desde la salida hasta el aterrizaje, el dispositivo debe sensar datos de telemetría, guardarlos localmente y además enviarlos a la estación terrena al menos cada 10 segundos.
+  Medir datos de telemetría durante todo el vuelo, desde la liberación hasta el aterrizaje, guardarlos en el payload y enviarlos a la estación terrena al menos cada 10~segundos.
 \item
-  Telemetría:
+  Medir las siguientes variables de telemetría.
   \begin{itemize}
   \item
-    Temperatura exterior e interior (sensor de temperatura).
+    Temperatura exterior e interior del payload.
   \item
-    Posición (GPS).
+    Posición mediante GPS.
   \item
-    Presión atmosférica (barómetro).
+    Presión atmosférica mediante un barómetro.
   \item
-    Estado de batería.
+    Estado de la batería, es decir, su tensión y su corriente.
   \end{itemize}
 \item
-  Cuando llegue a la estratosfera se abrirá una ventana de al menos 20 minutos para transmitir el video en tiempo real.
+  Transmitir video en tiempo real durante al menos 20 minutos una vez que el payload llegue a la estratosfera.
 \item
-  Disminuir las funcionalidades dependiendo del consumo de la batería.
+  Desactivar las funciones de mayor consumo, como la transmisión de video, cuando el nivel de la batería sea bajo.
 \item
-  Desarrollar una estación terrena con una antena direccional que reciba los datos de telemetría y de fotos/video, y que los envíe a la nube para ser mostrados en el dashboard. Se deberá implementar un sistema de orientación de antena y estructura de soporte. Tendrá integrada una calculadora para mediciones de la calidad del enlace.
+  Desarrollar una estación terrena con antenas direccionales que reciba la telemetría y el video y los envíe a la nube para mostrarlos en un panel de control (dashboard). La estación debe contar con una estructura de soporte que permita orientar las antenas hacia el payload, y con una herramienta para medir la calidad del enlace.
 \item
-  Desarrollar un dashboard con arquitectura segura y tolerante a fallos para observar la telemetría, fotos/video en tiempo real y calidad de enlace.
+  Desarrollar un dashboard con una arquitectura segura y tolerante a fallos para observar en tiempo real la telemetría, el video y la calidad del enlace.
 \item
-  El sistema deberá cumplir con las regulaciones aeronáuticas y de telecomunicaciones actuales.
+  Asegurar que el proyecto cumpla con las regulaciones aeronáuticas y de telecomunicaciones vigentes en Uruguay.
 \item
-  Implementar un sistema para acotar la ubicación del dispositivo cuando está por aterrizar.
+  Implementar un sistema para conocer la ubicación del payload durante el final del descenso y después del aterrizaje, para poder recuperarlo.
 \end{itemize}
 
 \subsection{Restricciones}\label{restricciones}
 
-El diseño y desarrollo del sistema se encuentra principalmente condicionado por las siguientes restricciones:
+El diseño y el desarrollo del sistema se encuentran condicionados principalmente por las siguientes restricciones.
 
 \begin{itemize}
 \item
-  \textbf{Presupuesto:} el proyecto cuenta con un presupuesto menor a USD 2.500.
+  \textbf{Presupuesto:} el proyecto cuenta con un presupuesto inferior a USD~2.500.
 \item
-  \textbf{Peso y capacidad de elevación:} la capacidad de carga está limitada por el empuje del helio. Esto impone una restricción de peso en el dispositivo, ya que la carga útil no debe superar cierto peso, para alcanzar el objetivo de altura de 30 km.
+  \textbf{Peso y capacidad de elevación:} la capacidad de elevación del globo está limitada por el empuje del helio. Por eso, el payload no debe superar cierto peso para que el globo alcance los 30~km de altura.
 \item
-  \textbf{Autonomía de la batería:} las baterías en conjunto deben tener una autonomía suficiente para poder ubicarlo cuando aterrice, como mínimo 10 horas.
+  \textbf{Autonomía de la batería:} las baterías deben tener una autonomía de al menos 10 horas, suficiente para cubrir el vuelo y la búsqueda del payload después del aterrizaje.
 \end{itemize}
 
 % 
@@ -379,29 +379,57 @@ El diseño y desarrollo del sistema se encuentra principalmente condicionado por
 
 \section{Solución propuesta}\label{solucion-propuesta}
 
-Para cumplir con los objetivos dentro de las restricciones planteadas, se propuso una solución dividida en dos partes, el sistema de vuelo y el sistema terrestre. El diseño prioriza componentes de bajo costo, livianos y de bajo consumo, y una arquitectura que siga funcionando ante fallas parciales.
+Para cumplir con los objetivos dentro de las restricciones planteadas, se propuso una solución dividida en dos partes, el sistema de vuelo y el sistema terrestre. El sistema de vuelo incluye el payload (la carga), que asciende con el globo, junto con su estructura y sus conexiones. El sistema terrestre está formado por la estación terrena, que funciona como base de recepción, y el dashboard (panel de control), donde se publican los datos. El diseño prioriza componentes de bajo costo, livianos y de bajo consumo, y una arquitectura que siga funcionando ante fallas parciales.
 
 \subsection*{Sistema de vuelo}
 
-El sistema de vuelo está formado por un globo de látex inflado con helio, un paracaídas y el payload.
+El sistema de vuelo está formado por un globo de látex inflado con helio, un paracaídas para un descenso controlado y el payload.
 
-La telemetría incluye la posición (GPS NEO-6M), la temperatura exterior (PT100 con conversor MAX31865), la temperatura interior, la presión atmosférica (MS5611) y el estado de la batería (INA226). Se transmite cada 10 segundos con un módulo LoRa E22-400T22S en la banda de 433~MHz. El video se captura con una cámara Raspberry Pi, se comprime en H.264 a 720x480 píxeles y 30~fps, y se transmite con el estándar DVB-S2 mediante un ADALM-PLUTO SDR y un amplificador de potencia, en la banda de radioaficionados de 1240~MHz. Ambos enlaces usan antenas monopolo, que mantienen la cobertura aunque el payload gire (Secciones~\ref{transmisiuxf3n}, \ref{telemetruxeda}, \ref{video} y~\ref{antenas-transmisiuxf3n-de-video-y-telemetruxeda}).
+El procesamiento principal del payload es una Raspberry Pi, que gestiona la adquisición de datos, la transmisión de la telemetría y del video y el control del vuelo. A ella se conecta un sistema de sensado formado por un GPS (NEO-6M) que mide la posición, un sensor PT100 con conversor MAX31865 que mide la temperatura exterior, un sensor de temperatura interior, un barómetro (MS5611) que mide la presión atmosférica y un sensor de tensión y corriente (INA226) que mide el estado de la batería. Para la transmisión de la telemetría se usa un módulo de radio LoRa (E22-400T22S), una tecnología de largo alcance y bajo consumo, que transmite cada 10 segundos en la banda de 433~MHz.
 
-Para el seguimiento y la recuperación se agregaron dos sistemas independientes del enlace principal. Una radiosonda Vaisala RS41-SG transmite su posición por APRS, que reciben las estaciones de radioaficionados y publican en aprs.fi. Un módulo NB-IoT Quectel BC660K-GL envía la posición GPS a través de la red de Antel durante el final del descenso y después del aterrizaje (Sección~\ref{telemetruxeda}).
+El payload también cuenta con una cámara Raspberry Pi que captura video. El video se comprime en H.264 a 720x480 píxeles y 30~fps y se transmite con el estándar de televisión digital DVB-S2 mediante una radio definida por software (ADALM-PLUTO) y un amplificador de potencia, en la banda de radioaficionados de 1240~MHz.
 
-El procesamiento principal es una Raspberry Pi, que ejecuta un software organizado en hilos independientes para la adquisición de telemetría, la transmisión de telemetría, la captura y transmisión de video, y el control del vuelo. Todos los datos se guardan además localmente, para recuperarlos cuando se encuentre el payload. Un circuito watchdog basado en un NE555 reinicia la Raspberry Pi si deja de responder (Secciones~\ref{payload} y~\ref{software-a-bordo}).
+Ambos enlaces, el de telemetría y el de video, usan antenas monopolo ubicadas en el exterior del payload, a sus costados (Secciones~\ref{transmisiuxf3n}, \ref{telemetruxeda}, \ref{video} y~\ref{antenas-transmisiuxf3n-de-video-y-telemetruxeda}).
 
-La energía la provee un banco de baterías en configuración 5S3P, dimensionado para cubrir el vuelo y la búsqueda posterior (Sección~\ref{sistema-de-energuxeda}). El payload es una caja de aluminio con una capa interior de poliestireno expandido, que le da rigidez y aísla los componentes del frío de la estratosfera (Sección~\ref{estructura-integracion}). El descenso comienza cuando el globo estalla o cuando actúa el sistema de liberación, y se frena con un paracaídas de 4~ft dimensionado para tocar tierra a unos 5~m/s (Sección~\ref{lanzamiento}).
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.22\linewidth}
+        \centering
+        \includegraphics[height=7cm,keepaspectratio]{./imagenes/tren-de-vuelo.pdf}
+        \caption{}
+    \end{subfigure}
+    \hspace{0.5cm}
+    \begin{subfigure}[b]{0.65\linewidth}
+        \centering
+        \includegraphics[height=7cm,keepaspectratio]{./imagenes/payload-laboratorio-recorte.jpg}
+        \caption{}
+    \end{subfigure}
+    \caption{(a) Tren de vuelo, compuesto por el globo, el paracaídas, el payload con sus antenas y la radiosonda Vaisala. (b) Electrónica del payload durante su integración en el laboratorio.}
+    \label{fig:sistema-de-vuelo}
+\end{figure}
+
+Para el seguimiento y la recuperación del payload se agregaron dos sistemas independientes de los enlaces principales. Una radiosonda Vaisala RS41-SG transmite su posición por APRS, una red de radioaficionados, y esa posición se publica en el sitio web aprs.fi. Un módulo NB-IoT Quectel BC660K-GL envía la posición GPS a través de la red celular de Antel durante el final del descenso y después del aterrizaje (Sección~\ref{telemetruxeda}).
+
+El software de la Raspberry Pi está organizado en hilos independientes, es decir, tareas que se ejecutan en paralelo, una para cada función. Todos los datos se guardan además en el payload, para recuperarlos cuando se lo encuentre. Un circuito de supervisión (\textit{watchdog}) basado en un NE555 reinicia la Raspberry Pi si deja de responder (Secciones~\ref{payload} y~\ref{software-a-bordo}).
+
+La energía la provee un banco de baterías en configuración 5S3P, es decir, cinco celdas en serie y tres en paralelo, dimensionado para cubrir el vuelo y la búsqueda posterior (Sección~\ref{sistema-de-energuxeda}). La estructura del payload es una caja de aluminio con una capa interior de poliestireno expandido, que le da rigidez y aísla los componentes del frío de la estratosfera (Sección~\ref{estructura-integracion}). El descenso comienza cuando el globo estalla o cuando actúa el sistema de liberación, y se frena con un paracaídas dimensionado para tocar tierra a unos 5~m/s (Sección~\ref{lanzamiento}).
 
 \subsection*{Sistema terrestre}
 
-La estación terrena tiene una estructura de PVC que permite orientar manualmente el azimut y la elevación de dos antenas Yagi, una para cada enlace. La señal de telemetría se recibe con el mismo modulo LoRa utilizado para trasmitir y la de video, después de un amplificador de bajo ruido y un filtro pasa banda, con un RTL-SDR que demodula el flujo DVB-S2 mediante la librería gr-dvbs2rx (Sección~\ref{arquitectura-recepciuxf3n-de-telemetruxeda-y-video}).
+La estación terrena es la base receptora del sistema. Para la recepción se usan dos antenas direccionales Yagi, una para cada enlace. Se construyó un soporte de PVC para las antenas que permite orientarlas manualmente en dirección horizontal (azimut) y vertical (elevación). La señal de telemetría se recibe con un módulo LoRa igual al utilizado para transmitir. La señal de video pasa por un amplificador de bajo ruido y un filtro pasa banda, y después se recibe con un RTL-SDR, un receptor de radio de bajo costo, que demodula el flujo DVB-S2 (Sección~\ref{arquitectura-recepciuxf3n-de-telemetruxeda-y-video}).
 
-La estación terrena envía los datos a un dashboard alojado en Google Cloud, que muestra en vivo la posición del globo, la telemetría y el video, y que almacena toda la información de la misión (Sección~\ref{dashboard}).
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=9cm,keepaspectratio]{./imagenes/estacion-terrena-soporte.jpg}
+    \caption{Estación terrena con el soporte de PVC y las dos antenas Yagi, durante una prueba de enlace.}
+    \label{fig:estacion-terrena-soporte}
+\end{figure}
+
+En la estación terrena se utiliza una Raspberry Pi para procesar los datos recibidos y enviarlos al dashboard, alojado en la plataforma en la nube Google Cloud, que muestra en vivo la posición del payload, la telemetría y el video, y que almacena toda la información de la misión (Sección~\ref{dashboard}).
 
 \subsection*{Validación y vuelo}
 
-Antes del lanzamiento, los enlaces, el software y la autonomía del sistema se validaron con pruebas en laboratorio y a larga distancia (Sección~\ref{pruebas}). Después se realizaron los trámites y los cálculos para el inflado del globo y, tras un primer intento que se pospuso, el globo se liberó desde el Campo Militar La Calera (Sección~\ref{preparacion-liberacion}). Los resultados del vuelo se analizan en la Sección~\ref{vuelo-resultados}.
+Antes de la liberación, los enlaces, el software y la autonomía del sistema se validaron con pruebas en laboratorio y a larga distancia (Sección~\ref{pruebas}). Después se realizaron los trámites para obtener los permisos de vuelo y, tras un primer intento que se pospuso, el globo se liberó desde el Campo Militar La Calera, en Lavalleja (Sección~\ref{preparacion-liberacion}). Los resultados del vuelo se analizan en la Sección~\ref{vuelo-resultados}.
 
 \newpage
 \parte{Parte II: Fundamentos}
